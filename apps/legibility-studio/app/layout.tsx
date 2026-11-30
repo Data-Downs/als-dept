@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import Script from "next/script";
 import { AppLayout } from "@/components/layout/AppLayout";
 import "./globals.css";
 
@@ -20,6 +21,12 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${inter.className} min-h-screen bg-studio-body`}>
         <AppLayout>{children}</AppLayout>
+        {process.env.NODE_ENV === "production" && (
+          <Script
+            src="https://scripts.withcabin.com/hello.js"
+            strategy="afterInteractive"
+          />
+        )}
       </body>
     </html>
   );
