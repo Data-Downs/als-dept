@@ -59,8 +59,14 @@ export class D1Adapter implements DatabaseAdapter {
     return result.results;
   }
 
+  // D1's exec() treats every newline as a statement boundary, so multi-line
+  // DDL fails with "incomplete input". Split on ";" and batch instead.
   async exec(sql: string): Promise<void> {
-    await this.db.exec(sql);
+    const statements = sql
+      .split(";")
+      .map((statement) => statement.trim())
+      .filter(Boolean);
+    await this.db.batch(statements.map((statement) => this.db.prepare(statement)));
   }
 
   async batch(
