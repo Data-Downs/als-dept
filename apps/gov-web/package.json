@@ -3,10 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --port 3108 -H 0.0.0.0",
-    "build": "next build",
-    "start": "next start --port 3108",
-    "lint": "next lint"
+    "dev": "next dev --webpack --port 3108 -H 0.0.0.0",
+    "build": "next build --webpack",
+    "start": "next start --port 3108"
   },
   "dependencies": {
     "@als/evidence": "*",
@@ -14,7 +13,7 @@
     "@als/service-graph": "*",
     "@als/service-store": "*",
     "govuk-frontend": "^5.7.1",
-    "next": "15.1.12",
+    "next": "16.5.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-markdown": "^9.0.1",

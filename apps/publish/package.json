@@ -5,8 +5,7 @@
   "scripts": {
     "dev": "next dev --port 3107 -H 0.0.0.0",
     "build": "next build",
-    "start": "next start --port 3107",
-    "lint": "next lint"
+    "start": "next start --port 3107"
   },
   "dependencies": {
     "@als/evidence": "*",
@@ -16,7 +15,7 @@
     "@als/service-store": "*",
     "@als/mcp-server": "*",
     "lucide-react": "^0.575.0",
-    "next": "15.1.12",
+    "next": "16.5.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
