@@ -1,0 +1,31 @@
+{
+  "id": "pitt-family",
+  "name": "Pitt family",
+  "address": {
+    "line_1": "42 Elmwood Avenue",
+    "city": "London",
+    "postcode": "SE24 9LD"
+  },
+  "householdIncome": 33629,
+  "members": [
+    {
+      "personId": "helen-pitt",
+      "generation": 0,
+      "livesAtFamilyAddress": true
+    },
+    {
+      "personId": "ariel-pitt",
+      "generation": 1,
+      "livesAtFamilyAddress": true
+    }
+  ],
+  "partnerships": [],
+  "parentLinks": [
+    {
+      "child": "ariel-pitt",
+      "parent": "helen-pitt",
+      "role": "parent",
+      "type": "birth"
+    }
+  ]
+}

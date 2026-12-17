@@ -1,0 +1,43 @@
+{
+  "id": "okafor-family",
+  "name": "Okafor family",
+  "address": {
+    "line_1": "28 Meadow Close",
+    "city": "Chelmsford",
+    "postcode": "CM1 4QR"
+  },
+  "householdIncome": 18500,
+  "combinedAnnualIncome": 18500,
+  "members": [
+    {
+      "personId": "sarah-okafor",
+      "generation": 0,
+      "livesAtFamilyAddress": true
+    },
+    {
+      "personId": "adaeze-okafor",
+      "generation": 1,
+      "livesAtFamilyAddress": false
+    },
+    {
+      "personId": "emeka-okafor",
+      "generation": 1,
+      "livesAtFamilyAddress": false
+    }
+  ],
+  "partnerships": [],
+  "parentLinks": [
+    {
+      "child": "adaeze-okafor",
+      "parent": "sarah-okafor",
+      "role": "parent",
+      "type": "birth"
+    },
+    {
+      "child": "emeka-okafor",
+      "parent": "sarah-okafor",
+      "role": "parent",
+      "type": "birth"
+    }
+  ]
+}

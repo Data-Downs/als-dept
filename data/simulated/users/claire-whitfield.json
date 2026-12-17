@@ -1,0 +1,50 @@
+{
+  "id": "claire-whitfield",
+  "name": "Claire Whitfield",
+  "personaName": "Claire Whitfield",
+  "date_of_birth": "1985-11-22",
+  "age": 41,
+  "national_insurance_number": "TN619283C",
+  "jurisdiction": "England",
+  "credentials": [],
+  "primaryContact": {
+    "firstName": "Claire",
+    "lastName": "Whitfield",
+    "dateOfBirth": "1985-11-22",
+    "nationalInsuranceNumber": "TN619283C",
+    "email": "claire.whitfield@outlook.com",
+    "phone": "07734521890",
+    "occupation": "Part-time teaching assistant"
+  },
+  "familyId": "whitfield-family",
+  "splitFrom": "james-whitfield",
+  "_fieldSources": {
+    "primaryContact.firstName": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    },
+    "primaryContact.dateOfBirth": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    }
+  },
+  "description": "Partner of James Whitfield",
+  "address": {
+    "line_1": "38 Brecks Lane",
+    "line_2": "",
+    "city": "Rotherham",
+    "postcode": "S65 3HT",
+    "country": "England"
+  },
+  "employment": {
+    "status": "Part-time employed",
+    "employer": "Rotherham Borough Council",
+    "jobTitle": "Teaching Assistant",
+    "annualIncome": 12800,
+    "hoursPerWeek": 16,
+    "taxCode": "1257L"
+  },
+  "employment_status": "part-time employed"
+}

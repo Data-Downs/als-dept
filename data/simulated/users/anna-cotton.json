@@ -1,7 +1,7 @@
 {
   "id": "anna-cotton",
   "name": "Anna Cotton",
-  "personaName": "Anna & Tom Cotton",
+  "personaName": "Anna Cotton",
   "description": "Primary school teacher with young family, managing career and toddler care",
   "date_of_birth": "1993-11-08",
   "age": 32,
@@ -303,5 +303,6 @@
       "linked": true
     },
     "notes": "Has a Government Gateway from her teaching payroll and a GOV.UK One Login she set up for Tax-Free Childcare but never verified. Genuinely unsure which is which."
-  }
+  },
+  "familyId": "cotton-family"
 }

@@ -1,0 +1,32 @@
+{
+  "id": "taylor-family",
+  "name": "Taylor family",
+  "address": {
+    "line_1": "Room 7, Kirkgate House",
+    "city": "Huddersfield",
+    "postcode": "HD1 1QT"
+  },
+  "householdIncome": 0,
+  "combinedAnnualIncome": 0,
+  "members": [
+    {
+      "personId": "marcus-taylor",
+      "generation": 0,
+      "livesAtFamilyAddress": true
+    },
+    {
+      "personId": "chloe-taylor",
+      "generation": 1,
+      "livesAtFamilyAddress": true
+    }
+  ],
+  "partnerships": [],
+  "parentLinks": [
+    {
+      "child": "chloe-taylor",
+      "parent": "marcus-taylor",
+      "role": "parent",
+      "type": "birth"
+    }
+  ]
+}

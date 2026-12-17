@@ -1,0 +1,38 @@
+{
+  "id": "adam-nowak",
+  "name": "Adam Nowak",
+  "personaName": "Adam Nowak",
+  "date_of_birth": "2014-05-17",
+  "age": 12,
+  "national_insurance_number": null,
+  "jurisdiction": "England",
+  "credentials": [],
+  "primaryContact": {
+    "firstName": "Adam",
+    "lastName": "Nowak",
+    "dateOfBirth": "2014-05-17"
+  },
+  "familyId": "nowak-family",
+  "splitFrom": "fatima-nowak",
+  "_fieldSources": {
+    "primaryContact.firstName": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    },
+    "primaryContact.dateOfBirth": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    }
+  },
+  "description": "Child of Fatima Nowak",
+  "address": {
+    "line_1": "19 Ashcroft Road",
+    "line_2": "",
+    "city": "Luton",
+    "postcode": "LU2 9AY",
+    "country": "England"
+  },
+  "childBenefitNumber": "CHB4829104B"
+}

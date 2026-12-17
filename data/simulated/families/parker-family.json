@@ -1,0 +1,32 @@
+{
+  "id": "parker-family",
+  "name": "Parker family",
+  "address": {
+    "line_1": "Flat 3B, Riverside Apartments",
+    "city": "London",
+    "postcode": "SE1 7PQ"
+  },
+  "combinedAnnualIncome": 58000,
+  "members": [
+    {
+      "personId": "emma-parker",
+      "generation": 0,
+      "livesAtFamilyAddress": true
+    },
+    {
+      "personId": "liam-parker",
+      "generation": 0,
+      "livesAtFamilyAddress": true
+    }
+  ],
+  "partnerships": [
+    {
+      "between": [
+        "emma-parker",
+        "liam-parker"
+      ],
+      "type": "living-together"
+    }
+  ],
+  "parentLinks": []
+}

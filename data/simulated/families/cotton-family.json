@@ -1,0 +1,51 @@
+{
+  "id": "cotton-family",
+  "name": "Cotton family",
+  "address": {
+    "line_1": "Rose Cottage",
+    "city": "Wilmslow",
+    "postcode": "SK9 5JF"
+  },
+  "householdIncome": 122500,
+  "combinedAnnualIncome": 122500,
+  "members": [
+    {
+      "personId": "anna-cotton",
+      "generation": 0,
+      "livesAtFamilyAddress": true
+    },
+    {
+      "personId": "tom-cotton",
+      "generation": 0,
+      "livesAtFamilyAddress": true
+    },
+    {
+      "personId": "casper-cotton",
+      "generation": 1,
+      "livesAtFamilyAddress": true
+    }
+  ],
+  "partnerships": [
+    {
+      "between": [
+        "anna-cotton",
+        "tom-cotton"
+      ],
+      "type": "married"
+    }
+  ],
+  "parentLinks": [
+    {
+      "child": "casper-cotton",
+      "parent": "anna-cotton",
+      "role": "parent",
+      "type": "birth"
+    },
+    {
+      "child": "casper-cotton",
+      "parent": "tom-cotton",
+      "role": "parent",
+      "type": "birth"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "id": "emma-parker",
   "name": "Emma Parker",
-  "personaName": "Emma & Liam Parker",
+  "personaName": "Emma Parker",
   "description": "Young expecting couple, first baby on the way",
   "color": "#1d70b8",
   "date_of_birth": "1997-03-15",
@@ -236,5 +236,6 @@
       "linked": true
     },
     "notes": "Just a Government Gateway for tax so far. Will have to create a GOV.UK One Login for anything baby-related — hasn't yet."
-  }
+  },
+  "familyId": "parker-family"
 }

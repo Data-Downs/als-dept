@@ -689,3 +689,15 @@ export {
 } from "./persona-entitlements";
 
 export { checkBenefitRules, checkHouseholdBenefitRules } from "./benefit-rules";
+
+export { checkFamilyRules, derivedRelationships } from "./family";
+export type {
+  Family,
+  FamilyMember,
+  Partnership,
+  ParentLink,
+  PartnershipType,
+  ParentRole,
+  ParentType,
+  DerivedRelationship,
+} from "./family";

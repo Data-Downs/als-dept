@@ -1,0 +1,40 @@
+{
+  "id": "charlotte-summers",
+  "name": "Charlotte Summers",
+  "personaName": "Charlotte Summers",
+  "date_of_birth": "1997-08-22",
+  "age": 29,
+  "national_insurance_number": null,
+  "jurisdiction": "England",
+  "credentials": [],
+  "primaryContact": {
+    "firstName": "Charlotte",
+    "middleName": "Rose",
+    "lastName": "Summers",
+    "dateOfBirth": "1997-08-22"
+  },
+  "familyId": "summers-family",
+  "splitFrom": "mary-summers",
+  "_fieldSources": {
+    "primaryContact.firstName": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    },
+    "primaryContact.dateOfBirth": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    }
+  },
+  "description": "Child of Mary Summers",
+  "address": {
+    "line_1": "Not recorded",
+    "city": "Brighton",
+    "postcode": "Not recorded"
+  },
+  "occupation": "Marketing Manager",
+  "location": "Brighton",
+  "pregnant": true,
+  "dueDate": "2026-07-15"
+}

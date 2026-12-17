@@ -1,0 +1,37 @@
+{
+  "id": "dev-patel",
+  "name": "Dev Patel",
+  "personaName": "Dev Patel",
+  "date_of_birth": "2020-03-28",
+  "age": 6,
+  "national_insurance_number": null,
+  "jurisdiction": "England",
+  "credentials": [],
+  "primaryContact": {
+    "firstName": "Dev",
+    "lastName": "Patel",
+    "dateOfBirth": "2020-03-28"
+  },
+  "familyId": "patel-family",
+  "splitFrom": "rajesh-patel",
+  "_fieldSources": {
+    "primaryContact.firstName": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    },
+    "primaryContact.dateOfBirth": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    }
+  },
+  "description": "Child of Rajesh Patel",
+  "address": {
+    "line_1": "The Old Rectory",
+    "line_2": "15 Church Lane",
+    "city": "Cambridge",
+    "postcode": "CB4 9LZ"
+  },
+  "childBenefitNumber": "CHB7654321B"
+}

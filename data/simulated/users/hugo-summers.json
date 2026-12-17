@@ -1,0 +1,41 @@
+{
+  "id": "hugo-summers",
+  "name": "Hugo Summers",
+  "personaName": "Hugo Summers",
+  "date_of_birth": "1959-11-03",
+  "age": 67,
+  "national_insurance_number": "NE234567A",
+  "jurisdiction": "England",
+  "credentials": [],
+  "primaryContact": {
+    "firstName": "Hugo",
+    "middleName": "Charles",
+    "lastName": "Summers",
+    "dateOfBirth": "1959-11-03",
+    "nationalInsuranceNumber": "NE234567A",
+    "email": "hugo.summers@btinternet.com",
+    "phone": "07798234567"
+  },
+  "familyId": "summers-family",
+  "splitFrom": "mary-summers",
+  "_fieldSources": {
+    "primaryContact.firstName": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    },
+    "primaryContact.dateOfBirth": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    }
+  },
+  "description": "Partner of Mary Summers",
+  "address": {
+    "line_1": "12 Barnsbury Square",
+    "city": "London",
+    "county": "Islington",
+    "postcode": "N1 1JL",
+    "country": "England"
+  }
+}

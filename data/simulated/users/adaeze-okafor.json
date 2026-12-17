@@ -1,0 +1,36 @@
+{
+  "id": "adaeze-okafor",
+  "name": "Adaeze Okafor",
+  "personaName": "Adaeze Okafor",
+  "date_of_birth": "1997-06-22",
+  "age": 29,
+  "national_insurance_number": null,
+  "jurisdiction": "England",
+  "credentials": [],
+  "primaryContact": {
+    "firstName": "Adaeze",
+    "lastName": "Okafor",
+    "dateOfBirth": "1997-06-22"
+  },
+  "familyId": "okafor-family",
+  "splitFrom": "sarah-okafor",
+  "_fieldSources": {
+    "primaryContact.firstName": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    },
+    "primaryContact.dateOfBirth": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    }
+  },
+  "description": "Child of Sarah Okafor",
+  "address": {
+    "line_1": "Not recorded",
+    "city": "Not recorded",
+    "postcode": "Not recorded"
+  },
+  "notes": "Age 28, lives in London, works in marketing"
+}

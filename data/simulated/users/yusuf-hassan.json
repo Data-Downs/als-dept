@@ -1,0 +1,39 @@
+{
+  "id": "yusuf-hassan",
+  "name": "Yusuf Hassan",
+  "personaName": "Yusuf Hassan",
+  "date_of_birth": "2019-10-05",
+  "age": 7,
+  "national_insurance_number": null,
+  "jurisdiction": "England",
+  "credentials": [],
+  "primaryContact": {
+    "firstName": "Yusuf",
+    "lastName": "Hassan",
+    "dateOfBirth": "2019-10-05"
+  },
+  "familyId": "hassan-family",
+  "splitFrom": "amina-hassan",
+  "_fieldSources": {
+    "primaryContact.firstName": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    },
+    "primaryContact.dateOfBirth": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    }
+  },
+  "description": "Child of Amina Hassan",
+  "address": {
+    "line_1": "Room 14, Sunrise House",
+    "line_2": "47 Manningham Lane",
+    "city": "Bradford",
+    "county": "West Yorkshire",
+    "postcode": "BD1 3EA",
+    "country": "England"
+  },
+  "notes": "Age 6, born in Sudan. Needs school place. Some English from nursery in dispersal accommodation."
+}

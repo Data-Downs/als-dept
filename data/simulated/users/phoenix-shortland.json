@@ -1,0 +1,40 @@
+{
+  "id": "phoenix-shortland",
+  "name": "Phoenix Shortland",
+  "personaName": "Phoenix Shortland",
+  "date_of_birth": "2013-05-22",
+  "age": 13,
+  "national_insurance_number": null,
+  "jurisdiction": "England",
+  "credentials": [],
+  "primaryContact": {
+    "firstName": "Phoenix",
+    "lastName": "Shortland",
+    "dateOfBirth": "2013-05-22"
+  },
+  "familyId": "shortland-family",
+  "splitFrom": "rebecca-shortland",
+  "_fieldSources": {
+    "primaryContact.firstName": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    },
+    "primaryContact.dateOfBirth": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    }
+  },
+  "description": "Child of Rebecca Shortland",
+  "address": {
+    "line_1": "14 Willow Drive",
+    "city": "Wilmslow",
+    "county": "Cheshire",
+    "postcode": "SK9 3LH",
+    "country": "England"
+  },
+  "school": "Wilmslow High School (Year 8)",
+  "childBenefitNumber": "CHB45892341",
+  "livesWithMother": true
+}

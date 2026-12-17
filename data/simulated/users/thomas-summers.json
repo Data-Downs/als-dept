@@ -1,0 +1,38 @@
+{
+  "id": "thomas-summers",
+  "name": "Thomas Summers",
+  "personaName": "Thomas Summers",
+  "date_of_birth": "1999-11-30",
+  "age": 27,
+  "national_insurance_number": null,
+  "jurisdiction": "England",
+  "credentials": [],
+  "primaryContact": {
+    "firstName": "Thomas",
+    "middleName": "James",
+    "lastName": "Summers",
+    "dateOfBirth": "1999-11-30"
+  },
+  "familyId": "summers-family",
+  "splitFrom": "mary-summers",
+  "_fieldSources": {
+    "primaryContact.firstName": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    },
+    "primaryContact.dateOfBirth": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    }
+  },
+  "description": "Child of Mary Summers",
+  "address": {
+    "line_1": "Not recorded",
+    "city": "London",
+    "postcode": "Not recorded"
+  },
+  "occupation": "Software Developer",
+  "location": "London"
+}

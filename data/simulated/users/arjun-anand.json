@@ -1,0 +1,40 @@
+{
+  "id": "arjun-anand",
+  "name": "Arjun Anand",
+  "personaName": "Arjun Anand",
+  "date_of_birth": "2025-06-14",
+  "age": 1,
+  "national_insurance_number": null,
+  "jurisdiction": "England",
+  "credentials": [],
+  "primaryContact": {
+    "firstName": "Arjun",
+    "lastName": "Anand",
+    "dateOfBirth": "2025-06-14"
+  },
+  "familyId": "anand-family",
+  "splitFrom": "priya-anand",
+  "_fieldSources": {
+    "primaryContact.firstName": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    },
+    "primaryContact.dateOfBirth": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    }
+  },
+  "description": "Child of Priya Anand",
+  "address": {
+    "line_1": "Flat 12, Langley Court",
+    "line_2": "89 High Street",
+    "city": "Slough",
+    "county": "Berkshire",
+    "postcode": "SL1 1DH",
+    "country": "England"
+  },
+  "childBenefitNumber": "CHB98765432",
+  "notes": "Age 9 months. Attends Little Stars Nursery 3 days/week at £800/month."
+}

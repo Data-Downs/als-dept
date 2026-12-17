@@ -1,0 +1,38 @@
+{
+  "id": "owen-whitfield",
+  "name": "Owen Whitfield",
+  "personaName": "Owen Whitfield",
+  "date_of_birth": "2017-12-03",
+  "age": 9,
+  "national_insurance_number": null,
+  "jurisdiction": "England",
+  "credentials": [],
+  "primaryContact": {
+    "firstName": "Owen",
+    "lastName": "Whitfield",
+    "dateOfBirth": "2017-12-03"
+  },
+  "familyId": "whitfield-family",
+  "splitFrom": "james-whitfield",
+  "_fieldSources": {
+    "primaryContact.firstName": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    },
+    "primaryContact.dateOfBirth": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    }
+  },
+  "description": "Child of James Whitfield",
+  "address": {
+    "line_1": "38 Brecks Lane",
+    "line_2": "",
+    "city": "Rotherham",
+    "postcode": "S65 3HT",
+    "country": "England"
+  },
+  "childBenefitNumber": "CHB9381726A"
+}

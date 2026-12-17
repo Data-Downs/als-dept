@@ -1,0 +1,38 @@
+{
+  "id": "ariel-pitt",
+  "name": "Ariel Pitt",
+  "personaName": "Ariel Pitt",
+  "date_of_birth": "2015-03-12",
+  "age": 11,
+  "national_insurance_number": null,
+  "jurisdiction": "England",
+  "credentials": [],
+  "primaryContact": {
+    "firstName": "Ariel",
+    "lastName": "Pitt",
+    "dateOfBirth": "2015-03-12"
+  },
+  "familyId": "pitt-family",
+  "splitFrom": "helen-pitt",
+  "_fieldSources": {
+    "primaryContact.firstName": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    },
+    "primaryContact.dateOfBirth": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    }
+  },
+  "description": "Child of Helen Pitt",
+  "address": {
+    "line_1": "42 Elmwood Avenue",
+    "city": "London",
+    "postcode": "SE24 9LD",
+    "country": "England"
+  },
+  "school": "Dulwich Hamlet Junior School",
+  "childBenefitNumber": "CHB12345678A"
+}

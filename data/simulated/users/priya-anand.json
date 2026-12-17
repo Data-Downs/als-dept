@@ -2,7 +2,7 @@
   "id": "priya-anand",
   "name": "Priya Anand",
   "personaId": "priya-anand",
-  "personaName": "Priya & Dev Anand",
+  "personaName": "Priya Anand",
   "description": "New mum struggling with childcare costs, unaware of Tax-Free Childcare and other entitlements across DWP, HMRC, and DfE",
   "date_of_birth": "1994-12-03",
   "age": 31,
@@ -337,5 +337,6 @@
       "linked": true
     },
     "notes": "A Government Gateway for tax and an unverified GOV.UK One Login she made for Tax-Free Childcare — she doesn't realise the identity step is still outstanding."
-  }
+  },
+  "familyId": "anand-family"
 }

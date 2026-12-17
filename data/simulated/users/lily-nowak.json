@@ -1,0 +1,38 @@
+{
+  "id": "lily-nowak",
+  "name": "Lily Nowak",
+  "personaName": "Lily Nowak",
+  "date_of_birth": "2020-09-30",
+  "age": 6,
+  "national_insurance_number": null,
+  "jurisdiction": "England",
+  "credentials": [],
+  "primaryContact": {
+    "firstName": "Lily",
+    "lastName": "Nowak",
+    "dateOfBirth": "2020-09-30"
+  },
+  "familyId": "nowak-family",
+  "splitFrom": "fatima-nowak",
+  "_fieldSources": {
+    "primaryContact.firstName": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    },
+    "primaryContact.dateOfBirth": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    }
+  },
+  "description": "Child of Fatima Nowak",
+  "address": {
+    "line_1": "19 Ashcroft Road",
+    "line_2": "",
+    "city": "Luton",
+    "postcode": "LU2 9AY",
+    "country": "England"
+  },
+  "childBenefitNumber": "CHB4829105C"
+}

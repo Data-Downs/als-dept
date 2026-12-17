@@ -1,0 +1,31 @@
+{
+  "id": "shortland-family",
+  "name": "Shortland family",
+  "address": {
+    "line_1": "14 Willow Drive",
+    "city": "Wilmslow",
+    "postcode": "SK9 3LH"
+  },
+  "householdIncome": 6000,
+  "members": [
+    {
+      "personId": "rebecca-shortland",
+      "generation": 0,
+      "livesAtFamilyAddress": true
+    },
+    {
+      "personId": "phoenix-shortland",
+      "generation": 1,
+      "livesAtFamilyAddress": true
+    }
+  ],
+  "partnerships": [],
+  "parentLinks": [
+    {
+      "child": "phoenix-shortland",
+      "parent": "rebecca-shortland",
+      "role": "parent",
+      "type": "birth"
+    }
+  ]
+}

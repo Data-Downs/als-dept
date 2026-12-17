@@ -1,0 +1,39 @@
+{
+  "id": "meera-anand",
+  "name": "Meera Anand",
+  "personaName": "Meera Anand",
+  "date_of_birth": "2021-11-20",
+  "age": 5,
+  "national_insurance_number": null,
+  "jurisdiction": "England",
+  "credentials": [],
+  "primaryContact": {
+    "firstName": "Meera",
+    "lastName": "Anand",
+    "dateOfBirth": "2021-11-20"
+  },
+  "familyId": "anand-family",
+  "splitFrom": "priya-anand",
+  "_fieldSources": {
+    "primaryContact.firstName": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    },
+    "primaryContact.dateOfBirth": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    }
+  },
+  "description": "Child of Priya Anand",
+  "address": {
+    "line_1": "Flat 12, Langley Court",
+    "line_2": "89 High Street",
+    "city": "Slough",
+    "county": "Berkshire",
+    "postcode": "SL1 1DH",
+    "country": "England"
+  },
+  "notes": "Age 4, starting Reception in September 2026. Currently attends pre-school 2 mornings a week (15 hours free entitlement)."
+}

@@ -1,0 +1,38 @@
+{
+  "id": "kasia-nowak",
+  "name": "Kasia Nowak",
+  "personaName": "Kasia Nowak",
+  "date_of_birth": "2010-10-22",
+  "age": 16,
+  "national_insurance_number": null,
+  "jurisdiction": "England",
+  "credentials": [],
+  "primaryContact": {
+    "firstName": "Kasia",
+    "lastName": "Nowak",
+    "dateOfBirth": "2010-10-22"
+  },
+  "familyId": "nowak-family",
+  "splitFrom": "fatima-nowak",
+  "_fieldSources": {
+    "primaryContact.firstName": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    },
+    "primaryContact.dateOfBirth": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    }
+  },
+  "description": "Child of Fatima Nowak",
+  "address": {
+    "line_1": "19 Ashcroft Road",
+    "line_2": "",
+    "city": "Luton",
+    "postcode": "LU2 9AY",
+    "country": "England"
+  },
+  "childBenefitNumber": "CHB4829103A"
+}

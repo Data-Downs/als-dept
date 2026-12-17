@@ -1,0 +1,32 @@
+{
+  "id": "hassan-family",
+  "name": "Hassan family",
+  "address": {
+    "line_1": "Room 14, Sunrise House",
+    "city": "Bradford",
+    "postcode": "BD1 3EA"
+  },
+  "householdIncome": 2557,
+  "combinedAnnualIncome": 2557,
+  "members": [
+    {
+      "personId": "amina-hassan",
+      "generation": 0,
+      "livesAtFamilyAddress": true
+    },
+    {
+      "personId": "yusuf-hassan",
+      "generation": 1,
+      "livesAtFamilyAddress": true
+    }
+  ],
+  "partnerships": [],
+  "parentLinks": [
+    {
+      "child": "yusuf-hassan",
+      "parent": "amina-hassan",
+      "role": "parent",
+      "type": "birth"
+    }
+  ]
+}

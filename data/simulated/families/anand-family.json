@@ -1,0 +1,68 @@
+{
+  "id": "anand-family",
+  "name": "Anand family",
+  "address": {
+    "line_1": "Flat 12, Langley Court",
+    "city": "Slough",
+    "postcode": "SL1 1DH"
+  },
+  "householdIncome": 38700,
+  "combinedAnnualIncome": 38700,
+  "members": [
+    {
+      "personId": "priya-anand",
+      "generation": 0,
+      "livesAtFamilyAddress": true
+    },
+    {
+      "personId": "dev-anand",
+      "generation": 0,
+      "livesAtFamilyAddress": true
+    },
+    {
+      "personId": "meera-anand",
+      "generation": 1,
+      "livesAtFamilyAddress": true
+    },
+    {
+      "personId": "arjun-anand",
+      "generation": 1,
+      "livesAtFamilyAddress": true
+    }
+  ],
+  "partnerships": [
+    {
+      "between": [
+        "priya-anand",
+        "dev-anand"
+      ],
+      "type": "living-together"
+    }
+  ],
+  "parentLinks": [
+    {
+      "child": "meera-anand",
+      "parent": "priya-anand",
+      "role": "parent",
+      "type": "birth"
+    },
+    {
+      "child": "meera-anand",
+      "parent": "dev-anand",
+      "role": "parent",
+      "type": "birth"
+    },
+    {
+      "child": "arjun-anand",
+      "parent": "priya-anand",
+      "role": "parent",
+      "type": "birth"
+    },
+    {
+      "child": "arjun-anand",
+      "parent": "dev-anand",
+      "role": "parent",
+      "type": "birth"
+    }
+  ]
+}

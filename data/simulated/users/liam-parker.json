@@ -1,0 +1,48 @@
+{
+  "id": "liam-parker",
+  "name": "Liam Parker",
+  "personaName": "Liam Parker",
+  "date_of_birth": "1996-08-22",
+  "age": 30,
+  "national_insurance_number": "CD789012E",
+  "jurisdiction": "England",
+  "credentials": [],
+  "primaryContact": {
+    "firstName": "Liam",
+    "middleName": "James",
+    "lastName": "Parker",
+    "dateOfBirth": "1996-08-22",
+    "nationalInsuranceNumber": "CD789012E",
+    "email": "liam.parker@email.com",
+    "phone": "07798765432"
+  },
+  "familyId": "parker-family",
+  "splitFrom": "emma-parker",
+  "_fieldSources": {
+    "primaryContact.firstName": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    },
+    "primaryContact.dateOfBirth": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    }
+  },
+  "description": "Partner of Emma Parker",
+  "address": {
+    "line_1": "Flat 3B, Riverside Apartments",
+    "line_2": "42 Thames View",
+    "city": "London",
+    "postcode": "SE1 7PQ"
+  },
+  "financials": {
+    "jointAccount": {
+      "bank": "Lloyds Bank",
+      "sortCode": "30-94-55",
+      "accountNumber": "87654321",
+      "balance": 2300
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "emeka-okafor",
+  "name": "Emeka Okafor",
+  "personaName": "Emeka Okafor",
+  "date_of_birth": "2000-11-15",
+  "age": 26,
+  "national_insurance_number": null,
+  "jurisdiction": "England",
+  "credentials": [],
+  "primaryContact": {
+    "firstName": "Emeka",
+    "lastName": "Okafor",
+    "dateOfBirth": "2000-11-15"
+  },
+  "familyId": "okafor-family",
+  "splitFrom": "sarah-okafor",
+  "_fieldSources": {
+    "primaryContact.firstName": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    },
+    "primaryContact.dateOfBirth": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    }
+  },
+  "description": "Child of Sarah Okafor",
+  "address": {
+    "line_1": "Not recorded",
+    "city": "Not recorded",
+    "postcode": "Not recorded"
+  },
+  "notes": "Age 25, finishing MSc at Manchester, lives away"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "priya-patel",
+  "name": "Priya Patel",
+  "personaName": "Priya Patel",
+  "date_of_birth": "1984-05-16",
+  "age": 42,
+  "national_insurance_number": "JK901234L",
+  "jurisdiction": "England",
+  "credentials": [],
+  "primaryContact": {
+    "firstName": "Priya",
+    "lastName": "Patel",
+    "dateOfBirth": "1984-05-16",
+    "nationalInsuranceNumber": "JK901234L",
+    "email": "priya.patel@school.edu",
+    "phone": "07823987654",
+    "occupation": "Secondary School Teacher"
+  },
+  "familyId": "patel-family",
+  "splitFrom": "rajesh-patel",
+  "_fieldSources": {
+    "primaryContact.firstName": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    },
+    "primaryContact.dateOfBirth": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    }
+  },
+  "description": "Partner of Rajesh Patel",
+  "address": {
+    "line_1": "The Old Rectory",
+    "line_2": "15 Church Lane",
+    "city": "Cambridge",
+    "postcode": "CB4 9LZ"
+  },
+  "employment": {
+    "status": "Employed",
+    "employer": "Cambridgeshire Secondary School",
+    "jobTitle": "Head of Mathematics",
+    "annualIncome": 47500,
+    "taxCode": "1257L"
+  },
+  "employment_status": "employed"
+}

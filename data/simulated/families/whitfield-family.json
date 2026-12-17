@@ -1,0 +1,50 @@
+{
+  "id": "whitfield-family",
+  "name": "Whitfield family",
+  "address": {
+    "line_1": "38 Brecks Lane",
+    "city": "Rotherham",
+    "postcode": "S65 3HT"
+  },
+  "householdIncome": 12800,
+  "members": [
+    {
+      "personId": "james-whitfield",
+      "generation": 0,
+      "livesAtFamilyAddress": true
+    },
+    {
+      "personId": "claire-whitfield",
+      "generation": 0,
+      "livesAtFamilyAddress": true
+    },
+    {
+      "personId": "owen-whitfield",
+      "generation": 1,
+      "livesAtFamilyAddress": true
+    }
+  ],
+  "partnerships": [
+    {
+      "between": [
+        "james-whitfield",
+        "claire-whitfield"
+      ],
+      "type": "married"
+    }
+  ],
+  "parentLinks": [
+    {
+      "child": "owen-whitfield",
+      "parent": "james-whitfield",
+      "role": "parent",
+      "type": "birth"
+    },
+    {
+      "child": "owen-whitfield",
+      "parent": "claire-whitfield",
+      "role": "parent",
+      "type": "birth"
+    }
+  ]
+}

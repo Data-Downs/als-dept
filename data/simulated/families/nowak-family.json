@@ -1,0 +1,84 @@
+{
+  "id": "nowak-family",
+  "name": "Nowak family",
+  "address": {
+    "line_1": "19 Ashcroft Road",
+    "city": "Luton",
+    "postcode": "LU2 9AY"
+  },
+  "householdIncome": 42200,
+  "members": [
+    {
+      "personId": "fatima-nowak",
+      "generation": 0,
+      "livesAtFamilyAddress": true
+    },
+    {
+      "personId": "tomasz-nowak",
+      "generation": 0,
+      "livesAtFamilyAddress": true
+    },
+    {
+      "personId": "kasia-nowak",
+      "generation": 1,
+      "livesAtFamilyAddress": true
+    },
+    {
+      "personId": "adam-nowak",
+      "generation": 1,
+      "livesAtFamilyAddress": true
+    },
+    {
+      "personId": "lily-nowak",
+      "generation": 1,
+      "livesAtFamilyAddress": true
+    }
+  ],
+  "partnerships": [
+    {
+      "between": [
+        "fatima-nowak",
+        "tomasz-nowak"
+      ],
+      "type": "married"
+    }
+  ],
+  "parentLinks": [
+    {
+      "child": "kasia-nowak",
+      "parent": "fatima-nowak",
+      "role": "parent",
+      "type": "birth"
+    },
+    {
+      "child": "kasia-nowak",
+      "parent": "tomasz-nowak",
+      "role": "parent",
+      "type": "birth"
+    },
+    {
+      "child": "adam-nowak",
+      "parent": "fatima-nowak",
+      "role": "parent",
+      "type": "birth"
+    },
+    {
+      "child": "adam-nowak",
+      "parent": "tomasz-nowak",
+      "role": "parent",
+      "type": "birth"
+    },
+    {
+      "child": "lily-nowak",
+      "parent": "fatima-nowak",
+      "role": "parent",
+      "type": "birth"
+    },
+    {
+      "child": "lily-nowak",
+      "parent": "tomasz-nowak",
+      "role": "parent",
+      "type": "birth"
+    }
+  ]
+}

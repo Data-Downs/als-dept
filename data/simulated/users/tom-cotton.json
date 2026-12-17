@@ -1,0 +1,50 @@
+{
+  "id": "tom-cotton",
+  "name": "Tom Cotton",
+  "personaName": "Tom Cotton",
+  "date_of_birth": "1992-05-14",
+  "age": 34,
+  "national_insurance_number": "TC140592C",
+  "jurisdiction": "England",
+  "credentials": [],
+  "primaryContact": {
+    "firstName": "Tom",
+    "middleName": "Richard",
+    "lastName": "Cotton",
+    "dateOfBirth": "1992-05-14",
+    "nationalInsuranceNumber": "TC140592C",
+    "email": "tom.cotton@outlook.com",
+    "phone": "07834567890"
+  },
+  "familyId": "cotton-family",
+  "splitFrom": "anna-cotton",
+  "_fieldSources": {
+    "primaryContact.firstName": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    },
+    "primaryContact.dateOfBirth": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    }
+  },
+  "description": "Partner of Anna Cotton",
+  "address": {
+    "line_1": "Rose Cottage",
+    "line_2": "14 Chapel Lane",
+    "city": "Wilmslow",
+    "county": "Cheshire",
+    "postcode": "SK9 5JF",
+    "country": "England"
+  },
+  "financials": {
+    "jointAccount": {
+      "bank": "HSBC",
+      "sortCode": "40-47-09",
+      "accountNumber": "34567890",
+      "balance": 5800
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "id": "patel-family",
+  "name": "Patel family",
+  "address": {
+    "line_1": "The Old Rectory",
+    "city": "Cambridge",
+    "postcode": "CB4 9LZ"
+  },
+  "householdIncome": 132500,
+  "members": [
+    {
+      "personId": "rajesh-patel",
+      "generation": 0,
+      "livesAtFamilyAddress": true
+    },
+    {
+      "personId": "priya-patel",
+      "generation": 0,
+      "livesAtFamilyAddress": true
+    },
+    {
+      "personId": "anya-patel",
+      "generation": 1,
+      "livesAtFamilyAddress": true
+    },
+    {
+      "personId": "dev-patel",
+      "generation": 1,
+      "livesAtFamilyAddress": true
+    }
+  ],
+  "partnerships": [
+    {
+      "between": [
+        "rajesh-patel",
+        "priya-patel"
+      ],
+      "type": "married"
+    }
+  ],
+  "parentLinks": [
+    {
+      "child": "anya-patel",
+      "parent": "rajesh-patel",
+      "role": "parent",
+      "type": "birth"
+    },
+    {
+      "child": "anya-patel",
+      "parent": "priya-patel",
+      "role": "parent",
+      "type": "birth"
+    },
+    {
+      "child": "dev-patel",
+      "parent": "rajesh-patel",
+      "role": "parent",
+      "type": "birth"
+    },
+    {
+      "child": "dev-patel",
+      "parent": "priya-patel",
+      "role": "parent",
+      "type": "birth"
+    }
+  ]
+}

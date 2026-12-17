@@ -1,0 +1,84 @@
+{
+  "id": "summers-family",
+  "name": "Summers family",
+  "address": {
+    "line_1": "12 Barnsbury Square",
+    "city": "London",
+    "postcode": "N1 1JL"
+  },
+  "combinedAnnualIncome": 183400,
+  "members": [
+    {
+      "personId": "mary-summers",
+      "generation": 0,
+      "livesAtFamilyAddress": true
+    },
+    {
+      "personId": "hugo-summers",
+      "generation": 0,
+      "livesAtFamilyAddress": true
+    },
+    {
+      "personId": "sophie-summers",
+      "generation": 1,
+      "livesAtFamilyAddress": false
+    },
+    {
+      "personId": "charlotte-summers",
+      "generation": 1,
+      "livesAtFamilyAddress": false
+    },
+    {
+      "personId": "thomas-summers",
+      "generation": 1,
+      "livesAtFamilyAddress": false
+    }
+  ],
+  "partnerships": [
+    {
+      "between": [
+        "mary-summers",
+        "hugo-summers"
+      ],
+      "type": "living-together"
+    }
+  ],
+  "parentLinks": [
+    {
+      "child": "sophie-summers",
+      "parent": "mary-summers",
+      "role": "parent",
+      "type": "birth"
+    },
+    {
+      "child": "sophie-summers",
+      "parent": "hugo-summers",
+      "role": "parent",
+      "type": "birth"
+    },
+    {
+      "child": "charlotte-summers",
+      "parent": "mary-summers",
+      "role": "parent",
+      "type": "birth"
+    },
+    {
+      "child": "charlotte-summers",
+      "parent": "hugo-summers",
+      "role": "parent",
+      "type": "birth"
+    },
+    {
+      "child": "thomas-summers",
+      "parent": "mary-summers",
+      "role": "parent",
+      "type": "birth"
+    },
+    {
+      "child": "thomas-summers",
+      "parent": "hugo-summers",
+      "role": "parent",
+      "type": "birth"
+    }
+  ]
+}

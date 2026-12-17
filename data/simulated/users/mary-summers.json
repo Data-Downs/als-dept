@@ -1,7 +1,7 @@
 {
   "id": "mary-summers",
   "name": "Mary Summers",
-  "personaName": "Mary & Hugo Summers",
+  "personaName": "Mary Summers",
   "description": "Affluent couple approaching retirement with complex financial estate and power of attorney responsibilities",
   "color": "#4c6272",
   "date_of_birth": "1961-06-15",
@@ -477,5 +477,6 @@
       "linked": true
     },
     "notes": "Organised and affluent: a verified GOV.UK One Login for her pension and power-of-attorney duties, plus a Government Gateway for tax. Comfortable with both."
-  }
+  },
+  "familyId": "summers-family"
 }

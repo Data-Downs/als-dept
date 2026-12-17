@@ -1,0 +1,37 @@
+{
+  "id": "anya-patel",
+  "name": "Anya Patel",
+  "personaName": "Anya Patel",
+  "date_of_birth": "2017-09-12",
+  "age": 9,
+  "national_insurance_number": null,
+  "jurisdiction": "England",
+  "credentials": [],
+  "primaryContact": {
+    "firstName": "Anya",
+    "lastName": "Patel",
+    "dateOfBirth": "2017-09-12"
+  },
+  "familyId": "patel-family",
+  "splitFrom": "rajesh-patel",
+  "_fieldSources": {
+    "primaryContact.firstName": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    },
+    "primaryContact.dateOfBirth": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    }
+  },
+  "description": "Child of Rajesh Patel",
+  "address": {
+    "line_1": "The Old Rectory",
+    "line_2": "15 Church Lane",
+    "city": "Cambridge",
+    "postcode": "CB4 9LZ"
+  },
+  "childBenefitNumber": "CHB1234567A"
+}

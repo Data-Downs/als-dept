@@ -1,0 +1,39 @@
+{
+  "id": "chloe-taylor",
+  "name": "Chloe Taylor",
+  "personaName": "Chloe Taylor",
+  "date_of_birth": "2022-03-08",
+  "age": 4,
+  "national_insurance_number": null,
+  "jurisdiction": "England",
+  "credentials": [],
+  "primaryContact": {
+    "firstName": "Chloe",
+    "lastName": "Taylor",
+    "dateOfBirth": "2022-03-08"
+  },
+  "familyId": "taylor-family",
+  "splitFrom": "marcus-taylor",
+  "_fieldSources": {
+    "primaryContact.firstName": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    },
+    "primaryContact.dateOfBirth": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    }
+  },
+  "description": "Child of Marcus Taylor",
+  "address": {
+    "line_1": "Room 7, Kirkgate House",
+    "line_2": "15 Kirkgate",
+    "city": "Huddersfield",
+    "county": "West Yorkshire",
+    "postcode": "HD1 1QT",
+    "country": "England"
+  },
+  "notes": "Age 4, lives with ex-partner Jade in Wakefield. Marcus has informal contact arrangement — sees Chloe every other Saturday at a contact centre."
+}

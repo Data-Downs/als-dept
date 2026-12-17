@@ -1,0 +1,38 @@
+{
+  "id": "sophie-summers",
+  "name": "Sophie Summers",
+  "personaName": "Sophie Summers",
+  "date_of_birth": "1995-03-14",
+  "age": 31,
+  "national_insurance_number": null,
+  "jurisdiction": "England",
+  "credentials": [],
+  "primaryContact": {
+    "firstName": "Sophie",
+    "middleName": "Grace",
+    "lastName": "Summers",
+    "dateOfBirth": "1995-03-14"
+  },
+  "familyId": "summers-family",
+  "splitFrom": "mary-summers",
+  "_fieldSources": {
+    "primaryContact.firstName": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    },
+    "primaryContact.dateOfBirth": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    }
+  },
+  "description": "Child of Mary Summers",
+  "address": {
+    "line_1": "Not recorded",
+    "city": "Cambridge",
+    "postcode": "Not recorded"
+  },
+  "occupation": "Solicitor",
+  "location": "Cambridge"
+}

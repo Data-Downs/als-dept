@@ -1,0 +1,39 @@
+{
+  "id": "casper-cotton",
+  "name": "Casper Cotton",
+  "personaName": "Casper Cotton",
+  "date_of_birth": "2024-01-18",
+  "age": 2,
+  "national_insurance_number": null,
+  "jurisdiction": "England",
+  "credentials": [],
+  "primaryContact": {
+    "firstName": "Casper",
+    "lastName": "Cotton",
+    "dateOfBirth": "2024-01-18"
+  },
+  "familyId": "cotton-family",
+  "splitFrom": "anna-cotton",
+  "_fieldSources": {
+    "primaryContact.firstName": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    },
+    "primaryContact.dateOfBirth": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    }
+  },
+  "description": "Child of Anna Cotton",
+  "address": {
+    "line_1": "Rose Cottage",
+    "line_2": "14 Chapel Lane",
+    "city": "Wilmslow",
+    "county": "Cheshire",
+    "postcode": "SK9 5JF",
+    "country": "England"
+  },
+  "childBenefitNumber": "CHB12345678"
+}
