@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { withCurrentEntitlements } from "@als/schemas";
 import { getSubmittedStore } from "@/lib/personal-data-store";
 import { getPersonaData } from "@/lib/service-data";
 
@@ -19,12 +20,12 @@ export async function GET(
     // Try DB first
     const data = await submittedStore.reconstructPersonaData(id);
     if (data) {
-      return NextResponse.json(data);
+      return NextResponse.json(withCurrentEntitlements(data));
     }
 
     // Fallback to bundled data
     if (bundled) {
-      return NextResponse.json(bundled);
+      return NextResponse.json(withCurrentEntitlements(bundled));
     }
 
     return NextResponse.json({ error: "Persona not found" }, { status: 404 });

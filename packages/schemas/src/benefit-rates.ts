@@ -62,9 +62,12 @@ export const BENEFIT_RATES: Record<string, BenefitRates> = {
   },
 };
 
+// Falls back to the latest year held so that a late refresh serves last
+// year's amounts instead of failing; the test suite is what flags the lag.
 export function benefitRatesFor(today: Date = new Date()): BenefitRates {
+  const heldYears = Object.keys(BENEFIT_RATES).sort();
   const taxYear = taxYearOf(today);
-  const rates = BENEFIT_RATES[taxYear];
-  if (!rates) throw new Error(`No benefit rates held for tax year ${taxYear}`);
-  return rates;
+  const year =
+    heldYears.filter((held) => held <= taxYear).pop() ?? heldYears[0];
+  return BENEFIT_RATES[year];
 }

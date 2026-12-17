@@ -681,3 +681,9 @@ export {
   BENEFIT_RATES,
 } from "./benefit-rates";
 export type { BenefitRates } from "./benefit-rates";
+
+export {
+  calculateBenefitAmount,
+  statePensionAgeDate,
+  withCurrentEntitlements,
+} from "./persona-entitlements";

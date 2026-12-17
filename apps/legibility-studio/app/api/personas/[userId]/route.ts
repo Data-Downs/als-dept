@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { ageOn } from "@als/schemas";
+import { withCurrentEntitlements } from "@als/schemas";
 import {
   getUser,
   updateUser,
@@ -25,10 +25,7 @@ export async function GET(
 
     const credentialTypes = await getWalletCredentialTypes();
 
-    const dateOfBirth = user.date_of_birth as string | undefined;
-    const current = dateOfBirth
-      ? { ...user, age: ageOn(dateOfBirth) }
-      : user;
+    const current = withCurrentEntitlements(user);
 
     return NextResponse.json(
       { user: current, credentialTypes },

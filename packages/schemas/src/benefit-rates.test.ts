@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ageOn, benefitRatesFor, taxYearOf } from "./benefit-rates";
+import { ageOn, BENEFIT_RATES, taxYearOf } from "./benefit-rates";
 
 describe("ageOn", () => {
   it("counts a birthday only once it has happened", () => {
@@ -18,6 +18,6 @@ describe("taxYearOf", () => {
 
 describe("benefit rates", () => {
   it("are held for the tax year we are in today", () => {
-    expect(() => benefitRatesFor(new Date())).not.toThrow();
+    expect(BENEFIT_RATES[taxYearOf(new Date())]).toBeDefined();
   });
 });
