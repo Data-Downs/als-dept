@@ -1,12 +1,20 @@
 import { NextResponse } from "next/server";
-import { ageOn } from "@als/schemas";
+import { ageOn, recordedRelationships } from "@als/schemas";
+import { getAllFamilies } from "@/lib/family-store";
 import { getAllUsers } from "@/lib/persona-store";
 
 const OPEN_TO_ANY_ORIGIN = { "Access-Control-Allow-Origin": "*" };
 
 export async function GET() {
   try {
-    const users = await getAllUsers();
+    const [users, families] = await Promise.all([
+      getAllUsers(),
+      getAllFamilies(),
+    ]);
+    const firstNameOf = (id: string) => {
+      const person = users.find((user) => user.id === id);
+      return String(person?.name ?? id).split(" ")[0];
+    };
     const summaries = users.map((u) => {
       const address = u.address as Record<string, unknown> | undefined;
       const credentials = (u.credentials ?? []) as unknown[];
@@ -21,6 +29,22 @@ export async function GET() {
         description: (u.description as string) ?? "",
         color: (u.color as string) ?? "#505a5f",
         age: dateOfBirth ? ageOn(dateOfBirth) : (u.age as number),
+        family: (() => {
+          const family = families.find((candidate) =>
+            candidate.members.some((member) => member.personId === u.id),
+          );
+          return family
+            ? {
+                id: family.id,
+                name: family.name,
+                relationships: recordedRelationships(
+                  family,
+                  u.id as string,
+                  firstNameOf,
+                ),
+              }
+            : null;
+        })(),
         address: {
           city: address?.city as string,
           postcode: address?.postcode as string,

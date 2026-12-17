@@ -288,7 +288,7 @@ Generate the complete persona JSON now. Include all relevant sections based on t
 
 // ── Response parsing ──
 
-function parsePersonaJson(text: string): Record<string, unknown> | null {
+export function parsePersonaJson(text: string): Record<string, unknown> | null {
   // Try fenced JSON block first
   const fencedPattern = /```json\s*\n([\s\S]*?)```/;
   const match = fencedPattern.exec(text);

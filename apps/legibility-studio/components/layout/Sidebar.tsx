@@ -78,7 +78,10 @@ const systemNav: NavItem[] = [
 
 function isActive(pathname: string, item: NavItem): boolean {
   if (item.matchPrefix) {
-    return pathname.startsWith(item.matchPrefix);
+    return (
+      pathname.startsWith(item.matchPrefix) ||
+      (item.href === "/personas" && pathname.startsWith("/families"))
+    );
   }
   return pathname === item.href;
 }

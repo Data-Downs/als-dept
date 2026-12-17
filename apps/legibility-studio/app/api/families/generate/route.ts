@@ -1,0 +1,31 @@
+import { NextRequest, NextResponse } from "next/server";
+import { generateFamily } from "@/lib/family-generator";
+import { getAllFamilies, saveFamily } from "@/lib/family-store";
+import { createUser, getAllUsers } from "@/lib/persona-store";
+
+export async function POST(req: NextRequest) {
+  try {
+    const { description } = await req.json();
+    if (typeof description !== "string" || description.trim().length < 10) {
+      return NextResponse.json(
+        { error: "Please describe the family in at least 10 characters" },
+        { status: 400 },
+      );
+    }
+    const [users, families] = await Promise.all([getAllUsers(), getAllFamilies()]);
+    const taken = new Set([
+      ...users.map((user) => user.id as string),
+      ...families.map((family) => family.id),
+    ]);
+    const { family, people } = await generateFamily(description.trim(), taken);
+    for (const person of people) await createUser(person.id as string, person);
+    await saveFamily(family);
+    return NextResponse.json({ success: true, id: family.id }, { status: 201 });
+  } catch (err) {
+    console.error("[FamilyGenerate]", err);
+    return NextResponse.json(
+      { error: err instanceof Error ? err.message : "Failed to generate family" },
+      { status: 500 },
+    );
+  }
+}

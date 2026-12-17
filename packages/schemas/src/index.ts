@@ -690,7 +690,11 @@ export {
 
 export { checkBenefitRules, checkHouseholdBenefitRules } from "./benefit-rules";
 
-export { checkFamilyRules, derivedRelationships } from "./family";
+export {
+  checkFamilyRules,
+  derivedRelationships,
+  recordedRelationships,
+} from "./family";
 export type {
   Family,
   FamilyMember,

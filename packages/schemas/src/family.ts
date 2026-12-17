@@ -273,3 +273,40 @@ export function checkFamilyRules(
 
   return problems;
 }
+
+const PARTNER_PHRASE: Record<PartnershipType, string> = {
+  married: "married to",
+  "civil-partnership": "civil partner of",
+  "living-together": "partner of",
+  separated: "separated from",
+  divorced: "divorced from",
+  widowed: "widowed partner of",
+};
+
+const listed = (names: string[]) =>
+  names.length < 2
+    ? names.join("")
+    : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+
+/** The relationships recorded for a person, as short phrases for a card. */
+export function recordedRelationships(
+  family: Family,
+  personId: string,
+  nameOf: (id: string) => string,
+): string[] {
+  const phrases = family.partnerships
+    .filter((partnership) => partnership.between.includes(personId))
+    .map((partnership) => {
+      const other = partnership.between.find((id) => id !== personId) as string;
+      return `${PARTNER_PHRASE[partnership.type]} ${nameOf(other)}`;
+    });
+  for (const role of ["mother", "father", "parent"] as const) {
+    const children = childLinksOf(family, personId)
+      .filter((link) => link.role === role)
+      .map((link) => nameOf(link.child));
+    if (children.length > 0) phrases.push(`${role} of ${listed(children)}`);
+  }
+  const parents = parentLinksOf(family, personId).map((link) => nameOf(link.parent));
+  if (parents.length > 0) phrases.push(`child of ${listed(parents)}`);
+  return phrases;
+}

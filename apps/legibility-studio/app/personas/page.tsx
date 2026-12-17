@@ -5,6 +5,9 @@ import PageHeader from "@/components/ui/PageHeader";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import KPICard from "@/components/ui/KPICard";
 import PersonaCard from "@/components/personas/PersonaCard";
+import FamilyCard, {
+  type FamilySummary,
+} from "@/components/families/FamilyCard";
 import { Plus } from "lucide-react";
 import {
   DEPARTMENTS,
@@ -23,12 +26,15 @@ interface PersonaSummary {
   credentialCount: number;
   income: number;
   savings: number;
+  family?: { id: string; name: string; relationships: string[] } | null;
 }
 
 export default function PersonasPage() {
   const [users, setUsers] = useState<PersonaSummary[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeDept, setActiveDept] = useState<DepartmentCode | null>(null);
+  const [families, setFamilies] = useState<FamilySummary[]>([]);
+  const [view, setView] = useState<"people" | "families">("people");
 
   useEffect(() => {
     fetch("/api/personas")
@@ -38,6 +44,10 @@ export default function PersonasPage() {
         setLoading(false);
       })
       .catch(() => setLoading(false));
+    fetch("/api/families")
+      .then((r) => r.json())
+      .then((data) => setFamilies(data.families || []))
+      .catch(() => setFamilies([]));
   }, []);
 
   const filtered = useMemo(() => {
@@ -60,11 +70,11 @@ export default function PersonasPage() {
         subtitle="View and edit unified user identities used in citizen simulations."
         actions={
           <a
-            href="/personas/new"
+            href={view === "families" ? "/families/new" : "/personas/new"}
             className="flex items-center gap-2 px-4 py-2 text-sm bg-studio-accent text-white rounded-lg hover:opacity-90 transition-opacity"
           >
             <Plus size={16} />
-            Add Persona
+            {view === "families" ? "Add Family" : "Add Persona"}
           </a>
         }
       />
@@ -73,6 +83,37 @@ export default function PersonasPage() {
         <p className="text-sm text-gray-400 mt-8">Loading personas...</p>
       ) : (
         <>
+          <div className="flex gap-2 mb-6">
+            {(
+              [
+                ["people", "People", users.length],
+                ["families", "Families", families.length],
+              ] as const
+            ).map(([key, label, count]) => (
+              <button
+                key={key}
+                onClick={() => setView(key)}
+                aria-pressed={view === key}
+                className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  view === key
+                    ? "bg-gray-900 text-white"
+                    : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                }`}
+              >
+                {label}
+                <span className="ml-1.5 opacity-60">{count}</span>
+              </button>
+            ))}
+          </div>
+
+          {view === "families" ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {families.map((family) => (
+                <FamilyCard key={family.id} family={family} />
+              ))}
+            </div>
+          ) : (
+            <>
           {/* KPI summary */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
             <KPICard
@@ -143,6 +184,8 @@ export default function PersonasPage() {
             <p className="text-sm text-gray-400 mt-8 text-center">
               No personas found for {activeDept}.
             </p>
+          )}
+            </>
           )}
         </>
       )}

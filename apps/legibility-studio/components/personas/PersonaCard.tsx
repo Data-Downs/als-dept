@@ -13,6 +13,7 @@ interface PersonaCardUser {
   credentialCount: number;
   income: number;
   savings: number;
+  family?: { id: string; name: string; relationships: string[] } | null;
 }
 
 const EMPLOYMENT_COLORS: Record<string, string> = {
@@ -107,6 +108,13 @@ export default function PersonaCard({ user }: { user: PersonaCardUser }) {
             </span>
           </div>
         </div>
+        {user.family && (
+          <p className="mt-3 pt-3 border-t border-studio-border text-xs text-gray-600">
+            {[user.family.name, user.family.relationships.join(", ")]
+              .filter(Boolean)
+              .join(" · ")}
+          </p>
+        )}
       </div>
     </a>
   );
