@@ -1,5 +1,7 @@
 "use client";
 
+import { X } from "lucide-react";
+
 interface DynamicListProps<T> {
   items: T[];
   onAdd: () => void;
@@ -11,6 +13,7 @@ interface DynamicListProps<T> {
     onChange: (item: T) => void,
   ) => React.ReactNode;
   addLabel?: string;
+  bare?: boolean;
 }
 
 export default function DynamicList<T>({
@@ -20,22 +23,30 @@ export default function DynamicList<T>({
   onChange,
   renderItem,
   addLabel = "Add item",
+  bare = false,
 }: DynamicListProps<T>) {
   return (
-    <div className="space-y-3">
+    <div className={bare ? "space-y-2" : "space-y-3"}>
       {items.map((item, i) => (
         <div
           key={i}
-          className="border border-govuk-mid-grey rounded p-3 bg-white relative"
+          className={
+            bare
+              ? "flex items-start gap-1"
+              : "flex items-start gap-1 border border-govuk-mid-grey rounded p-3 bg-white"
+          }
         >
+          <div className="flex-1 min-w-0">
+            {renderItem(item, i, (updated) => onChange(i, updated))}
+          </div>
           <button
             type="button"
             onClick={() => onRemove(i)}
-            className="absolute top-2 right-2 text-xs text-red-600 hover:text-red-800"
+            aria-label="Remove"
+            className="flex h-[38px] w-[38px] shrink-0 items-center justify-center text-gray-600 hover:text-red-700"
           >
-            Remove
+            <X size={18} strokeWidth={1} aria-hidden="true" />
           </button>
-          {renderItem(item, i, (updated) => onChange(i, updated))}
         </div>
       ))}
       <button

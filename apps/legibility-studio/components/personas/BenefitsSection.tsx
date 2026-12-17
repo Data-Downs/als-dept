@@ -1,6 +1,7 @@
 "use client";
 
 import DynamicList from "@/components/forms/DynamicList";
+import AutoGrowTextarea from "@/components/forms/AutoGrowTextarea";
 import {
   benefitsCurrentSchema,
   benefitsPreviousSchema,
@@ -72,11 +73,12 @@ export default function BenefitsSection({ data, onChange }: Props) {
                 ),
               })
             }
+            bare
             renderItem={(item, _i, onItemChange) => (
-              <input
+              <AutoGrowTextarea
                 className={inputClass}
                 value={item}
-                onChange={(e) => onItemChange(e.target.value)}
+                onChange={onItemChange}
               />
             )}
           />

@@ -2,6 +2,7 @@
 
 import FormField from "@/components/forms/FormField";
 import DynamicList from "@/components/forms/DynamicList";
+import AutoGrowTextarea from "@/components/forms/AutoGrowTextarea";
 import JsonSection from "./JsonSection";
 import Section from "./Section";
 import SchemaObjectSection from "./SchemaObjectSection";
@@ -420,24 +421,20 @@ export default function PersonaForm({ data, onChange }: Props) {
       {/* ── 5. Communication Style ── */}
       <Section title="Communication Style" defaultOpen>
         <FormField label="Tone">
-          <input
+          <AutoGrowTextarea
             className={inputClass}
             value={(commStyle.tone as string) ?? ""}
-            onChange={(e) =>
-              update({
-                communicationStyle: { ...commStyle, tone: e.target.value },
-              })
+            onChange={(tone) =>
+              update({ communicationStyle: { ...commStyle, tone } })
             }
           />
         </FormField>
         <FormField label="Tech Savvy">
-          <input
+          <AutoGrowTextarea
             className={inputClass}
             value={(commStyle.techSavvy as string) ?? ""}
-            onChange={(e) =>
-              update({
-                communicationStyle: { ...commStyle, techSavvy: e.target.value },
-              })
+            onChange={(techSavvy) =>
+              update({ communicationStyle: { ...commStyle, techSavvy } })
             }
           />
         </FormField>
@@ -511,11 +508,12 @@ export default function PersonaForm({ data, onChange }: Props) {
                 },
               })
             }
+            bare
             renderItem={(item, _i, onItemChange) => (
-              <input
+              <AutoGrowTextarea
                 className={inputClass}
                 value={item}
-                onChange={(e) => onItemChange(e.target.value)}
+                onChange={onItemChange}
               />
             )}
           />
@@ -550,11 +548,12 @@ export default function PersonaForm({ data, onChange }: Props) {
                 },
               })
             }
+            bare
             renderItem={(item, _i, onItemChange) => (
-              <input
+              <AutoGrowTextarea
                 className={inputClass}
                 value={item}
-                onChange={(e) => onItemChange(e.target.value)}
+                onChange={onItemChange}
               />
             )}
           />

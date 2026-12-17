@@ -2,6 +2,7 @@
 
 import FormField from "@/components/forms/FormField";
 import DynamicList from "@/components/forms/DynamicList";
+import AutoGrowTextarea from "@/components/forms/AutoGrowTextarea";
 import {
   healthConditionsSchema,
   healthMedicationsSchema,
@@ -173,11 +174,12 @@ function HealthInfoFields({
                 ),
               })
             }
+            bare
             renderItem={(item, _i, onItemChange) => (
-              <input
+              <AutoGrowTextarea
                 className={inputClass}
                 value={item}
-                onChange={(e) => onItemChange(e.target.value)}
+                onChange={onItemChange}
               />
             )}
           />
