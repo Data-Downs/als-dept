@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { ageOn } from "@als/schemas";
 import { getOneLogin, getWallet } from "@/lib/identity";
 
 /**
@@ -34,7 +35,9 @@ export async function POST(request: NextRequest) {
       user: {
         id: result.user.id,
         name: result.user.name,
-        age: result.user.age,
+        age: result.user.date_of_birth
+          ? ageOn(result.user.date_of_birth)
+          : result.user.age,
         address: result.user.address,
         employment_status: result.user.employment_status,
         credentials,

@@ -9,6 +9,7 @@
 
 import { getAnthropicAdapter } from "./adapter-init";
 import type { AnthropicChatOutput } from "@als/adapters";
+import { benefitRatesFor } from "@als/schemas";
 
 export interface GeneratePersonaOptions {
   suggestedName?: string;
@@ -96,7 +97,7 @@ The persona JSON must include these top-level keys:
 - personaName (string): Display name (may differ for couples, e.g. "Emma & Liam Parker")
 - description (string): One-line summary of the persona situation
 - date_of_birth (string): ISO date, e.g. "1955-09-14"
-- age (number): Current age (relative to March 2026)
+- age (number): Current age on today's date, given in the request
 - national_insurance_number (string): UK format, e.g. "AB123456C"
 - address (object): { line_1, line_2?, city, county?, postcode, country? }
 - jurisdiction (string): "England" | "Wales" | "Scotland" | "Northern Ireland"
@@ -164,7 +165,7 @@ The persona JSON must include these top-level keys:
 ## Rules
 1. Use realistic UK data: proper NI number format (AB123456C), real UK cities and postcodes, UK phone numbers (07xxx), NHS-style GP surgery names
 2. The communicationStyle should reflect the persona's background, age, tech literacy, and emotional state
-3. Set the age field to match the date_of_birth relative to March 2026
+3. Set the age field to match the date_of_birth on today's date, given in the request
 4. Credentials should include at least national-insurance (always valid) and 1-2 others
 5. Financial data must be internally consistent (income matches employment, savings plausible for circumstances)
 6. Include conditional sections (partner, housing, pregnancy, deceased, etc.) ONLY when relevant to the scenario
@@ -250,6 +251,7 @@ function buildUserPrompt(
   scenarioDescription: string,
   options?: GeneratePersonaOptions,
 ): string {
+  const today = new Date();
   let prompt = `Generate a complete UK citizen test persona based on this scenario:
 
 ## Scenario
@@ -272,7 +274,14 @@ ${options.servicesOfInterest.map((s) => `- ${s}`).join("\n")}
   }
 
   prompt += `
-Generate the complete persona JSON now. Include all relevant sections based on the scenario. Use today's date (March 2026) as the reference point.`;
+## Today's date
+${today.toISOString().slice(0, 10)}. Work out every age, start date and expiry date from this date.
+
+## Current benefit rates
+Use these amounts exactly for any benefit the persona receives. Do not use rates from memory.
+${JSON.stringify(benefitRatesFor(today), null, 2)}
+
+Generate the complete persona JSON now. Include all relevant sections based on the scenario.`;
 
   return prompt;
 }

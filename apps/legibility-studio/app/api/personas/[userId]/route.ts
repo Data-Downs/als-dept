@@ -1,9 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
+import { ageOn } from "@als/schemas";
 import {
   getUser,
   updateUser,
   getWalletCredentialTypes,
 } from "@/lib/persona-store";
+
+const OPEN_TO_ANY_ORIGIN = { "Access-Control-Allow-Origin": "*" };
 
 export async function GET(
   _req: NextRequest,
@@ -16,17 +19,25 @@ export async function GET(
     if (!user) {
       return NextResponse.json(
         { error: `User "${userId}" not found` },
-        { status: 404 },
+        { status: 404, headers: OPEN_TO_ANY_ORIGIN },
       );
     }
 
     const credentialTypes = await getWalletCredentialTypes();
 
-    return NextResponse.json({ user, credentialTypes });
+    const dateOfBirth = user.date_of_birth as string | undefined;
+    const current = dateOfBirth
+      ? { ...user, age: ageOn(dateOfBirth) }
+      : user;
+
+    return NextResponse.json(
+      { user: current, credentialTypes },
+      { headers: OPEN_TO_ANY_ORIGIN },
+    );
   } catch (err) {
     return NextResponse.json(
       { error: err instanceof Error ? err.message : "Failed to load user" },
-      { status: 500 },
+      { status: 500, headers: OPEN_TO_ANY_ORIGIN },
     );
   }
 }

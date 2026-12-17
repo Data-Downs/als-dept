@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { ageOn } from "@als/schemas";
 import { getTestUsers } from "@/lib/identity";
 
 /**
@@ -15,7 +16,7 @@ export async function GET() {
         id: u.id,
         name: u.name,
         date_of_birth: u.date_of_birth,
-        age: u.age,
+        age: u.date_of_birth ? ageOn(u.date_of_birth) : u.age,
         address: { city: u.address.city, postcode: u.address.postcode },
         employment_status: u.employment_status,
         credentials: u.credentials.map((c) => ({

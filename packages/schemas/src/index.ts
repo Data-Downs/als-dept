@@ -673,3 +673,11 @@ export type {
   MemberStateSnapshot,
   PlanProjection,
 } from "./plan-template-types";
+
+export {
+  ageOn,
+  taxYearOf,
+  benefitRatesFor,
+  BENEFIT_RATES,
+} from "./benefit-rates";
+export type { BenefitRates } from "./benefit-rates";
