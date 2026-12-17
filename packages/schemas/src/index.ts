@@ -687,3 +687,5 @@ export {
   statePensionAgeDate,
   withCurrentEntitlements,
 } from "./persona-entitlements";
+
+export { checkBenefitRules, checkHouseholdBenefitRules } from "./benefit-rules";

@@ -42,18 +42,18 @@ function childrenOf(persona: Json): Json[] {
 // Child Benefit and the Universal Credit child amount run to 16, and on to 20
 // only while the young person stays in approved education. A school on the
 // record is the only evidence of that a persona carries.
-function dependentChildren(persona: Json, today: Date): Json[] {
+export function dependentChildren(persona: Json, today: Date): Json[] {
   return childrenOf(persona).filter((child) => {
     const age = ageOn(child.dateOfBirth as string, today);
     return age < 16 || (age < 20 && Boolean(child.school));
   });
 }
 
-function partnerOf(persona: Json): Json | undefined {
+export function partnerOf(persona: Json): Json | undefined {
   return (persona.partner ?? persona.spouse) as Json | undefined;
 }
 
-function dateOfBirthOf(persona: Json): string | undefined {
+export function dateOfBirthOf(persona: Json): string | undefined {
   const contact = persona.primaryContact as Json | undefined;
   return (persona.date_of_birth ?? contact?.dateOfBirth) as string | undefined;
 }
@@ -156,6 +156,64 @@ function asylumSupport(persona: Json, rates: BenefitRates, today: Date) {
   };
 }
 
+/**
+ * When a claim that was once valid stopped, because the person or their
+ * children grew out of it. Null while it is still payable.
+ */
+export function claimEnding(
+  claim: Json,
+  persona: Json,
+  today: Date = new Date(),
+): { endDate: string; endReason: string } | null {
+  const ending = endingByType(String(claim.type ?? ""), persona, today);
+  // A claim that starts after it would have ended was never possible, which
+  // is for the benefit rules to report.
+  const startedAfterEnd =
+    ending && typeof claim.startDate === "string" && claim.startDate >= ending.endDate;
+  return startedAfterEnd ? null : ending;
+}
+
+function endingByType(
+  type: string,
+  persona: Json,
+  today: Date,
+): { endDate: string; endReason: string } | null {
+  const isoDate = (date: Date) => date.toISOString().slice(0, 10);
+
+  if (/child benefit/i.test(type)) {
+    const children = childrenOf(persona);
+    if (children.length === 0 || dependentChildren(persona, today).length > 0)
+      return null;
+    const agedOutOn = children.map((child) =>
+      addMonths(
+        new Date(child.dateOfBirth as string),
+        (child.school ? 20 : 16) * 12,
+      ),
+    );
+    return {
+      endDate: isoDate(new Date(Math.max(...agedOutOn.map(Number)))),
+      endReason: "The youngest child no longer qualifies",
+    };
+  }
+
+  const stopsAtPensionAge =
+    /universal credit|employment and support allowance|\bESA\b|\bJSA\b|jobseeker/i;
+  const dateOfBirth = dateOfBirthOf(persona);
+  if (!dateOfBirth || !stopsAtPensionAge.test(type)) return null;
+
+  let pensionAge = statePensionAgeDate(dateOfBirth);
+  const partner = partnerOf(persona);
+  // A couple stays on Universal Credit until the younger partner reaches
+  // pension age.
+  if (/universal credit/i.test(type) && typeof partner?.dateOfBirth === "string") {
+    const partnerPensionAge = statePensionAgeDate(partner.dateOfBirth);
+    if (partnerPensionAge > pensionAge) pensionAge = partnerPensionAge;
+  }
+  return today >= pensionAge
+    ? { endDate: isoDate(pensionAge), endReason: "Reached State Pension age" }
+    : null;
+}
+
 /** Null means the amount cannot be worked out from what the persona records. */
 export function calculateBenefitAmount(
   type: string,
@@ -196,15 +254,27 @@ export function withCurrentEntitlements<T extends object>(
   if (!Array.isArray(claims)) return result as T;
 
   let statePensionWeekly: number | undefined;
+  const stillPaid: Json[] = [];
+  const ended: Json[] = [];
+  for (const claim of claims as Json[]) {
+    const type = String(claim.type ?? "");
+    const ending = claimEnding(claim, source, today);
+    if (ending) {
+      ended.push({ ...claim, ...ending });
+      continue;
+    }
+    const calculated = calculateBenefitAmount(type, source, today);
+    if (calculated && /state pension/i.test(type))
+      statePensionWeekly = calculated.amount;
+    stillPaid.push(calculated ? { ...claim, ...calculated } : claim);
+  }
+  const previousClaims = Array.isArray(benefits?.previousClaims)
+    ? benefits.previousClaims
+    : [];
   result.benefits = {
     ...benefits,
-    currentlyReceiving: claims.map((claim: Json) => {
-      const type = String(claim.type ?? "");
-      const calculated = calculateBenefitAmount(type, source, today);
-      if (!calculated) return claim;
-      if (/state pension/i.test(type)) statePensionWeekly = calculated.amount;
-      return { ...claim, ...calculated };
-    }),
+    currentlyReceiving: stillPaid,
+    previousClaims: [...previousClaims, ...ended],
   };
 
   const financials = source.financials as Json | undefined;

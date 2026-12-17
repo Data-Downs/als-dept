@@ -108,14 +108,7 @@
     "medications": []
   },
   "benefits": {
-    "currentlyReceiving": [
-      {
-        "type": "Child Benefit",
-        "amount": 68.6,
-        "frequency": "weekly",
-        "startDate": "2010-11-01"
-      }
-    ],
+    "currentlyReceiving": [],
     "potentiallyEligibleFor": [],
     "previousClaims": []
   },

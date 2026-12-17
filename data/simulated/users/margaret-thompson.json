@@ -130,14 +130,7 @@
         "reason": "Single occupancy discount"
       }
     ],
-    "previousClaims": [
-      {
-        "type": "Bereavement Support Payment",
-        "startDate": "2019-11-20",
-        "endDate": "2021-11-20",
-        "reason": "Widowed"
-      }
-    ],
+    "previousClaims": [],
     "potentiallyEligibleFor": [
       "Attendance Allowance (due to arthritis affecting daily living)",
       "Pension Credit (income close to threshold)"

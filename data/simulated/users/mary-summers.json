@@ -140,15 +140,7 @@
     "estatePlanning": "In process - considering trusts and gifting strategies"
   },
   "benefits": {
-    "currentlyReceiving": [
-      {
-        "type": "State Pension (Mary)",
-        "amount": 203.85,
-        "frequency": "weekly",
-        "startDate": "2025-06-15",
-        "annualAmount": 10600
-      }
-    ],
+    "currentlyReceiving": [],
     "previousClaims": [],
     "potentiallyEligibleFor": [
       "State Pension (Hugo from November 2026)",

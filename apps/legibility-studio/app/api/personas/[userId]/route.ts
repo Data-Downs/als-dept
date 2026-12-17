@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { withCurrentEntitlements } from "@als/schemas";
+import { checkBenefitRules, withCurrentEntitlements } from "@als/schemas";
 import {
   getUser,
   updateUser,
@@ -58,6 +58,18 @@ export async function PUT(
     }
 
     if (userUpdates) {
+      const alreadyThere = checkBenefitRules(existing);
+      const introduced = checkBenefitRules({
+        ...existing,
+        ...userUpdates,
+      }).filter((problem) => !alreadyThere.includes(problem));
+      if (introduced.length > 0) {
+        return NextResponse.json(
+          { error: `Not saved. ${introduced.join(" ")}` },
+          { status: 400 },
+        );
+      }
+
       // Preserve the ID — don't allow overwriting it
       await updateUser(userId, { ...userUpdates, id: userId });
     }

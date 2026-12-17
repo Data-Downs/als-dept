@@ -9,7 +9,7 @@
 
 import { getAnthropicAdapter } from "./adapter-init";
 import type { AnthropicChatOutput } from "@als/adapters";
-import { benefitRatesFor } from "@als/schemas";
+import { benefitRatesFor, checkBenefitRules } from "@als/schemas";
 
 export interface GeneratePersonaOptions {
   suggestedName?: string;
@@ -347,9 +347,32 @@ export async function generatePersona(
   scenarioDescription: string,
   options?: GeneratePersonaOptions,
 ): Promise<Record<string, unknown>> {
+  const first = await generateOnce(scenarioDescription, options);
+  const problems = checkBenefitRules(first);
+  if (problems.length === 0) return first;
+
+  const second = await generateOnce(scenarioDescription, options, problems);
+  const remaining = checkBenefitRules(second);
+  if (remaining.length > 0) {
+    throw new Error(
+      `The generated persona holds benefits a real person could not: ${remaining.join(" ")} Please try again.`,
+    );
+  }
+  return second;
+}
+
+async function generateOnce(
+  scenarioDescription: string,
+  options?: GeneratePersonaOptions,
+  problemsToAvoid: string[] = [],
+): Promise<Record<string, unknown>> {
   // 1. Build prompts
   const systemPrompt = buildSystemPrompt();
-  const userPrompt = buildUserPrompt(scenarioDescription, options);
+  const userPrompt =
+    buildUserPrompt(scenarioDescription, options) +
+    (problemsToAvoid.length > 0
+      ? `\n\nA previous attempt was rejected for these reasons. Do not repeat them:\n${problemsToAvoid.map((problem) => `- ${problem}`).join("\n")}`
+      : "");
 
   // 2. Call LLM
   const adapter = getAnthropicAdapter();

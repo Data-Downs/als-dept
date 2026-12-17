@@ -17,11 +17,10 @@ const personas = readdirSync(usersDir)
   }));
 
 // Claims the calculator cannot yet price. Each needs a fact the persona does
-// not hold, or is a claim the person could not really have.
+// not hold.
 const NOT_YET_CALCULATED = [
   "margaret-thompson: State Pension",
   "margaret-thompson: Council Tax Reduction",
-  "mary-summers: State Pension (Mary)",
 ];
 
 describe("state pension age", () => {
@@ -82,6 +81,46 @@ describe("benefit amounts", () => {
       weeklyAmount: 241.3,
       annualAmount: 12547.6,
     });
+  });
+});
+
+describe("claims that end by themselves", () => {
+  const persona = {
+    date_of_birth: "1980-01-01",
+    children: [{ dateOfBirth: "2012-01-01" }],
+    benefits: {
+      currentlyReceiving: [{ type: "Child Benefit", startDate: "2012-02-01" }],
+      previousClaims: [],
+    },
+  };
+
+  it("stay current while a child qualifies", () => {
+    const current = withCurrentEntitlements(persona, today);
+    expect(current.benefits.currentlyReceiving).toHaveLength(1);
+    expect(current.benefits.previousClaims).toEqual([]);
+  });
+
+  it("move to previous claims when the youngest child turns 16", () => {
+    const later = withCurrentEntitlements(persona, new Date("2028-02-01"));
+    expect(later.benefits.currentlyReceiving).toEqual([]);
+    expect(later.benefits.previousClaims).toEqual([
+      {
+        type: "Child Benefit",
+        startDate: "2012-02-01",
+        endDate: "2028-01-01",
+        endReason: "The youngest child no longer qualifies",
+      },
+    ]);
+  });
+
+  it("end Universal Credit at State Pension age", () => {
+    const claimant = {
+      date_of_birth: "1962-03-01",
+      benefits: { currentlyReceiving: [{ type: "Universal Credit" }] },
+    };
+    const later = withCurrentEntitlements(claimant, new Date("2029-03-02"));
+    expect(later.benefits.currentlyReceiving).toEqual([]);
+    expect(later.benefits.previousClaims[0].endDate).toBe("2029-03-01");
   });
 });
 
