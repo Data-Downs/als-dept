@@ -22,7 +22,7 @@ vi.mock("@anthropic-ai/sdk", () => {
             },
           ],
           stop_reason: "end_turn",
-          model: "claude-sonnet-4-5-20250929",
+          model: "claude-sonnet-4-6",
           usage: { input_tokens: 100, output_tokens: 200 },
         }),
       };

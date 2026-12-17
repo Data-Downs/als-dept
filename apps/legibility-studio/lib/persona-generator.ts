@@ -349,7 +349,7 @@ export async function generatePersona(
     input: {
       systemPrompt,
       messages: [{ role: "user", content: userPrompt }],
-      model: "claude-sonnet-4-5-20250929",
+      model: "claude-sonnet-4-6",
       maxTokens: 16000,
       thinkingBudget: 8000,
     },

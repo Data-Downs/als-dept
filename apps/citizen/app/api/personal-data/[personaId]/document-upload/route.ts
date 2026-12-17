@@ -90,7 +90,7 @@ Return ONLY valid JSON, no markdown fences, no explanation.`;
             ],
           },
         ],
-        model: "claude-sonnet-4-5-20250929",
+        model: "claude-sonnet-4-6",
         maxTokens: 2048,
         thinkingBudget: 1024,
       },
