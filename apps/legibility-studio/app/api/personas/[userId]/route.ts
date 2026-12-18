@@ -5,14 +5,22 @@ import {
   updateUser,
   getWalletCredentialTypes,
 } from "@/lib/persona-store";
+import { asOfDate } from "@/lib/as-of";
 
 const OPEN_TO_ANY_ORIGIN = { "Access-Control-Allow-Origin": "*" };
 
 export async function GET(
-  _req: NextRequest,
+  req: NextRequest,
   { params }: { params: Promise<{ userId: string }> },
 ) {
   const { userId } = await params;
+  const asOf = asOfDate(req.nextUrl.searchParams.get("asOf"));
+  if (asOf === null) {
+    return NextResponse.json(
+      { error: "asOf must be a date like 2036-04-06" },
+      { status: 400, headers: OPEN_TO_ANY_ORIGIN },
+    );
+  }
 
   try {
     const user = await getUser(userId);
@@ -25,7 +33,7 @@ export async function GET(
 
     const credentialTypes = await getWalletCredentialTypes();
 
-    const current = withCurrentEntitlements(user);
+    const current = withCurrentEntitlements(user, asOf);
 
     return NextResponse.json(
       { user: current, credentialTypes },

@@ -1,11 +1,19 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
+import { asOfDate } from "@/lib/as-of";
 import { ageOn, recordedRelationships } from "@als/schemas";
 import { getAllFamilies } from "@/lib/family-store";
 import { getAllUsers } from "@/lib/persona-store";
 
 const OPEN_TO_ANY_ORIGIN = { "Access-Control-Allow-Origin": "*" };
 
-export async function GET() {
+export async function GET(req: NextRequest) {
+  const asOf = asOfDate(req.nextUrl.searchParams.get("asOf"));
+  if (asOf === null) {
+    return NextResponse.json(
+      { error: "asOf must be a date like 2036-04-06" },
+      { status: 400, headers: OPEN_TO_ANY_ORIGIN },
+    );
+  }
   try {
     const [users, families] = await Promise.all([
       getAllUsers(),
@@ -28,7 +36,7 @@ export async function GET() {
         personaName: (u.personaName as string) ?? u.name,
         description: (u.description as string) ?? "",
         color: (u.color as string) ?? "#505a5f",
-        age: dateOfBirth ? ageOn(dateOfBirth) : (u.age as number),
+        age: dateOfBirth ? ageOn(dateOfBirth, asOf) : (u.age as number),
         family: (() => {
           const family = families.find((candidate) =>
             candidate.members.some((member) => member.personId === u.id),

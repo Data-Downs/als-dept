@@ -695,6 +695,8 @@ export {
   derivedRelationships,
   recordedRelationships,
 } from "./family";
+export { applyLifeEvent, applyLifeEvents } from "./life-events";
+export type { LifeEvent, FamilyState, LifeEventResult } from "./life-events";
 export type {
   Family,
   FamilyMember,

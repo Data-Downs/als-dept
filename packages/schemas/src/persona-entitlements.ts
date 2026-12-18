@@ -246,8 +246,14 @@ export function withCurrentEntitlements<T extends object>(
   const source = persona as Json;
   const result: Json = { ...source };
 
+  const died =
+    typeof source.dateOfDeath === "string" &&
+    source.dateOfDeath <= today.toISOString().slice(0, 10)
+      ? source.dateOfDeath
+      : undefined;
   const dateOfBirth = dateOfBirthOf(source);
-  if (dateOfBirth && "age" in source) result.age = ageOn(dateOfBirth, today);
+  if (dateOfBirth && "age" in source)
+    result.age = ageOn(dateOfBirth, died ? new Date(died) : today);
 
   const benefits = source.benefits as Json | undefined;
   const claims = benefits?.currentlyReceiving;
@@ -258,7 +264,9 @@ export function withCurrentEntitlements<T extends object>(
   const ended: Json[] = [];
   for (const claim of claims as Json[]) {
     const type = String(claim.type ?? "");
-    const ending = claimEnding(claim, source, today);
+    const ending = died
+      ? { endDate: died, endReason: "Died" }
+      : claimEnding(claim, source, today);
     if (ending) {
       ended.push({ ...claim, ...ending });
       continue;

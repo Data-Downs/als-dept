@@ -24,6 +24,7 @@ export interface Partnership {
   between: [string, string];
   type: PartnershipType;
   since?: string;
+  ended?: string;
 }
 
 export interface ParentLink {
