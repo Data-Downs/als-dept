@@ -6,6 +6,7 @@ import {
   fillBrief,
   fillGaps,
   isAdult,
+  passagesAbout,
   withFactsHeldByFamily,
   withoutOtherPeople,
 } from "../apps/legibility-studio/lib/persona-fill";
@@ -108,5 +109,64 @@ describe("Filling in a thin person", () => {
         ["jo"],
       ),
     ).toEqual({ employment: { sam: { employer: "A" } }, income: 1 });
+  });
+
+  it("hands over what relatives' records already say about the person", () => {
+    const family: Family = {
+      id: "example-family",
+      name: "Example family",
+      members: [
+        { personId: "pat-example", generation: -1, livesAtFamilyAddress: false },
+        { personId: "sam-example", generation: 0, livesAtFamilyAddress: true },
+        { personId: "kit-example", generation: 1, livesAtFamilyAddress: true },
+      ],
+      partnerships: [{ between: ["sam-example", "jo-example"], type: "living-together" }],
+      parentLinks: [
+        { child: "sam-example", parent: "pat-example", role: "mother", type: "birth" },
+        { child: "kit-example", parent: "sam-example", role: "parent", type: "birth" },
+      ],
+    };
+    const pat = {
+      id: "pat-example",
+      name: "Pat Example",
+      date_of_birth: "1950-02-03",
+      primaryContact: { firstName: "Pat", lastName: "Example" },
+    };
+    const people = {
+      "pat-example": pat,
+      "sam-example": {
+        id: "sam-example",
+        name: "Sam Example",
+        description: "Lecturer supporting a recently bereaved mother",
+        family: {
+          notes: "Kit starts secondary school next year.",
+          caringResponsibilities: { mother: { location: "Placeholder Town", widowedOn: "2025-12-18" } },
+          dependents: [{ firstName: "Pat", dateOfBirth: "1950-02-03", careNeeds: "Help with shopping" }],
+        },
+        _fieldSources: { note: "Pat" },
+      },
+      "jo-example": { id: "jo-example", name: "Jo Example" },
+      "kit-example": {
+        id: "kit-example",
+        name: "Kit Example",
+        family: { notes: "Sam's mother collects Kit from school on Fridays.", pets: "A mother cat" },
+      },
+    };
+    expect(passagesAbout(pat, family, people)).toEqual([
+      {
+        from: "Sam Example",
+        passages: [
+          "description: Lecturer supporting a recently bereaved mother",
+          'family.caringResponsibilities.mother: {"location":"Placeholder Town","widowedOn":"2025-12-18"}',
+          'family.dependents.0: {"firstName":"Pat","dateOfBirth":"1950-02-03","careNeeds":"Help with shopping"}',
+        ],
+      },
+      { from: "Kit Example", passages: ["family.notes: Sam's mother collects Kit from school on Fridays."] },
+    ]);
+    const brief = fillBrief(pat, family, people, today);
+    expect(brief).toContain("What their relatives' records already say about them");
+    expect(brief).toContain("2025-12-18");
+    expect(brief).not.toContain("secondary school");
+    expect(brief).toContain("Sam Example and Jo Example live together as partners and are not married");
   });
 });
