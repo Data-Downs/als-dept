@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { asOfDate } from "@/lib/as-of";
-import { ageOn, recordedRelationships } from "@als/schemas";
+import { ageOn, cohortsOf, recordedRelationships } from "@als/schemas";
+import { COHORT_GROUPS } from "@/lib/cohort-store";
 import { getAllFamilies } from "@/lib/family-store";
 import { getAllUsers } from "@/lib/persona-store";
 
@@ -19,6 +20,8 @@ export async function GET(req: NextRequest) {
       getAllUsers(),
       getAllFamilies(),
     ]);
+    const people = Object.fromEntries(users.map((user) => [user.id as string, user]));
+    const allCohorts = COHORT_GROUPS.flatMap((group) => group.cohorts);
     const firstNameOf = (id: string) => {
       const person = users.find((user) => user.id === id);
       return String(person?.name ?? id).split(" ")[0];
@@ -37,6 +40,15 @@ export async function GET(req: NextRequest) {
         description: (u.description as string) ?? "",
         color: (u.color as string) ?? "#505a5f",
         age: dateOfBirth ? ageOn(dateOfBirth, asOf) : (u.age as number),
+        cohorts: cohortsOf(
+          u.id as string,
+          families.find((candidate) =>
+            candidate.members.some((member) => member.personId === u.id),
+          ),
+          people,
+          allCohorts,
+          asOf,
+        ).map((cohort) => cohort.name),
         family: (() => {
           const family = families.find((candidate) =>
             candidate.members.some((member) => member.personId === u.id),

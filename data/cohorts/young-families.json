@@ -1,0 +1,89 @@
+{
+  "id": "young-families",
+  "name": "Young families",
+  "definition": "Adults with one or more dependent children. Parents may be single or partnered, whether married, in a civil partnership or living together.",
+  "cohorts": [
+    {
+      "id": "yf1-expectant-mother",
+      "name": "An expectant mother",
+      "definition": "Someone who is pregnant.",
+      "rule": { "expecting": true },
+      "services": [
+        "Maternity Pay",
+        "Shared Parental Leave",
+        "Maternity Allowance",
+        "Maternity Exemption Certificate",
+        "Healthy Start",
+        "Request a baby loss certificate",
+        "Register a stillbirth",
+        "Get help with childcare costs"
+      ]
+    },
+    {
+      "id": "yf2-mother-with-new-baby",
+      "name": "A mother with a new baby",
+      "definition": "A mother who gave birth within the last 12 months.",
+      "rule": { "parentRole": "mother", "youngestChildUnderMonths": 12 },
+      "services": [
+        "Child Benefit",
+        "Universal Credit",
+        "Healthy Start",
+        "Sign in to your childcare account",
+        "Register a birth",
+        "Get a child passport"
+      ]
+    },
+    {
+      "id": "yf3-young-mother",
+      "name": "A young mother",
+      "definition": "A mother aged 16 to 24 with at least one child.",
+      "rule": { "parentRole": "mother", "age": { "min": 16, "max": 24 }, "dependentChild": true },
+      "services": [
+        "Universal Credit",
+        "Healthy Start",
+        "Child Benefit",
+        "Child Maintenance",
+        "Get help with childcare costs"
+      ]
+    },
+    {
+      "id": "yf4-striving-single-mother",
+      "name": "A striving single mother",
+      "definition": "A single parent with at least one child who has a special educational need, out of work or working part time.",
+      "rule": {
+        "partnered": false,
+        "dependentChild": true,
+        "childWithSpecialNeeds": true,
+        "work": "underemployed"
+      },
+      "services": [
+        "Universal Credit",
+        "Child Benefit",
+        "Special educational needs and disability (SEND)",
+        "Education, health and care plans",
+        "Disability Living Allowance for children",
+        "Find a school",
+        "Get help with childcare costs",
+        "Tax-Free Childcare"
+      ]
+    },
+    {
+      "id": "yf5-working-parent",
+      "name": "A working parent",
+      "definition": "One of two partnered parents, both working, with one or more dependent children under 18.",
+      "rule": {
+        "partnered": true,
+        "dependentChild": true,
+        "work": "working",
+        "partnerWorking": true
+      },
+      "services": [
+        "Child Benefit",
+        "Get help with childcare costs",
+        "School performance tables",
+        "Find a school",
+        "School admissions"
+      ]
+    }
+  ]
+}

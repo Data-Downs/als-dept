@@ -8,6 +8,8 @@ import PersonaCard from "@/components/personas/PersonaCard";
 import FamilyCard, {
   type FamilySummary,
 } from "@/components/families/FamilyCard";
+import CohortCard from "@/components/cohorts/CohortCard";
+import type { CohortSummary } from "@/lib/cohort-store";
 import { Plus } from "lucide-react";
 import {
   DEPARTMENTS,
@@ -27,6 +29,13 @@ interface PersonaSummary {
   income: number;
   savings: number;
   family?: { id: string; name: string; relationships: string[] } | null;
+  cohorts?: string[];
+}
+
+interface CohortGroupSummary {
+  id: string;
+  name: string;
+  definition: string;
 }
 
 export default function PersonasPage() {
@@ -34,7 +43,9 @@ export default function PersonasPage() {
   const [loading, setLoading] = useState(true);
   const [activeDept, setActiveDept] = useState<DepartmentCode | null>(null);
   const [families, setFamilies] = useState<FamilySummary[]>([]);
-  const [view, setView] = useState<"people" | "families">("people");
+  const [cohorts, setCohorts] = useState<CohortSummary[]>([]);
+  const [cohortGroups, setCohortGroups] = useState<CohortGroupSummary[]>([]);
+  const [view, setView] = useState<"people" | "families" | "cohorts">("people");
 
   useEffect(() => {
     fetch("/api/personas")
@@ -48,6 +59,13 @@ export default function PersonasPage() {
       .then((r) => r.json())
       .then((data) => setFamilies(data.families || []))
       .catch(() => setFamilies([]));
+    fetch("/api/cohorts")
+      .then((r) => r.json())
+      .then((data) => {
+        setCohorts(data.cohorts || []);
+        setCohortGroups(data.groups || []);
+      })
+      .catch(() => setCohorts([]));
   }, []);
 
   const filtered = useMemo(() => {
@@ -69,6 +87,7 @@ export default function PersonasPage() {
         title="Test Personas"
         subtitle="View and edit unified user identities used in citizen simulations."
         actions={
+          view !== "cohorts" && (
           <a
             href={view === "families" ? "/families/new" : "/personas/new"}
             className="flex items-center gap-2 px-4 py-2 text-sm bg-studio-accent text-white rounded-lg hover:opacity-90 transition-opacity"
@@ -76,6 +95,7 @@ export default function PersonasPage() {
             <Plus size={16} />
             {view === "families" ? "Add Family" : "Add Persona"}
           </a>
+          )
         }
       />
 
@@ -88,6 +108,7 @@ export default function PersonasPage() {
               [
                 ["people", "People", users.length],
                 ["families", "Families", families.length],
+                ["cohorts", "Cohorts", cohorts.length],
               ] as const
             ).map(([key, label, count]) => (
               <button
@@ -106,7 +127,31 @@ export default function PersonasPage() {
             ))}
           </div>
 
-          {view === "families" ? (
+          {view === "cohorts" ? (
+            <div className="flex flex-col gap-6">
+              {cohortGroups.map((group) => {
+                const inGroup = cohorts.filter((c) => c.group === group.id);
+                const withPeople = inGroup.filter((c) => c.members.length > 0).length;
+                return (
+                  <section key={group.id} className="flex flex-col gap-4">
+                    <div>
+                      <h2 className="text-base font-bold text-gray-900">{group.name}</h2>
+                      <p className="text-xs leading-[18px] text-gray-600">
+                        {group.definition} {withPeople} of {inGroup.length} cohorts{" "}
+                        {withPeople === 1 ? "has" : "have"} people in{" "}
+                        {withPeople === 1 ? "it" : "them"} today.
+                      </p>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                      {inGroup.map((cohort) => (
+                        <CohortCard key={cohort.id} cohort={cohort} />
+                      ))}
+                    </div>
+                  </section>
+                );
+              })}
+            </div>
+          ) : view === "families" ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {families.map((family) => (
                 <FamilyCard key={family.id} family={family} />

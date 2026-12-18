@@ -80,7 +80,8 @@ function isActive(pathname: string, item: NavItem): boolean {
   if (item.matchPrefix) {
     return (
       pathname.startsWith(item.matchPrefix) ||
-      (item.href === "/personas" && pathname.startsWith("/families"))
+      (item.href === "/personas" &&
+        (pathname.startsWith("/families") || pathname.startsWith("/cohorts")))
     );
   }
   return pathname === item.href;

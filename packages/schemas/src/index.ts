@@ -707,6 +707,8 @@ export {
   derivedRelationships,
   recordedRelationships,
 } from "./family";
+export { cohortCoverage, cohortsOf, matchesCohortRule } from "./cohorts";
+export type { Cohort, CohortGroup, CohortRule } from "./cohorts";
 export { applyLifeEvent, applyLifeEvents } from "./life-events";
 export type { LifeEvent, FamilyState, LifeEventResult } from "./life-events";
 export type {

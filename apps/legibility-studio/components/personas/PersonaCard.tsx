@@ -14,6 +14,7 @@ interface PersonaCardUser {
   income: number;
   savings: number;
   family?: { id: string; name: string; relationships: string[] } | null;
+  cohorts?: string[];
 }
 
 const EMPLOYMENT_COLORS: Record<string, string> = {
@@ -113,6 +114,14 @@ export default function PersonaCard({ user }: { user: PersonaCardUser }) {
             {[user.family.name, user.family.relationships.join(", ")]
               .filter(Boolean)
               .join(" · ")}
+          </p>
+        )}
+        {user.cohorts && user.cohorts.length > 0 && (
+          <p
+            className={`text-xs text-gray-600 ${user.family ? "mt-1" : "mt-3 pt-3 border-t border-studio-border"}`}
+          >
+            {user.cohorts.length === 1 ? "Cohort" : "Cohorts"}:{" "}
+            {user.cohorts.join(", ")}
           </p>
         )}
       </div>
