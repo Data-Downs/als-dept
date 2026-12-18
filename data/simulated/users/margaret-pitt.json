@@ -1,0 +1,263 @@
+{
+  "id": "margaret-pitt",
+  "name": "Margaret Pitt",
+  "personaName": "Margaret Pitt",
+  "description": "Helen Pitt's mother, 76, known as Mags. Widowed in December 2025 and living alone in Kingston upon Thames, about an hour's drive from Helen. Struggling with grief, running the house alone and the household finances. Helen visits once or twice a week and phones more and more often.",
+  "date_of_birth": "1950-09-04",
+  "age": 76,
+  "jurisdiction": "England",
+  "credentials": [
+    {
+      "type": "national-insurance",
+      "issuer": "HMRC",
+      "number": "MW234567B",
+      "issued": "1968-09-04",
+      "status": "valid"
+    },
+    {
+      "type": "passport",
+      "issuer": "HM Passport Office",
+      "number": "531847629",
+      "issued": "2021-05-14",
+      "expires": "2031-05-14",
+      "status": "valid"
+    },
+    {
+      "type": "proof-of-address",
+      "issuer": "Kingston Council",
+      "number": "KC-CTAX-2026-MW29CP",
+      "issued": "2026-04-01",
+      "expires": "2027-03-31",
+      "status": "valid"
+    }
+  ],
+  "primaryContact": {
+    "firstName": "Margaret",
+    "lastName": "Pitt",
+    "dateOfBirth": "1950-09-04",
+    "middleName": "Joan",
+    "nationalInsuranceNumber": "MW234567B",
+    "email": "mags.pitt@btinternet.com",
+    "phone": "07823 041562"
+  },
+  "address": {
+    "city": "Kingston upon Thames",
+    "country": "England",
+    "line_1": "29 Canbury Park Road",
+    "county": "Surrey",
+    "postcode": "KT2 6LQ"
+  },
+  "familyId": "pitt-family",
+  "_fieldSources": {
+    "primaryContact.firstName": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    },
+    "primaryContact.dateOfBirth": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    }
+  },
+  "national_insurance_number": "MW234567B",
+  "employment_status": "retired",
+  "income": 10575,
+  "savings": 22400,
+  "bank_account": true,
+  "over_70": true,
+  "pension_qualifying_years": 39,
+  "deceased": {
+    "spouse": {
+      "firstName": "Geoffrey",
+      "lastName": "Pitt",
+      "dateOfBirth": "1948-03-22",
+      "dateOfDeath": "2025-12-18",
+      "relationship": "husband"
+    }
+  },
+  "employment": {
+    "status": "Retired",
+    "previousEmployer": "Royal Borough of Kingston upon Thames – Libraries Service",
+    "previousJobTitle": "Library Assistant",
+    "retirementDate": "2015-09-04",
+    "pension": {
+      "statePension": true,
+      "privatePension": "Local Government Pension Scheme (LGPS)"
+    }
+  },
+  "financials": {
+    "householdIncome": 10575,
+    "currentAccount": {
+      "bank": "NatWest",
+      "sortCode": "60-10-29",
+      "accountNumber": "47821903",
+      "balance": 1840
+    },
+    "savingsAccount": {
+      "bank": "NatWest",
+      "sortCode": "60-10-29",
+      "accountNumber": "58834710",
+      "balance": 22400
+    },
+    "statePension": {
+      "weeklyAmount": 184.9,
+      "annualAmount": 9614.8
+    },
+    "privatePension": {
+      "provider": "Local Government Pension Scheme (LGPS)",
+      "monthlyAmount": 80,
+      "annualAmount": 960
+    },
+    "councilTaxBand": "D",
+    "councilTaxAnnual": 2186
+  },
+  "benefits": {
+    "currentlyReceiving": [
+      {
+        "type": "State Pension (Basic)",
+        "amount": 184.9,
+        "frequency": "weekly",
+        "startDate": "2015-09-04",
+        "reason": "Reached state pension age; 39 qualifying NI years"
+      }
+    ],
+    "previousClaims": [],
+    "potentiallyEligibleFor": [
+      "Pension Credit (Guarantee Credit) – approximately £34 per week unclaimed",
+      "Council Tax Reduction",
+      "Attendance Allowance (lower rate) – if daily living needs increase",
+      "Bereavement Support (not applicable – over state pension age at time of bereavement)",
+      "Cold Weather Payment",
+      "Free NHS dental treatment and sight tests"
+    ]
+  },
+  "healthInfo": {
+    "gpSurgery": "Canbury Medical Centre, Kingston upon Thames",
+    "nhsNumber": "485 621 3907",
+    "conditions": [
+      {
+        "name": "Essential hypertension",
+        "diagnosed": "2012-03-00",
+        "severity": "mild–moderate",
+        "management": "Daily medication, annual review with GP"
+      },
+      {
+        "name": "Osteoarthritis (hands and right knee)",
+        "diagnosed": "2018-07-00",
+        "severity": "mild",
+        "management": "Paracetamol as needed, physio exercises"
+      },
+      {
+        "name": "Bereavement-related depression and anxiety",
+        "diagnosed": "2026-01-15",
+        "severity": "moderate",
+        "management": "GP monitoring; referred to IAPT talking therapies January 2026; waiting list"
+      },
+      {
+        "name": "Mild hearing loss (bilateral)",
+        "diagnosed": "2023-05-00",
+        "severity": "mild",
+        "management": "NHS hearing aids fitted 2024"
+      }
+    ],
+    "medications": [
+      {
+        "name": "Amlodipine",
+        "dosage": "5mg once daily",
+        "purpose": "Hypertension"
+      },
+      {
+        "name": "Paracetamol",
+        "dosage": "500mg as required (max 4g/day)",
+        "purpose": "Osteoarthritis pain relief"
+      },
+      {
+        "name": "Sertraline",
+        "dosage": "50mg once daily",
+        "purpose": "Bereavement-related depression"
+      }
+    ],
+    "mobilityAids": [
+      "Walking stick (occasional, right knee)"
+    ],
+    "hospitalAppointments": [
+      {
+        "type": "Cardiology / blood pressure monitoring",
+        "frequency": "Annual",
+        "lastAppointment": "2026-09-10"
+      },
+      {
+        "type": "Audiology (hearing aid check)",
+        "frequency": "Annual",
+        "lastAppointment": "2026-06-03"
+      }
+    ]
+  },
+  "housing": {
+    "type": "Owner occupier",
+    "monthlyMortgage": 0,
+    "purchaseDate": "1982-06-01",
+    "currentValue": 385000,
+    "numberOfBedrooms": 3,
+    "propertyType": "Semi-detached house",
+    "notes": "Mortgage fully paid off. Geoffrey was the main administrator of household finances; Margaret is now learning to manage bills, direct debits and council tax for the first time alone."
+  },
+  "family": {
+    "children": [
+      {
+        "firstName": "Helen",
+        "lastName": "Pitt",
+        "dateOfBirth": "1974-10-15"
+      }
+    ],
+    "notes": "Margaret is widowed since December 2025. She lives alone in the family home. Her daughter Helen (born 1974-10-15) lives approximately one hour's drive away and visits once or twice a week, phoning increasingly often. Helen has an 11-year-old daughter, Ariel Pitt (born 2015-03-12). Margaret has not had to manage the household finances independently before and is anxious about direct debits, bills and council tax. She is currently on a waiting list for bereavement counselling.",
+    "supportNetwork": [
+      "Helen Pitt (daughter) – visits weekly, increasing phone contact",
+      "Ariel Pitt (granddaughter) – occasional visits, a source of comfort",
+      "Neighbour Pauline from across the road – informal check-ins",
+      "Canbury Medical Centre GP Dr Okonkwo",
+      "Kingston Bereavement Service (referred, awaiting first appointment)"
+    ]
+  },
+  "vehicles": [
+    {
+      "make": "Vauxhall",
+      "model": "Corsa",
+      "year": 2014,
+      "color": "Silver",
+      "registrationNumber": "GK14 BHJ",
+      "owner": "Margaret Pitt",
+      "motExpiry": "2027-03-18",
+      "taxExpiry": "2027-01-31",
+      "insuranceExpiry": "2027-02-28",
+      "businessUse": false,
+      "annualMileage": 2800,
+      "notes": "Geoffrey was the main driver. Margaret drives rarely and only locally. Helen and Margaret are both anxious about whether she should continue driving. No incidents to date."
+    }
+  ],
+  "communicationStyle": {
+    "tone": "Warm but hesitant; polite and self-deprecating; apologises frequently; becomes emotional or confused when overwhelmed by paperwork or financial questions; calls herself Mags",
+    "techSavvy": "Low. Has a basic smartphone Helen set up for her but strongly prefers telephone or face-to-face. Can send text messages and use the camera. Struggles with apps, online forms and passwords. Geoffrey handled all online banking.",
+    "primaryConcerns": [
+      "Not having enough money coming in to cover the bills Geoffrey used to pay",
+      "Not knowing what she's entitled to and being too proud or confused to ask",
+      "Making a mistake with the finances and having to ask Helen to bail her out",
+      "Being lonely in the house but not wanting to be a burden to Helen",
+      "Losing her independence if her health deteriorates"
+    ],
+    "typicalPhrases": [
+      "Geoffrey always dealt with all of that — I wouldn't know where to start, love.",
+      "I don't want to make a fuss, I'm sure I'll manage.",
+      "Helen keeps saying I should ring someone but I never know who to ring.",
+      "I'm not very good with computers, I'm afraid — is there a form I can fill in by hand?",
+      "I don't want to be taking money I'm not really entitled to.",
+      "Could you just explain it slowly? I want to make sure I understand before I agree to anything."
+    ]
+  },
+  "_generation": {
+    "on": "2026-12-18",
+    "how": "filled",
+    "costUsd": 0.0763
+  }
+}

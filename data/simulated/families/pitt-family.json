@@ -9,6 +9,11 @@
   "householdIncome": 33629,
   "members": [
     {
+      "personId": "margaret-pitt",
+      "generation": -1,
+      "livesAtFamilyAddress": false
+    },
+    {
       "personId": "helen-pitt",
       "generation": 0,
       "livesAtFamilyAddress": true
@@ -21,6 +26,12 @@
   ],
   "partnerships": [],
   "parentLinks": [
+    {
+      "child": "helen-pitt",
+      "parent": "margaret-pitt",
+      "role": "mother",
+      "type": "birth"
+    },
     {
       "child": "ariel-pitt",
       "parent": "helen-pitt",

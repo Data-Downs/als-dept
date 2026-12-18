@@ -9,6 +9,11 @@
   "combinedAnnualIncome": 183400,
   "members": [
     {
+      "personId": "margaret-evans",
+      "generation": -1,
+      "livesAtFamilyAddress": true
+    },
+    {
       "personId": "mary-summers",
       "generation": 0,
       "livesAtFamilyAddress": true
@@ -44,6 +49,12 @@
     }
   ],
   "parentLinks": [
+    {
+      "child": "mary-summers",
+      "parent": "margaret-evans",
+      "role": "mother",
+      "type": "birth"
+    },
     {
       "child": "sophie-summers",
       "parent": "mary-summers",

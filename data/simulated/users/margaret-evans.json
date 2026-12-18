@@ -1,0 +1,252 @@
+{
+  "id": "margaret-evans",
+  "name": "Margaret Evans",
+  "personaName": "Margaret Evans",
+  "description": "Mary Summers's mother, 88. Has lived with Mary and Hugo at their home since 2023 after her health declined. Moderate dementia and mobility issues; needs daily help with personal care and medication. A private carer visits three times a week. Mary and Hugo hold registered lasting powers of attorney for her, for health and welfare and for property and financial affairs.",
+  "date_of_birth": "1938-02-12",
+  "age": 88,
+  "jurisdiction": "England",
+  "credentials": [
+    {
+      "type": "national-insurance",
+      "issuer": "HMRC",
+      "number": "ME483921A",
+      "issued": "1956-02-12",
+      "status": "valid"
+    },
+    {
+      "type": "passport",
+      "issuer": "HM Passport Office",
+      "number": "504871236",
+      "issued": "2010-05-14",
+      "expires": "2020-05-14",
+      "status": "expired"
+    }
+  ],
+  "primaryContact": {
+    "firstName": "Margaret",
+    "middleName": "Anne",
+    "lastName": "Evans",
+    "dateOfBirth": "1938-02-12",
+    "nationalInsuranceNumber": "ME483921A",
+    "email": "mary.summers@btinternet.com",
+    "phone": "07823456791"
+  },
+  "address": {
+    "line_1": "12 Barnsbury Square",
+    "city": "London",
+    "postcode": "N1 1JL",
+    "country": "England"
+  },
+  "familyId": "summers-family",
+  "_fieldSources": {
+    "primaryContact.firstName": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    },
+    "primaryContact.dateOfBirth": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    }
+  },
+  "national_insurance_number": "ME483921A",
+  "employment_status": "retired",
+  "income": 9615,
+  "savings": 18200,
+  "bank_account": true,
+  "over_70": true,
+  "employment": {
+    "status": "Retired",
+    "previousEmployer": "London Borough of Islington – Public Libraries Service",
+    "previousJobTitle": "Library Assistant",
+    "retirementDate": "1998-02-28",
+    "pension": {
+      "type": "State Pension (Basic)",
+      "weeklyAmount": 184.9,
+      "annualAmount": 9614.8
+    }
+  },
+  "financials": {
+    "householdIncome": 9615,
+    "currentAccount": {
+      "bank": "NatWest",
+      "sortCode": "60-00-01",
+      "accountNumber": "11223344",
+      "balance": 3200
+    },
+    "savingsAccount": {
+      "bank": "NatWest",
+      "sortCode": "60-00-01",
+      "accountNumber": "55667788",
+      "balance": 15000
+    },
+    "statePension": {
+      "weeklyAmount": 184.9,
+      "annualAmount": 9614.8
+    },
+    "notes": "All accounts managed under registered Lasting Power of Attorney for Property and Financial Affairs, held by Mary Summers (born 1961-06-15) and Hugo Summers (born 1959-11-03). Pension Credit top-up in payment: £53.10/week. Attendance Allowance higher rate in payment: £114.60/week. Margaret does not independently conduct financial transactions."
+  },
+  "benefits": {
+    "currentlyReceiving": [
+      {
+        "type": "State Pension (Basic)",
+        "amount": 184.9,
+        "frequency": "weekly",
+        "startDate": "1998-02-12",
+        "reason": "Reached state pension age; pre-April 2016 retiree on basic state pension"
+      },
+      {
+        "type": "Pension Credit (Guarantee Credit top-up)",
+        "amount": 53.1,
+        "frequency": "weekly",
+        "startDate": "2023-09-01",
+        "reason": "Income below guaranteed minimum of £238.00/week for single claimant; difference made up by Pension Credit. Claim managed under LPA."
+      },
+      {
+        "type": "Attendance Allowance (Higher Rate)",
+        "amount": 114.6,
+        "frequency": "weekly",
+        "startDate": "2023-11-01",
+        "reason": "Requires frequent help throughout the day and night with personal care due to moderate dementia and mobility impairment. Claim managed under LPA."
+      }
+    ],
+    "previousClaims": [],
+    "potentiallyEligibleFor": [
+      "Council Tax Reduction (single-person or severe mental impairment disregard on behalf of household)",
+      "NHS Continuing Healthcare Assessment",
+      "Carer's Allowance (claimable by Mary Summers as primary carer)"
+    ]
+  },
+  "healthInfo": {
+    "gpSurgery": "Barnsbury Medical Practice, 15 Barnsbury Street, London N1 1PN",
+    "nhsNumber": "485 777 3456",
+    "conditions": [
+      {
+        "name": "Moderate dementia (Alzheimer's type)",
+        "diagnosed": "2022-07-18",
+        "severity": "Moderate",
+        "management": "Prescribed donepezil; regular memory clinic review at Whittington Hospital; daily supervision and personal care provided by Mary Summers and private carer visits three times a week"
+      },
+      {
+        "name": "Reduced mobility / risk of falls",
+        "diagnosed": "2022-10-05",
+        "severity": "Moderate",
+        "management": "Uses wheeled walking frame indoors; wheelchair for outings; fall prevention assessment completed 2023; grab rails fitted at 12 Barnsbury Square"
+      },
+      {
+        "name": "Hypertension",
+        "diagnosed": "2005-03-11",
+        "severity": "Mild–moderate",
+        "management": "Managed with amlodipine; monitored by GP"
+      },
+      {
+        "name": "Osteoarthritis (bilateral knees and hips)",
+        "diagnosed": "2015-06-20",
+        "severity": "Moderate",
+        "management": "Pain managed with paracetamol; physiotherapy historically; now managed conservatively given age and dementia"
+      }
+    ],
+    "medications": [
+      {
+        "name": "Donepezil",
+        "dosage": "10 mg once daily",
+        "purpose": "Alzheimer's disease symptom management"
+      },
+      {
+        "name": "Amlodipine",
+        "dosage": "5 mg once daily",
+        "purpose": "Hypertension"
+      },
+      {
+        "name": "Paracetamol",
+        "dosage": "500 mg up to four times daily as required",
+        "purpose": "Osteoarthritis pain relief"
+      },
+      {
+        "name": "Laxido (macrogol)",
+        "dosage": "1 sachet daily",
+        "purpose": "Constipation, common with reduced mobility and codeine-class history"
+      }
+    ],
+    "mobilityAids": [
+      "Wheeled walking frame (Zimmer rollator)",
+      "Wheelchair (self-propel, used for outings)"
+    ],
+    "hospitalAppointments": [
+      {
+        "type": "Memory Clinic – Whittington Hospital",
+        "frequency": "Every 6 months",
+        "lastAppointment": "2026-09-04"
+      },
+      {
+        "type": "GP review (medication and general health)",
+        "frequency": "Every 3 months",
+        "lastAppointment": "2026-10-22"
+      }
+    ]
+  },
+  "family": {
+    "children": [],
+    "notes": "Widowed. Margaret is the mother of Mary Summers (born 1961-06-15). She has been living full-time at 12 Barnsbury Square with Mary and her partner Hugo Summers (born 1959-11-03) since 2023 following a decline in her health. Mary and Hugo jointly hold registered Lasting Powers of Attorney for Margaret covering both (1) health and welfare and (2) property and financial affairs. A private carer attends the property three times per week to assist with personal care. Margaret has three grandchildren: Sophie Summers (born 1995-03-14), Charlotte Summers (born 1997-08-22), and Thomas Summers (born 1999-11-30).",
+    "supportNetwork": [
+      "Mary Summers (daughter and primary carer, lives at same address)",
+      "Hugo Summers (son-in-law and co-LPA holder, lives at same address)",
+      "Private carer (visits three times per week)",
+      "Barnsbury Medical Practice GP team",
+      "Whittington Hospital Memory Clinic"
+    ]
+  },
+  "housing": {
+    "type": "Owner occupier",
+    "notes": "Margaret resides at 12 Barnsbury Square, Islington, London, N1 1JL — the primary residence of Mary and Hugo Summers, which is owned outright by them. She does not hold any property in her own name. Her residency is a full-time dependent carer arrangement. The Summers family also holds a second property (holiday home) at Pen-y-Bryn, Brecon, Wales, which Margaret does not use."
+  },
+  "legalArrangements": {
+    "lastingPowersOfAttorney": [
+      {
+        "type": "Health and Welfare",
+        "attorneys": [
+          "Mary Summers (born 1961-06-15)",
+          "Hugo Summers (born 1959-11-03)"
+        ],
+        "registeredWith": "Office of the Public Guardian",
+        "status": "Active",
+        "notes": "Activated following Margaret's loss of capacity to make consistent health and welfare decisions due to moderate dementia"
+      },
+      {
+        "type": "Property and Financial Affairs",
+        "attorneys": [
+          "Mary Summers (born 1961-06-15)",
+          "Hugo Summers (born 1959-11-03)"
+        ],
+        "registeredWith": "Office of the Public Guardian",
+        "status": "Active",
+        "notes": "Attorneys manage all bank accounts, benefit claims, and financial correspondence on Margaret's behalf"
+      }
+    ]
+  },
+  "communicationStyle": {
+    "tone": "Gentle, often confused, and easily anxious; can be warm and lucid in short bursts but loses the thread of conversations quickly; may repeat herself or refer to past events as though recent; becomes distressed by unfamiliar processes or unexpected visitors",
+    "techSavvy": "No digital literacy; does not use a computer, smartphone or any online services; all official correspondence is handled by Mary and Hugo under LPA",
+    "primaryConcerns": [
+      "Not being a burden on Mary and Hugo",
+      "Confusion about where she is and who is in the house",
+      "Fear of hospitals or being 'put somewhere'",
+      "Comfort, familiar routines and recognising faces"
+    ],
+    "typicalPhrases": [
+      "Is Mary coming home soon? I don't want to be in the way.",
+      "I've already taken my tablets, haven't I? I'm sure I have.",
+      "I used to live on my own, you know. I managed perfectly well.",
+      "Who did you say you were again? I'm sorry, I forget faces.",
+      "I don't want to go to hospital. Can't we just leave it.",
+      "It's very kind of you but I don't really understand what you're asking me."
+    ]
+  },
+  "_generation": {
+    "on": "2026-12-18",
+    "how": "filled",
+    "costUsd": 0.0856
+  }
+}
