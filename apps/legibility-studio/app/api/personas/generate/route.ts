@@ -1,8 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getUser, createUser } from "@/lib/persona-store";
+import { costOf, newUsage } from "@/lib/generation-cost";
 import { generatePersona, nameToId } from "@/lib/persona-generator";
 
 export async function POST(req: NextRequest) {
+  const usage = newUsage();
   try {
     const body = await req.json();
     const { scenarioDescription, suggestedName, servicesOfInterest } = body;
@@ -22,6 +24,7 @@ export async function POST(req: NextRequest) {
     const persona = await generatePersona(scenarioDescription.trim(), {
       suggestedName,
       servicesOfInterest,
+      usage,
     });
 
     // Determine ID
@@ -44,13 +47,14 @@ export async function POST(req: NextRequest) {
     // Save to file
     await createUser(id, persona);
 
-    return NextResponse.json({ success: true, persona, id }, { status: 201 });
+    return NextResponse.json({ success: true, persona, id, cost: costOf(usage) }, { status: 201 });
   } catch (err) {
     console.error("[PersonaGenerate]", err);
     return NextResponse.json(
       {
         error:
           err instanceof Error ? err.message : "Failed to generate persona",
+        cost: costOf(usage),
       },
       { status: 500 },
     );

@@ -3,6 +3,7 @@
  * and parent links) from a plain-English description, and only accepts one
  * that passes the family rules.
  */
+import { GENERATION_MODEL, recordUsage, type GenerationUsage } from "./generation-cost";
 import {
   ageOn,
   checkFamilyRules,
@@ -51,6 +52,7 @@ async function generateOnce(
   description: string,
   today: Date,
   problemsToAvoid: string[],
+  usage?: GenerationUsage,
 ): Promise<Json> {
   const userPrompt =
     `Today's date is ${today.toISOString().slice(0, 10)}.\n\nFamily to create:\n${description}` +
@@ -62,11 +64,12 @@ async function generateOnce(
     input: {
       systemPrompt: SYSTEM_PROMPT,
       messages: [{ role: "user", content: userPrompt }],
-      model: "claude-sonnet-4-6",
+      model: GENERATION_MODEL,
       maxTokens: 8000,
       thinkingBudget: 4000,
     },
   });
+  recordUsage(usage, result.metadata);
   if (!result.success || !result.output) {
     throw new Error(`LLM call failed: ${result.error}`);
   }
@@ -169,11 +172,12 @@ export async function generateFamily(
   taken: Set<string>,
   today: Date = new Date(),
   cohort?: Cohort,
+  usage?: GenerationUsage,
 ): Promise<GeneratedFamily> {
   let problems: string[] = [];
   let missedCohort = false;
   for (let attempt = 0; attempt < 2; attempt++) {
-    const built = buildFamily(await generateOnce(description, today, problems), taken, today);
+    const built = buildFamily(await generateOnce(description, today, problems, usage), taken, today);
     const byId = Object.fromEntries(built.people.map((person) => [person.id as string, person]));
     problems = checkFamilyRules(built.family, byId, today);
     missedCohort = false;

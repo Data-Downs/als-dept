@@ -9,6 +9,7 @@ import {
   recordedRelationships,
   type Family,
 } from "@als/schemas";
+import type { GenerationUsage } from "./generation-cost";
 import { generatePersona } from "./persona-generator";
 
 type Json = Record<string, unknown>;
@@ -159,6 +160,7 @@ export async function fillPerson(
   family: Family | undefined,
   people: Record<string, Json>,
   today: Date = new Date(),
+  usage?: GenerationUsage,
 ): Promise<Json> {
   const person = withFactsHeldByFamily(thin, family, people);
   const others = (family?.members ?? [])
@@ -166,6 +168,7 @@ export async function fillPerson(
     .filter((other) => other && other.id !== person.id);
   const generated = await generatePersona(fillBrief(person, family, people, today), {
     suggestedName: person.name as string,
+    usage,
   });
   const filled = fillGaps(person, withoutOtherPeople(generated, others.map(firstNameOf)));
   const problems = [

@@ -1,10 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { findCohort } from "@/lib/cohort-store";
+import { costOf, newUsage } from "@/lib/generation-cost";
 import { generateFamily } from "@/lib/family-generator";
 import { getAllFamilies, saveFamily } from "@/lib/family-store";
 import { createUser, getAllUsers } from "@/lib/persona-store";
 
 export async function POST(req: NextRequest) {
+  const usage = newUsage();
   try {
     const { description, cohortId } = await req.json();
     if (typeof description !== "string" || description.trim().length < 10) {
@@ -27,14 +29,18 @@ export async function POST(req: NextRequest) {
       taken,
       new Date(),
       cohort,
+      usage,
     );
     for (const person of people) await createUser(person.id as string, person);
     await saveFamily(family);
-    return NextResponse.json({ success: true, id: family.id }, { status: 201 });
+    return NextResponse.json({ success: true, id: family.id, cost: costOf(usage) }, { status: 201 });
   } catch (err) {
     console.error("[FamilyGenerate]", err);
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : "Failed to generate family" },
+      {
+        error: err instanceof Error ? err.message : "Failed to generate family",
+        cost: costOf(usage),
+      },
       { status: 500 },
     );
   }

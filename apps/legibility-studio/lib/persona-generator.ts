@@ -7,6 +7,7 @@
  * Follows the same pattern as artefact-generator.ts.
  */
 
+import { GENERATION_MODEL, recordUsage, type GenerationUsage } from "./generation-cost";
 import { getAnthropicAdapter } from "./adapter-init";
 import type { AnthropicChatOutput } from "@als/adapters";
 import { benefitRatesFor, checkBenefitRules } from "@als/schemas";
@@ -14,6 +15,8 @@ import { benefitRatesFor, checkBenefitRules } from "@als/schemas";
 export interface GeneratePersonaOptions {
   suggestedName?: string;
   servicesOfInterest?: string[];
+  /** Every model call made for this persona is added to it. */
+  usage?: GenerationUsage;
 }
 
 // ── Name → ID helper ──
@@ -381,11 +384,12 @@ async function generateOnce(
     input: {
       systemPrompt,
       messages: [{ role: "user", content: userPrompt }],
-      model: "claude-sonnet-4-6",
+      model: GENERATION_MODEL,
       maxTokens: 16000,
       thinkingBudget: 8000,
     },
   });
+  recordUsage(options?.usage, result.metadata);
 
   if (!result.success || !result.output) {
     throw new Error(`LLM call failed: ${result.error}`);

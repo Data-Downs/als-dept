@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAllFamilies } from "@/lib/family-store";
+import { costOf, newUsage } from "@/lib/generation-cost";
 import { fillPerson, isAdult } from "@/lib/persona-fill";
 import { getAllUsers, updateUser } from "@/lib/persona-store";
 
@@ -9,6 +10,7 @@ export async function POST(
   { params }: { params: Promise<{ userId: string }> },
 ) {
   const { userId } = await params;
+  const usage = newUsage();
   try {
     const { dryRun } = await req.json().catch(() => ({ dryRun: false }));
     const [users, families] = await Promise.all([getAllUsers(), getAllFamilies()]);
@@ -26,14 +28,17 @@ export async function POST(
     const family = families.find((candidate) =>
       candidate.members.some((member) => member.personId === userId),
     );
-    const filled = await fillPerson(person, family, people);
+    const filled = await fillPerson(person, family, people, new Date(), usage);
     const added = Object.keys(filled).filter((key) => !(key in person));
     if (!dryRun) await updateUser(userId, filled);
-    return NextResponse.json({ success: true, saved: !dryRun, added, persona: filled });
+    return NextResponse.json({ success: true, saved: !dryRun, added, cost: costOf(usage), persona: filled });
   } catch (err) {
     console.error("[PersonaFill]", err);
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : "Failed to fill in persona" },
+      {
+        error: err instanceof Error ? err.message : "Failed to fill in persona",
+        cost: costOf(usage),
+      },
       { status: 500 },
     );
   }
