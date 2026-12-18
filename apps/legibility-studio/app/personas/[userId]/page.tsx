@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import PageHeader from "@/components/ui/PageHeader";
 import { isThin } from "@/lib/family-view";
+import { formatUsd, stampInWords, type GenerationStamp } from "@/lib/generation-cost";
 import PersonaForm from "@/components/personas/PersonaForm";
 
 export default function PersonaDetailPage({
@@ -25,6 +26,13 @@ export default function PersonaDetailPage({
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
   const [isFilling, setIsFilling] = useState(false);
+  const [justMade, setJustMade] = useState<"generated" | "filled" | null>(null);
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("generated") !== "1") return;
+    setJustMade("generated");
+    window.history.replaceState(null, "", window.location.pathname);
+  }, []);
 
   useEffect(() => {
     fetch(`/api/personas/${encodeURIComponent(userId)}`)
@@ -53,9 +61,15 @@ export default function PersonaDetailPage({
         body: "{}",
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Failed to fill in the profile");
+      if (!res.ok) {
+        throw new Error(
+          (data.error || "Failed to fill in the profile") +
+            (data.cost?.calls ? ` This attempt cost ${formatUsd(data.cost.costUsd)}.` : ""),
+        );
+      }
       const reloaded = await fetch(`/api/personas/${encodeURIComponent(userId)}`);
       setUserData((await reloaded.json()).user);
+      setJustMade("filled");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong");
     } finally {
@@ -173,6 +187,7 @@ export default function PersonaDetailPage({
   const address = userData.address as Record<string, unknown> | undefined;
   const city = (address?.city as string) || "";
   const empStatus = (userData.employment_status as string) || "";
+  const stamp = userData._generation as GenerationStamp | undefined;
 
   return (
     <>
@@ -207,6 +222,17 @@ export default function PersonaDetailPage({
           </div>
         }
       />
+
+      {stamp && <p className="-mt-4 mb-4 text-xs leading-[18px] text-gray-500">{stampInWords(stamp)}</p>}
+
+      {justMade && stamp && (
+        <div className="border border-green-200 rounded-lg bg-green-50 px-4 py-3 mb-4">
+          <p className="text-sm text-green-800">
+            {justMade === "filled" ? "Profile filled in" : "Persona generated"}.{" "}
+            {formatUsd(stamp.costUsd)}.
+          </p>
+        </div>
+      )}
 
       {isThin(userData) && (
         <div className="flex items-center justify-between gap-4 border border-blue-200 rounded-lg bg-blue-50 px-4 py-3 mb-4">

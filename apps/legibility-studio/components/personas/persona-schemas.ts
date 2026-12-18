@@ -659,6 +659,7 @@ export const ALL_STRUCTURED_KEYS = new Set([
   "employer",
   // Metadata
   "_fieldSources",
+  "_generation",
   "color",
   "householdId",
   "relationships",

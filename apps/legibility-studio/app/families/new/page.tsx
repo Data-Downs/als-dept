@@ -1,5 +1,6 @@
 "use client";
 
+import { formatUsd } from "@/lib/generation-cost";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
@@ -34,11 +35,14 @@ export default function NewFamilyPage() {
     });
     const data = await res.json();
     if (!res.ok) {
-      setError(data.error || "Failed to generate family");
+      setError(
+        (data.error || "Failed to generate family") +
+          (data.cost?.calls ? ` This attempt cost ${formatUsd(data.cost.costUsd)}.` : ""),
+      );
       setGenerating(false);
       return;
     }
-    router.push(`/families/${data.id}?fill=1`);
+    router.push(`/families/${data.id}?fill=1&spent=${data.cost?.costUsd ?? 0}`);
   }
 
   async function create() {

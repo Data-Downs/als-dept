@@ -5,7 +5,13 @@ vi.mock("../apps/legibility-studio/lib/adapter-init", () => ({
   getAnthropicAdapter: () => ({ execute }),
 }));
 
-import { costOf, newUsage, recordUsage } from "../apps/legibility-studio/lib/generation-cost";
+import {
+  costOf,
+  generationStamp,
+  newUsage,
+  recordUsage,
+  stampInWords,
+} from "../apps/legibility-studio/lib/generation-cost";
 import { generateFamily } from "../apps/legibility-studio/lib/family-generator";
 
 describe("What a generation cost", () => {
@@ -46,5 +52,14 @@ describe("What a generation cost", () => {
     const usage = newUsage();
     await generateFamily("One adult living alone", new Set(), new Date("2026-12-18"), undefined, usage);
     expect(costOf(usage)).toMatchObject({ calls: 1, inputTokens: 2000, outputTokens: 3000, costUsd: 0.051 });
+  });
+
+  it("stamps a person with the date and cost, and says it in words", () => {
+    const usage = newUsage();
+    recordUsage(usage, { inputTokens: 1000, outputTokens: 5200 });
+    const stamp = generationStamp("filled", usage, new Date("2026-12-18T09:00:00Z"));
+    expect(stamp).toEqual({ on: "2026-12-18", how: "filled", costUsd: 0.081 });
+    expect(stampInWords(stamp)).toBe("Filled in 18 December 2026 · $0.08");
+    expect(stampInWords({ ...stamp, how: "generated" })).toBe("Generated 18 December 2026 · $0.08");
   });
 });

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getUser, createUser } from "@/lib/persona-store";
-import { costOf, newUsage } from "@/lib/generation-cost";
+import { costOf, generationStamp, newUsage } from "@/lib/generation-cost";
 import { generatePersona, nameToId } from "@/lib/persona-generator";
 
 export async function POST(req: NextRequest) {
@@ -43,6 +43,7 @@ export async function POST(req: NextRequest) {
 
     // Update the persona's id to match the file name
     persona.id = id;
+    persona._generation = generationStamp("generated", usage);
 
     // Save to file
     await createUser(id, persona);

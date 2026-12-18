@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAllFamilies } from "@/lib/family-store";
-import { costOf, newUsage } from "@/lib/generation-cost";
+import { costOf, generationStamp, newUsage } from "@/lib/generation-cost";
 import { fillPerson, isAdult } from "@/lib/persona-fill";
 import { getAllUsers, updateUser } from "@/lib/persona-store";
 
@@ -28,7 +28,10 @@ export async function POST(
     const family = families.find((candidate) =>
       candidate.members.some((member) => member.personId === userId),
     );
-    const filled = await fillPerson(person, family, people, new Date(), usage);
+    const filled = {
+      ...(await fillPerson(person, family, people, new Date(), usage)),
+      _generation: generationStamp("filled", usage),
+    };
     const added = Object.keys(filled).filter((key) => !(key in person));
     if (!dryRun) await updateUser(userId, filled);
     return NextResponse.json({ success: true, saved: !dryRun, added, cost: costOf(usage), persona: filled });

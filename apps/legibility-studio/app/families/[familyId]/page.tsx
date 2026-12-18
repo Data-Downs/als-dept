@@ -13,6 +13,7 @@ import {
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import PageHeader from "@/components/ui/PageHeader";
 import type { FamilyPerson } from "@/lib/family-view";
+import { formatUsd } from "@/lib/generation-cost";
 import MemberCard from "@/components/families/MemberCard";
 import AddPerson from "@/components/families/AddPerson";
 
@@ -50,13 +51,17 @@ export default function FamilyPage({
   const [newPair, setNewPair] = useState<[string, string]>(["", ""]);
   const [filling, setFilling] = useState<{ ids: string[]; at: number } | null>(null);
   const fillStarted = useRef(false);
+  const [generated, setGenerated] = useState<{ adults: number; costUsd: number } | null>(null);
 
   // A family that has just been generated arrives with its adults holding the
   // basics only; each is filled in turn so that no single request runs long.
   useEffect(() => {
     if (!family || fillStarted.current) return;
-    if (new URLSearchParams(window.location.search).get("fill") !== "1") return;
+    const query = new URLSearchParams(window.location.search);
+    if (query.get("fill") !== "1") return;
     fillStarted.current = true;
+    let costUsd = Number(query.get("spent")) || 0;
+    let adults = 0;
     window.history.replaceState(null, "", window.location.pathname);
     const ids = family.members
       .map((member) => member.personId)
@@ -69,13 +74,16 @@ export default function FamilyPage({
           headers: { "Content-Type": "application/json" },
           body: "{}",
         });
+        const data = await res.json().catch(() => ({}));
+        costUsd += Number(data.cost?.costUsd ?? 0);
+        if (res.ok) adults += 1;
         if (!res.ok) {
-          const data = await res.json().catch(() => ({}));
           const name = people.find((person) => person.id === ids[at])?.name ?? ids[at];
           setError(`${name} was not filled in: ${data.error || "the request failed"}`);
         }
       }
       setFilling(null);
+      setGenerated({ adults, costUsd });
     })();
   }, [family, people]);
 
@@ -333,6 +341,17 @@ export default function FamilyPage({
           </button>
         }
       />
+
+      {generated && (
+        <div className="border border-green-200 rounded-lg bg-green-50 px-4 py-3 mb-4">
+          <p className="text-sm text-green-800">
+            Family generated
+            {generated.adults > 0 &&
+              ` and ${generated.adults} ${generated.adults === 1 ? "adult" : "adults"} filled in`}
+            . {formatUsd(generated.costUsd)}.
+          </p>
+        </div>
+      )}
 
       {filling && (
         <div className="border border-blue-200 rounded-lg bg-blue-50 px-4 py-3 mb-4">

@@ -1,5 +1,6 @@
 "use client";
 
+import { formatUsd } from "@/lib/generation-cost";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
@@ -56,10 +57,13 @@ export default function NewPersonaPage() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || "Failed to generate persona");
+        throw new Error(
+          (data.error || "Failed to generate persona") +
+            (data.cost?.calls ? ` This attempt cost ${formatUsd(data.cost.costUsd)}.` : ""),
+        );
       }
 
-      router.push(`/personas/${encodeURIComponent(data.id)}`);
+      router.push(`/personas/${encodeURIComponent(data.id)}?generated=1`);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong");
       setGenerating(false);
