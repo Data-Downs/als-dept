@@ -12,7 +12,7 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> },
 ) {
   const { id } = await params;
-  const persona = getPersonaData(id);
+  const persona = await getPersonaData(id);
   if (!persona) {
     return NextResponse.json({ error: "not found" }, { status: 404 });
   }

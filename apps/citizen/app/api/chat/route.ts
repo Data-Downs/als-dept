@@ -197,7 +197,7 @@ async function loadFile(filePath: string): Promise<string> {
 async function loadPersonaData(personaId: string) {
   try {
     const submittedStore = await getSubmittedStore();
-    const bundled = getPersonaData(personaId);
+    const bundled = await getPersonaData(personaId);
     if (bundled) {
       await submittedStore.seedFromPersona(personaId, bundled);
     }
@@ -206,7 +206,7 @@ async function loadPersonaData(personaId: string) {
   } catch {
     // Fall through to bundled/filesystem
   }
-  const bundled = getPersonaData(personaId);
+  const bundled = await getPersonaData(personaId);
   if (bundled) return bundled;
   const raw = await loadFile(`data/${personaId}.json`);
   return JSON.parse(raw);
@@ -794,7 +794,7 @@ async function chatHandler(input: unknown): Promise<ChatOutput> {
   try {
     personaPrompt = await loadFile(`data/prompts/persona-${persona}.txt`);
   } catch {
-    const personaData2 = getPersonaData(persona);
+    const personaData2 = await getPersonaData(persona);
     const name = (personaData2?.name as string) || persona;
     personaPrompt = `You are communicating with ${name}. Be helpful, clear, and respectful.`;
   }

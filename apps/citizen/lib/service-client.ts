@@ -51,6 +51,13 @@ export class ServiceClient {
     return this.fetchJson("/api/personas");
   }
 
+  /** GET /api/personas/:id — returns { user } as of today, or null */
+  async getPersona(
+    id: string,
+  ): Promise<{ user: Record<string, unknown> } | null> {
+    return this.fetchJson(`/api/personas/${encodeURIComponent(id)}`);
+  }
+
   /** GET /api/v1/services/:id — returns full service detail or null */
   async getService(id: string): Promise<Record<string, unknown> | null> {
     return this.fetchJson(`/api/v1/services/${encodeURIComponent(id)}`);

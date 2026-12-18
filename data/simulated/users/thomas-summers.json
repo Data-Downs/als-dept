@@ -4,14 +4,33 @@
   "personaName": "Thomas Summers",
   "date_of_birth": "1999-11-30",
   "age": 27,
-  "national_insurance_number": null,
+  "national_insurance_number": "TL347829C",
   "jurisdiction": "England",
-  "credentials": [],
+  "credentials": [
+    {
+      "type": "national-insurance",
+      "issuer": "HMRC",
+      "number": "TL347829C",
+      "issued": "2017-11-30",
+      "status": "valid"
+    },
+    {
+      "type": "driving-licence",
+      "issuer": "DVLA",
+      "number": "SUMME991130TL9CD",
+      "issued": "2020-03-12",
+      "expires": "2030-03-12",
+      "status": "valid"
+    }
+  ],
   "primaryContact": {
     "firstName": "Thomas",
     "middleName": "James",
     "lastName": "Summers",
-    "dateOfBirth": "1999-11-30"
+    "dateOfBirth": "1999-11-30",
+    "nationalInsuranceNumber": "TL347829C",
+    "email": "thomas.summers99@gmail.com",
+    "phone": "07823461095"
   },
   "familyId": "summers-family",
   "splitFrom": "mary-summers",
@@ -31,8 +50,80 @@
   "address": {
     "line_1": "Not recorded",
     "city": "London",
-    "postcode": "Not recorded"
+    "postcode": "Not recorded",
+    "country": "England"
   },
   "occupation": "Software Developer",
-  "location": "London"
+  "location": "London",
+  "employment_status": "employed",
+  "employer": "Meridian Digital Solutions Ltd",
+  "income": 29000,
+  "savings": 2800,
+  "bank_account": true,
+  "no_fixed_address": true,
+  "employment": {
+    "status": "Employed",
+    "employer": "Meridian Digital Solutions Ltd",
+    "jobTitle": "Junior IT Support Analyst",
+    "startDate": "2022-09-05",
+    "annualIncome": 29000,
+    "taxCode": "1257L",
+    "payrollNumber": "MDS-04471"
+  },
+  "financials": {
+    "householdIncome": 29000,
+    "currentAccount": {
+      "bank": "Monzo",
+      "sortCode": "04-00-04",
+      "accountNumber": "78234561",
+      "balance": 1140
+    },
+    "savingsAccount": {
+      "bank": "Monzo",
+      "sortCode": "04-00-04",
+      "accountNumber": "78234562",
+      "balance": 2800
+    }
+  },
+  "benefits": {
+    "currentlyReceiving": [],
+    "previousClaims": [],
+    "potentiallyEligibleFor": []
+  },
+  "healthInfo": {
+    "gpSurgery": "Islington Central Medical Centre",
+    "nhsNumber": "485 621 3047",
+    "conditions": [],
+    "medications": []
+  },
+  "family": {
+    "children": [],
+    "notes": "Son of Mary Summers (born 1961-06-15) and Hugo Summers (born 1959-11-03). Parents are owner-occupiers at 12 Barnsbury Square, Islington, where Mary's mother also lives full-time. The family also has a second home at Pen-y-Bryn, Brecon, Wales. Older siblings: Sophie Summers (born 1995-03-14) and Charlotte Summers (born 1997-08-22, employed). Thomas's own address is not formally recorded; he is believed to be staying in London, possibly temporarily at the parental home or in informal accommodation.",
+    "supportNetwork": [
+      "Mary Summers (mother, Islington)",
+      "Hugo Summers (father, Islington)",
+      "Sophie Summers (sister)",
+      "Charlotte Summers (sister)"
+    ]
+  },
+  "housing": {
+    "type": "No fixed address recorded",
+    "notes": "Address not formally recorded. Thomas may be living at the family home at 12 Barnsbury Square, Islington, or in informal private accommodation elsewhere in London. No tenancy agreement or mortgage on record in his name."
+  },
+  "communicationStyle": {
+    "tone": "Relaxed and informal, slightly vague about practical details, not especially proactive about admin",
+    "techSavvy": "High — works in IT support, comfortable with apps, online forms and digital services",
+    "primaryConcerns": [
+      "Not having a formal registered address complicating official correspondence",
+      "Whether his lack of a fixed address affects his right to vote or access services",
+      "Keeping his tax and NI records up to date without a stable address"
+    ],
+    "typicalPhrases": [
+      "I've just been crashing between places — I haven't got a formal address at the moment",
+      "I can sort most things online, that's not the problem",
+      "My mum's address is probably still on most of my stuff to be honest",
+      "I didn't realise not having an address would cause so many issues",
+      "Can't you just use my parents' place for now?"
+    ]
+  }
 }

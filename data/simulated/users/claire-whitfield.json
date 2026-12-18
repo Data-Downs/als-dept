@@ -6,7 +6,31 @@
   "age": 41,
   "national_insurance_number": "TN619283C",
   "jurisdiction": "England",
-  "credentials": [],
+  "credentials": [
+    {
+      "type": "national-insurance",
+      "issuer": "HMRC",
+      "number": "TN619283C",
+      "issued": "2003-11-22",
+      "status": "valid"
+    },
+    {
+      "type": "driving-licence",
+      "issuer": "DVLA",
+      "number": "WHITF856122C9AB",
+      "issued": "2006-03-14",
+      "expires": "2026-11-22",
+      "status": "valid"
+    },
+    {
+      "type": "passport",
+      "issuer": "HM Passport Office",
+      "number": "534821076",
+      "issued": "2020-07-10",
+      "expires": "2030-07-10",
+      "status": "valid"
+    }
+  ],
   "primaryContact": {
     "firstName": "Claire",
     "lastName": "Whitfield",
@@ -44,7 +68,131 @@
     "jobTitle": "Teaching Assistant",
     "annualIncome": 12800,
     "hoursPerWeek": 16,
-    "taxCode": "1257L"
+    "taxCode": "1257L",
+    "claire": {
+      "status": "Part-time employed",
+      "employer": "Rotherham Borough Council",
+      "jobTitle": "Teaching Assistant",
+      "annualIncome": 12800,
+      "hoursPerWeek": 16,
+      "taxCode": "1257L"
+    },
+    "startDate": "2016-09-01",
+    "payrollNumber": "RBC-TA-04471",
+    "notes": "Term-time contract. Works mornings across Monday–Thursday at Clifton Community Primary School, administered through the Council."
   },
-  "employment_status": "part-time employed"
+  "employment_status": "part-time employed",
+  "income": 12800,
+  "employer": "Rotherham Borough Council",
+  "savings": 1850,
+  "bank_account": true,
+  "financials": {
+    "householdIncome": 12800,
+    "monthlyMortgage": 680,
+    "councilTaxBand": "B",
+    "councilTaxAnnual": 1648,
+    "currentAccount": {
+      "bank": "Halifax",
+      "sortCode": "11-06-28",
+      "accountNumber": "54219873",
+      "balance": 540
+    },
+    "savingsAccount": {
+      "bank": "Halifax",
+      "sortCode": "11-06-28",
+      "accountNumber": "54219881",
+      "balance": 1850
+    },
+    "mortgage": {
+      "provider": "Nationwide",
+      "monthlyPayment": 680,
+      "outstandingBalance": 94000
+    }
+  },
+  "housing": {
+    "type": "Owner-occupier (mortgaged)",
+    "mortgageProvider": "Nationwide",
+    "mortgageBalance": 94000,
+    "monthlyPayment": 680
+  },
+  "benefits": {
+    "currentlyReceiving": [],
+    "previousClaims": [
+      {
+        "type": "Working Tax Credit",
+        "startDate": "2019-04-01",
+        "endDate": "2025-04-30",
+        "reason": "Low part-time income — migrated off as tax credits closed April 2025"
+      }
+    ],
+    "potentiallyEligibleFor": [
+      "Universal Credit (couple element, child element — household not yet migrated from legacy ESA)",
+      "Council Tax Support / Local Council Tax Reduction Scheme",
+      "Support for Mortgage Interest (SMI) — household may qualify as James receives ESA Support Group",
+      "Free School Meals for Owen (depending on UC/income threshold)"
+    ]
+  },
+  "healthInfo": {
+    "gpSurgery": "Rawmarsh Health Centre, Rotherham",
+    "nhsNumber": "485 621 3074",
+    "conditions": [
+      {
+        "name": "Mild stress and fatigue",
+        "diagnosed": "2024-03-01",
+        "severity": "mild",
+        "management": "GP monitoring, self-management, occasional counselling referral discussed"
+      }
+    ],
+    "medications": []
+  },
+  "family": {
+    "children": [
+      {
+        "firstName": "Owen",
+        "lastName": "Whitfield",
+        "dateOfBirth": "2017-12-03"
+      }
+    ],
+    "notes": "Claire is the sole earner in the household. James is unable to work due to a health condition and receives ESA Support Group and PIP Standard Daily Living. Owen is 9 and in Year 5 at Clifton Community Primary School, the same school where Claire works. Claire manages all day-to-day financial administration. Her parents live in Doncaster and provide occasional childcare support.",
+    "supportNetwork": [
+      "Parents in Doncaster (childcare support)",
+      "Sister in Sheffield (emotional support)",
+      "School SENCO colleagues (informal peer support around James's condition)"
+    ]
+  },
+  "vehicles": [
+    {
+      "make": "Vauxhall",
+      "model": "Corsa",
+      "year": 2016,
+      "color": "Silver",
+      "registrationNumber": "FE16 KMJ",
+      "owner": "Claire Whitfield",
+      "motExpiry": "2027-04-22",
+      "taxExpiry": "2027-03-01",
+      "insuranceExpiry": "2027-02-28",
+      "businessUse": false,
+      "annualMileage": 6500,
+      "notes": "Used for school run and commuting. Essential as James cannot drive due to his condition."
+    }
+  ],
+  "communicationStyle": {
+    "tone": "Calm, quietly determined, and practical — but visibly stretched. Chooses words carefully and rarely complains, but the strain of managing everything shows when things get complicated or slow. Polite and cooperative with officials, though can become quietly assertive if she feels she is being passed around or overlooked.",
+    "techSavvy": "Moderate — comfortable with smartphones, online banking, and school communication apps. Will attempt online forms but loses confidence with jargon-heavy government portals and often wants to verify things by phone before submitting.",
+    "primaryConcerns": [
+      "Whether the household is missing any financial support they are entitled to",
+      "Managing the mortgage on a part-time wage with no other household income",
+      "What happens to their finances if her hours are cut during school holidays",
+      "Navigating the transition from legacy benefits to Universal Credit without losing income",
+      "Keeping Owen's routine stable given James's health needs at home"
+    ],
+    "typicalPhrases": [
+      "I just want to make sure we're not leaving money on the table — we really can't afford to miss anything.",
+      "James deals with enough already, so I try to keep on top of the paperwork myself.",
+      "I've heard about Universal Credit but I don't want to apply and find we're worse off.",
+      "Can you just confirm that in writing? I always like to have something to refer back to.",
+      "It's not that I don't trust the system — I just need to understand what I'm signing up to.",
+      "Owen doesn't need to know how tight things are. That's not his worry."
+    ]
+  }
 }

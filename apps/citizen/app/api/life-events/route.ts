@@ -141,7 +141,7 @@ async function resolveTemplate(
 export async function GET(request: NextRequest) {
   // Optional persona-based filtering
   const personaId = request.nextUrl.searchParams.get("persona");
-  const personaData = personaId ? getPersonaData(personaId) : null;
+  const personaData = personaId ? await getPersonaData(personaId) : null;
 
   // Plan source switch. "graph" = engine-derived journeys (the structural
   // source during cutover). "studio" = published plan templates, structured

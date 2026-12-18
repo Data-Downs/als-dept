@@ -38,7 +38,7 @@ export default function NewFamilyPage() {
       setGenerating(false);
       return;
     }
-    router.push(`/families/${data.id}`);
+    router.push(`/families/${data.id}?fill=1`);
   }
 
   async function create() {

@@ -1,6 +1,6 @@
 "use client";
 
-import { use, useEffect, useMemo, useState } from "react";
+import { use, useEffect, useMemo, useRef, useState } from "react";
 import { Check, Plus, TriangleAlert, X } from "lucide-react";
 import {
   ageOn,
@@ -48,6 +48,36 @@ export default function FamilyPage({
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [newPair, setNewPair] = useState<[string, string]>(["", ""]);
+  const [filling, setFilling] = useState<{ ids: string[]; at: number } | null>(null);
+  const fillStarted = useRef(false);
+
+  // A family that has just been generated arrives with its adults holding the
+  // basics only; each is filled in turn so that no single request runs long.
+  useEffect(() => {
+    if (!family || fillStarted.current) return;
+    if (new URLSearchParams(window.location.search).get("fill") !== "1") return;
+    fillStarted.current = true;
+    window.history.replaceState(null, "", window.location.pathname);
+    const ids = family.members
+      .map((member) => member.personId)
+      .filter((id) => people.find((person) => person.id === id)?.thin);
+    (async () => {
+      for (let at = 0; at < ids.length; at++) {
+        setFilling({ ids, at });
+        const res = await fetch(`/api/personas/${encodeURIComponent(ids[at])}/fill`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: "{}",
+        });
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          const name = people.find((person) => person.id === ids[at])?.name ?? ids[at];
+          setError(`${name} was not filled in: ${data.error || "the request failed"}`);
+        }
+      }
+      setFilling(null);
+    })();
+  }, [family, people]);
 
   useEffect(() => {
     fetch(`/api/families/${familyId}`)
@@ -304,6 +334,16 @@ export default function FamilyPage({
         }
       />
 
+      {filling && (
+        <div className="border border-blue-200 rounded-lg bg-blue-50 px-4 py-3 mb-4">
+          <p className="text-sm text-blue-800">
+            Filling in {nameOf(filling.ids[filling.at])}, {filling.at + 1} of{" "}
+            {filling.ids.length} {filling.ids.length === 1 ? "adult" : "adults"}. About a
+            minute each. You can leave this page; anyone not reached stays as they are.
+          </p>
+        </div>
+      )}
+
       {error && (
         <div className="border border-red-200 rounded-lg bg-red-50 px-4 py-3 mb-4">
           <p className="text-sm text-red-800">{error}</p>
@@ -343,6 +383,15 @@ export default function FamilyPage({
                             possibleParents={current.members
                               .filter((m) => m.generation < generation)
                               .map((m) => ({ id: m.personId, name: nameOf(m.personId) }))}
+                            note={
+                              filling && filling.ids.includes(id)
+                                ? filling.ids.indexOf(id) === filling.at
+                                  ? "Filling in…"
+                                  : filling.ids.indexOf(id) > filling.at
+                                    ? "Waiting"
+                                    : undefined
+                                : undefined
+                            }
                             onParentLinks={(links) => setLinks(id, links)}
                             onLivesAtHome={(livesAtFamilyAddress) =>
                               change({

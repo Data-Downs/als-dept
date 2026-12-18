@@ -155,7 +155,7 @@ export async function GET(
 
     // Load persona data from DB (single source of truth)
     const submittedStore = await getSubmittedStore();
-    const bundled = getPersonaData(personaId);
+    const bundled = await getPersonaData(personaId);
     if (bundled) {
       await submittedStore.seedFromPersona(personaId, bundled);
     }

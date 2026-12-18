@@ -4,6 +4,7 @@ import { useState, useEffect, use } from "react";
 import { useRouter } from "next/navigation";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import PageHeader from "@/components/ui/PageHeader";
+import { isThin } from "@/lib/family-view";
 import PersonaForm from "@/components/personas/PersonaForm";
 
 export default function PersonaDetailPage({
@@ -23,6 +24,7 @@ export default function PersonaDetailPage({
   const [resetDone, setResetDone] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
+  const [isFilling, setIsFilling] = useState(false);
 
   useEffect(() => {
     fetch(`/api/personas/${encodeURIComponent(userId)}`)
@@ -40,6 +42,26 @@ export default function PersonaDetailPage({
         setLoading(false);
       });
   }, [userId]);
+
+  async function handleFill() {
+    setIsFilling(true);
+    setError(null);
+    try {
+      const res = await fetch(`/api/personas/${encodeURIComponent(userId)}/fill`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: "{}",
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to fill in the profile");
+      const reloaded = await fetch(`/api/personas/${encodeURIComponent(userId)}`);
+      setUserData((await reloaded.json()).user);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong");
+    } finally {
+      setIsFilling(false);
+    }
+  }
 
   async function handleSave() {
     setIsSubmitting(true);
@@ -185,6 +207,22 @@ export default function PersonaDetailPage({
           </div>
         }
       />
+
+      {isThin(userData) && (
+        <div className="flex items-center justify-between gap-4 border border-blue-200 rounded-lg bg-blue-50 px-4 py-3 mb-4">
+          <p className="text-sm text-blue-800">
+            This record has the basics only: no income, savings, tone, concerns or
+            credentials.
+          </p>
+          <button
+            onClick={handleFill}
+            disabled={isFilling}
+            className="px-4 py-2 text-sm bg-studio-accent text-white rounded-lg whitespace-nowrap hover:opacity-90 disabled:opacity-50"
+          >
+            {isFilling ? "Filling in, about a minute..." : "Fill in profile"}
+          </button>
+        </div>
+      )}
 
       {/* Status messages */}
       {error && (

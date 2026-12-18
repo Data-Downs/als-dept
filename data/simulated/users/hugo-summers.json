@@ -6,7 +6,31 @@
   "age": 67,
   "national_insurance_number": "NE234567A",
   "jurisdiction": "England",
-  "credentials": [],
+  "credentials": [
+    {
+      "type": "national-insurance",
+      "issuer": "HMRC",
+      "number": "NE234567A",
+      "issued": "1975-11-03",
+      "status": "valid"
+    },
+    {
+      "type": "passport",
+      "issuer": "HM Passport Office",
+      "number": "816423901",
+      "issued": "2020-04-14",
+      "expires": "2030-04-14",
+      "status": "valid"
+    },
+    {
+      "type": "driving-licence",
+      "issuer": "DVLA",
+      "number": "SUMME591103HS9AB",
+      "issued": "2018-11-03",
+      "expires": "2027-11-03",
+      "status": "valid"
+    }
+  ],
   "primaryContact": {
     "firstName": "Hugo",
     "middleName": "Charles",
@@ -37,5 +61,198 @@
     "county": "Islington",
     "postcode": "N1 1JL",
     "country": "England"
+  },
+  "employment": {
+    "hugo": {
+      "status": "Employed",
+      "employer": "Barclays Investment Bank",
+      "jobTitle": "Senior Investment Director",
+      "annualIncome": 145000,
+      "retirementDate": "2026-06-30",
+      "pension": {
+        "provider": "Barclays Pension Fund",
+        "potValue": 725000,
+        "projectedAnnualIncome": 48000
+      }
+    },
+    "status": "Retired",
+    "previousEmployer": "Barclays Investment Bank",
+    "previousJobTitle": "Senior Investment Director",
+    "retirementDate": "2026-06-30",
+    "pension": {
+      "provider": "Barclays Pension Fund",
+      "potValue": 725000,
+      "projectedAnnualIncome": 48000
+    }
+  },
+  "employment_status": "employed",
+  "income": 145000,
+  "savings": 215000,
+  "bank_account": true,
+  "over_70": false,
+  "pension_qualifying_years": 42,
+  "financials": {
+    "householdIncome": 60548,
+    "currentAccount": {
+      "bank": "Barclays",
+      "sortCode": "20-32-06",
+      "accountNumber": "74812345",
+      "balance": 28400
+    },
+    "savingsAccount": {
+      "bank": "Barclays",
+      "sortCode": "20-32-06",
+      "accountNumber": "74899876",
+      "balance": 215000
+    },
+    "investments": {
+      "provider": "Hargreaves Lansdown",
+      "type": "Stocks and Shares ISA",
+      "value": 182000
+    },
+    "privatePension": {
+      "provider": "Barclays Pension Fund",
+      "monthlyAmount": 4000,
+      "annualAmount": 48000
+    },
+    "statePension": {
+      "weeklyAmount": 241.3,
+      "annualAmount": 12547.6
+    },
+    "councilTaxBand": "G",
+    "councilTaxAnnual": 3480
+  },
+  "benefits": {
+    "currentlyReceiving": [
+      {
+        "type": "State Pension",
+        "amount": 241.3,
+        "frequency": "weekly",
+        "startDate": "2025-11-03",
+        "reason": "Reached State Pension age at 66, deferred one year"
+      }
+    ],
+    "previousClaims": [],
+    "potentiallyEligibleFor": []
+  },
+  "healthInfo": {
+    "gpSurgery": "Barnsbury Group Practice, Islington",
+    "nhsNumber": "456 789 0123",
+    "conditions": [
+      {
+        "name": "Hypertension",
+        "diagnosed": "2019-03-10",
+        "severity": "mild",
+        "management": "Managed with medication and annual blood pressure review"
+      },
+      {
+        "name": "Hypercholesterolaemia",
+        "diagnosed": "2021-07-15",
+        "severity": "mild",
+        "management": "Managed with statin therapy and dietary changes"
+      }
+    ],
+    "medications": [
+      {
+        "name": "Amlodipine 5mg",
+        "dosage": "5mg once daily",
+        "purpose": "Hypertension management"
+      },
+      {
+        "name": "Atorvastatin 20mg",
+        "dosage": "20mg once daily",
+        "purpose": "Cholesterol management"
+      }
+    ],
+    "hospitalAppointments": [
+      {
+        "type": "Cardiology review",
+        "frequency": "Annual",
+        "lastAppointment": "2026-09-04"
+      }
+    ]
+  },
+  "family": {
+    "children": [
+      {
+        "firstName": "Sophie",
+        "lastName": "Summers",
+        "dateOfBirth": "1995-03-14"
+      },
+      {
+        "firstName": "Charlotte",
+        "lastName": "Summers",
+        "dateOfBirth": "1997-08-22"
+      },
+      {
+        "firstName": "Thomas",
+        "lastName": "Summers",
+        "dateOfBirth": "1999-11-30"
+      }
+    ],
+    "notes": "Hugo lives at 12 Barnsbury Square with partner Mary Summers. Mary's mother lives with them full-time. The family has a second home in Pen-y-Bryn, Brecon, Wales, used for holidays and occasional extended stays. All three children are adults living independently: Sophie (31), Charlotte (29) and Thomas (27). Thomas's address is not formally recorded — he may stay at the family home periodically. Hugo retired from Barclays Investment Bank on 30 June 2026 after a long career in investment banking.",
+    "supportNetwork": [
+      "Partner Mary Summers",
+      "Mary's mother (resident at family home)",
+      "Daughter Sophie Summers",
+      "Daughter Charlotte Summers",
+      "Son Thomas Summers",
+      "Long-standing social network through Barclays and Islington community"
+    ]
+  },
+  "housing": {
+    "type": "Owner occupier",
+    "primaryResidence": "12 Barnsbury Square, Islington, London, N1 1JL",
+    "secondHome": "Pen-y-Bryn, Brecon, Wales",
+    "notes": "Primary residence owned outright. Second property in Wales used as holiday home. Mary's mother resides at the primary address full-time as a dependent carer arrangement."
+  },
+  "vehicles": [
+    {
+      "make": "BMW",
+      "model": "5 Series 520d",
+      "year": 2022,
+      "color": "Mineral White",
+      "registrationNumber": "EY22 KPL",
+      "owner": "Hugo Summers",
+      "motExpiry": "2027-09-15",
+      "taxExpiry": "2027-03-01",
+      "insuranceExpiry": "2027-07-01",
+      "businessUse": false,
+      "annualMileage": 9000,
+      "notes": "Personal use only since retirement. Previously used for occasional client travel."
+    },
+    {
+      "make": "Volvo",
+      "model": "XC60 B4",
+      "year": 2020,
+      "color": "Denim Blue",
+      "registrationNumber": "BT20 MRX",
+      "owner": "Mary Summers",
+      "motExpiry": "2026-11-28",
+      "taxExpiry": "2027-01-01",
+      "insuranceExpiry": "2027-02-14",
+      "businessUse": false,
+      "annualMileage": 6500,
+      "notes": "Registered to Mary. Used jointly for travel to Welsh second home and local errands."
+    }
+  ],
+  "communicationStyle": {
+    "tone": "Measured, formal and precise — accustomed to being in command of financial detail; recently retired and adjusting to being on the receiving end of bureaucratic processes for the first time in decades; privately anxious about complexity but unwilling to show uncertainty",
+    "techSavvy": "Confident with professional financial software and email, but unfamiliar with digital government portals and online benefit or pension claim forms; prefers to have things explained clearly in writing and will seek professional advice if unsure",
+    "primaryConcerns": [
+      "Ensuring the Barclays pension is correctly set up and payments arrive reliably",
+      "Understanding his tax position now that he has multiple income streams — pension, state pension and investment income",
+      "Managing the second property in Wales and any associated tax or benefit implications",
+      "Making sure Mary's mother is receiving all care entitlements she is eligible for",
+      "Not making a costly administrative error through unfamiliarity with government systems"
+    ],
+    "typicalPhrases": [
+      "I've spent 35 years managing other people's money — I'd have expected this process to be rather more straightforward.",
+      "Can you confirm that in writing? I'd like to have it on record.",
+      "What are the precise tax implications of drawing both the state pension and my Barclays pension simultaneously?",
+      "I'm not sure this form is asking what it thinks it's asking — could someone clarify section four?",
+      "We have Mary's mother living with us full-time, which I assume is relevant to how the household is assessed.",
+      "I'd prefer to get this right once rather than have to revisit it later."
+    ]
   }
 }

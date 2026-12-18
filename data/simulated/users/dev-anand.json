@@ -6,7 +6,31 @@
   "age": 34,
   "national_insurance_number": "DA180692B",
   "jurisdiction": "England",
-  "credentials": [],
+  "credentials": [
+    {
+      "type": "national-insurance",
+      "issuer": "HMRC",
+      "number": "DA180692B",
+      "issued": "2010-06-18",
+      "status": "valid"
+    },
+    {
+      "type": "driving-licence",
+      "issuer": "DVLA",
+      "number": "ANAND920618DE9IJ",
+      "issued": "2022-08-15",
+      "expires": "2032-08-15",
+      "status": "valid"
+    },
+    {
+      "type": "proof-of-address",
+      "issuer": "Lloyds Bank",
+      "number": "PAF-DA-SL11DH",
+      "issued": "2026-11-01",
+      "expires": "2027-11-01",
+      "status": "valid"
+    }
+  ],
   "primaryContact": {
     "firstName": "Dev",
     "lastName": "Anand",
@@ -40,6 +64,109 @@
     "country": "England"
   },
   "employment": {
-    "jobTitle": "Delivery driver"
+    "jobTitle": "Delivery driver",
+    "dev": {
+      "status": "Employed",
+      "employer": "DPD Group UK",
+      "jobTitle": "Delivery Driver",
+      "startDate": "2021-03-15",
+      "annualIncome": 24500,
+      "taxCode": "1257L",
+      "payrollNumber": "DPD210315A"
+    }
+  },
+  "employment_status": "employed",
+  "income": 24500,
+  "employer": "DPD Group UK",
+  "savings": 1800,
+  "bank_account": true,
+  "financials": {
+    "householdIncome": 38700,
+    "monthlyRent": 1100,
+    "councilTaxBand": "B",
+    "councilTaxAnnual": 1680,
+    "currentAccount": {
+      "bank": "Lloyds Bank",
+      "sortCode": "30-98-45",
+      "accountNumber": "72615834",
+      "balance": 1800
+    }
+  },
+  "benefits": {
+    "currentlyReceiving": [],
+    "previousClaims": [],
+    "potentiallyEligibleFor": [
+      "Universal Credit — working couple with two children; combined income and high Slough rents may allow housing cost element and child elements (note: Child Benefit already claimed separately by partner Priya Anand)",
+      "Council Tax Reduction — based on household income and two dependants",
+      "Free School Meals for Meera — contingent on a qualifying Universal Credit award"
+    ]
+  },
+  "healthInfo": {
+    "gpSurgery": "Slough Primary Care Centre, Windsor Road, Slough",
+    "nhsNumber": "485 621 3907",
+    "conditions": [],
+    "medications": []
+  },
+  "family": {
+    "children": [
+      {
+        "firstName": "Meera",
+        "lastName": "Anand",
+        "dateOfBirth": "2021-11-20"
+      },
+      {
+        "firstName": "Arjun",
+        "lastName": "Anand",
+        "dateOfBirth": "2025-06-14"
+      }
+    ],
+    "notes": "Dev is the partner of Priya Anand (born 1994-12-03) and father of Meera Anand (born 2021-11-20, age 5) and Arjun Anand (born 2025-06-14, age 1). All four live together in a two-bedroom flat in Slough. The flat is considered too small for a family of four; they are hoping to move to a three-bedroom property but cannot afford current local rents.",
+    "supportNetwork": [
+      "Priya Anand (partner, lives at same address)",
+      "Extended family network — periodic support from relatives in the wider Slough and Southall area"
+    ]
+  },
+  "housing": {
+    "type": "Private rental",
+    "propertyType": "Two-bedroom flat",
+    "landlord": "Slough Lettings Ltd",
+    "leaseEnd": "2027-03-31",
+    "monthlyRent": 1100,
+    "depositPaid": 1100,
+    "housingBenefitEligible": true,
+    "notes": "Fixed tenancy until March 2027. Flat is small for family of four — hoping to move to a 3-bed but can't afford current rents."
+  },
+  "vehicles": [
+    {
+      "make": "Vauxhall",
+      "model": "Corsa",
+      "year": 2017,
+      "color": "Silver",
+      "registrationNumber": "KP17 HJM",
+      "owner": "Dev Anand",
+      "motExpiry": "2027-05-02",
+      "taxExpiry": "2027-02-01",
+      "insuranceExpiry": "2027-03-14",
+      "businessUse": false,
+      "annualMileage": 7500,
+      "notes": "Personal vehicle used for family travel and errands. DPD company vans are used for all work deliveries."
+    }
+  ],
+  "communicationStyle": {
+    "tone": "Straightforward and practical; quietly proud of providing for his family but carrying steady financial pressure; not one to complain unless pushed",
+    "techSavvy": "Moderate — confident with smartphones, delivery apps and mobile banking; less comfortable navigating lengthy government online forms and finds official language frustrating",
+    "primaryConcerns": [
+      "Whether the combined household income is enough to cover rent, bills and two young children each month",
+      "Finding a bigger flat the family can actually afford before Meera starts school full-time",
+      "Not missing out on financial support the family is entitled to but doesn't know about",
+      "Job security — aware that delivery driver work can change with contracts or route restructures"
+    ],
+    "typicalPhrases": [
+      "I'm working full time but it still feels like we're barely keeping up",
+      "We've got two kids in a two-bed flat — it's getting really cramped now",
+      "Just tell me what I actually need to do — I haven't got time to read through pages of it",
+      "We don't want to claim anything we shouldn't, but I want to know if there's something we're missing",
+      "Priya handles most of the forms but I want to understand what we're signing up for"
+    ]
   }
 }

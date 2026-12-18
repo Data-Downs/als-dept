@@ -11,7 +11,7 @@ export async function GET(
   try {
     // In dev mode, always return fresh file data so edits in Legibility Studio are picked up
     if (process.env.NODE_ENV === "development") {
-      const freshData = getPersonaData(personaId);
+      const freshData = await getPersonaData(personaId);
       if (freshData) {
         return NextResponse.json(freshData);
       }
@@ -21,7 +21,7 @@ export async function GET(
     const submittedStore = await getSubmittedStore();
 
     // Seed from bundled persona data on first access
-    const bundled = getPersonaData(personaId);
+    const bundled = await getPersonaData(personaId);
     if (bundled) {
       await submittedStore.seedFromPersona(personaId, bundled);
     }

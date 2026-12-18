@@ -6,7 +6,31 @@
   "age": 34,
   "national_insurance_number": "TC140592C",
   "jurisdiction": "England",
-  "credentials": [],
+  "credentials": [
+    {
+      "type": "national-insurance",
+      "issuer": "HMRC",
+      "number": "TC140592C",
+      "issued": "2008-05-14",
+      "status": "valid"
+    },
+    {
+      "type": "passport",
+      "issuer": "HM Passport Office",
+      "number": "537291048",
+      "issued": "2023-03-10",
+      "expires": "2033-03-10",
+      "status": "valid"
+    },
+    {
+      "type": "driving-licence",
+      "issuer": "DVLA",
+      "number": "COTTO920514TC9TM",
+      "issued": "2022-05-14",
+      "expires": "2032-05-14",
+      "status": "valid"
+    }
+  ],
   "primaryContact": {
     "firstName": "Tom",
     "middleName": "Richard",
@@ -45,6 +69,120 @@
       "sortCode": "40-47-09",
       "accountNumber": "34567890",
       "balance": 5800
+    },
+    "combinedAnnualIncome": 122500,
+    "monthlyMortgage": 1450,
+    "councilTaxBand": "D",
+    "councilTaxAnnual": 2214,
+    "currentAccount": {
+      "bank": "Barclays",
+      "sortCode": "20-27-91",
+      "accountNumber": "74103856",
+      "balance": 7400
+    },
+    "savingsAccount": {
+      "bank": "Marcus by Goldman Sachs",
+      "sortCode": "60-00-01",
+      "accountNumber": "90012748",
+      "balance": 52000
+    },
+    "investments": {
+      "provider": "Vanguard",
+      "type": "Stocks and Shares ISA",
+      "value": 28500
     }
+  },
+  "employment": {
+    "tom": {
+      "status": "Employed",
+      "employer": "Barclays Bank PLC",
+      "jobTitle": "Senior Software Developer - Digital Banking",
+      "startDate": "2018-03-01",
+      "annualIncome": 90000,
+      "taxCode": "1257L",
+      "payrollNumber": "BARC20180301"
+    }
+  },
+  "employment_status": "employed",
+  "income": 90000,
+  "employer": "Barclays Bank PLC",
+  "savings": 52000,
+  "bank_account": true,
+  "housing": {
+    "type": "Owner occupier",
+    "propertyType": "Two-bedroom cottage",
+    "purchaseDate": "2020-06-15",
+    "purchasePrice": 285000,
+    "mortgageProvider": "Nationwide Building Society",
+    "monthlyMortgage": 1450,
+    "mortgageBalance": 235000,
+    "estimatedValue": 310000
+  },
+  "benefits": {
+    "currentlyReceiving": [],
+    "previousClaims": [],
+    "potentiallyEligibleFor": [],
+    "notes": "Tom's income of £90,000 exceeds the £80,000 High Income Child Benefit threshold. Anna claims Child Benefit for Casper (£27.05/week). Tom is liable for the High Income Child Benefit Tax Charge on the full amount via Self Assessment. No further benefits applicable at current household income."
+  },
+  "healthInfo": {
+    "gpSurgery": "Wilmslow Health Centre",
+    "nhsNumber": "485 621 3907",
+    "conditions": [
+      {
+        "name": "Mild lower back pain",
+        "diagnosed": "2024-09-05",
+        "severity": "Mild",
+        "management": "Physiotherapy exercises, ergonomic home office setup"
+      }
+    ],
+    "medications": []
+  },
+  "family": {
+    "children": [
+      {
+        "firstName": "Casper",
+        "lastName": "Cotton",
+        "dateOfBirth": "2024-01-18"
+      }
+    ],
+    "notes": "Married to Anna Cotton (born 1993-11-08). One child, Casper, aged 2. Anna claims Child Benefit for Casper. Tom's income triggers the High Income Child Benefit Tax Charge, which he reports via Self Assessment.",
+    "supportNetwork": [
+      "Anna Cotton (spouse)",
+      "Tom's parents in Macclesfield",
+      "Anna's parents in Stockport",
+      "Local NCT group in Wilmslow"
+    ]
+  },
+  "vehicles": [
+    {
+      "make": "BMW",
+      "model": "3 Series",
+      "year": 2022,
+      "color": "Arctic Grey",
+      "registrationNumber": "EO22 KWP",
+      "owner": "Tom Cotton",
+      "motExpiry": "2027-09-14",
+      "taxExpiry": "2027-03-01",
+      "insuranceExpiry": "2027-02-28",
+      "businessUse": false,
+      "annualMileage": 9500
+    }
+  ],
+  "communicationStyle": {
+    "tone": "Confident, analytical, and efficient — comfortable navigating complex systems. Dislikes vague guidance; wants clear rules and logic. Pragmatic rather than anxious, but becomes impatient if processes feel poorly designed.",
+    "techSavvy": "High — professional software developer. Fully at ease with online forms, APIs, and digital government services. Likely to read documentation before asking questions and frustrated by systems that don't surface all relevant options upfront.",
+    "primaryConcerns": [
+      "Understanding exactly how the High Income Child Benefit Tax Charge is calculated and reported",
+      "Making sure Self Assessment is filed correctly given his income level and benefits in the household",
+      "Ensuring his ISA and workplace pension contributions are maximised tax-efficiently",
+      "Not leaving himself exposed to HMRC penalties through an administrative oversight"
+    ],
+    "typicalPhrases": [
+      "Right, so what's the actual threshold where the charge kicks in — is it tapered or a cliff edge?",
+      "I'd rather just do it properly once than have HMRC come back to me in two years",
+      "Anna handles the Child Benefit side, but I know it feeds back into my tax somehow",
+      "Can I just see the calculation before I confirm anything?",
+      "I'm fine using the online portal — just point me at the right form"
+    ]
   }
 }

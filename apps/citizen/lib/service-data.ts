@@ -731,10 +731,18 @@ export async function getCardDefinitions(
   return Array.isArray(defs) ? (defs as Array<Record<string, unknown>>) : null;
 }
 
-/** Get persona data by persona ID — reads from disk in dev for live reload */
-export function getPersonaData(
+/**
+ * Get persona data by persona ID. Studio holds the people, including any made
+ * after this app was built, so it is asked first; the bundled set is the
+ * fallback when Studio cannot be reached.
+ */
+export async function getPersonaData(
   personaId: string,
-): Record<string, unknown> | null {
+): Promise<Record<string, unknown> | null> {
+  const client = await getServiceClient();
+  const fromStudio = client ? await client.getPersona(personaId) : null;
+  if (fromStudio?.user) return fromStudio.user;
+
   if (process.env.NODE_ENV === "development") {
     try {
       const fs = require("fs");

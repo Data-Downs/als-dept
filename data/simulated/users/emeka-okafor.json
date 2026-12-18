@@ -4,13 +4,32 @@
   "personaName": "Emeka Okafor",
   "date_of_birth": "2000-11-15",
   "age": 26,
-  "national_insurance_number": null,
+  "national_insurance_number": "PK345678A",
   "jurisdiction": "England",
-  "credentials": [],
+  "credentials": [
+    {
+      "type": "national-insurance",
+      "issuer": "HMRC",
+      "number": "PK345678A",
+      "issued": "2018-11-15",
+      "status": "valid"
+    },
+    {
+      "type": "passport",
+      "issuer": "HM Passport Office",
+      "number": "534821076",
+      "issued": "2022-03-10",
+      "expires": "2032-03-09",
+      "status": "valid"
+    }
+  ],
   "primaryContact": {
     "firstName": "Emeka",
     "lastName": "Okafor",
-    "dateOfBirth": "2000-11-15"
+    "dateOfBirth": "2000-11-15",
+    "nationalInsuranceNumber": "PK345678A",
+    "email": "emeka.okafor00@gmail.com",
+    "phone": "07823456791"
   },
   "familyId": "okafor-family",
   "splitFrom": "sarah-okafor",
@@ -32,5 +51,70 @@
     "city": "Not recorded",
     "postcode": "Not recorded"
   },
-  "notes": "Age 25, finishing MSc at Manchester, lives away"
+  "notes": "Age 25, finishing MSc at Manchester, lives away",
+  "no_fixed_address": false,
+  "employment_status": "employed",
+  "income": 24700,
+  "savings": 1850,
+  "bank_account": true,
+  "employment": {
+    "status": "Employed",
+    "employer": "DHL Supply Chain Ltd",
+    "jobTitle": "Warehouse Logistics Operative",
+    "startDate": "2022-04-04",
+    "annualIncome": 24700,
+    "taxCode": "1257L",
+    "payrollNumber": "DHL-EO-30142"
+  },
+  "financials": {
+    "currentAccount": {
+      "bank": "Monzo",
+      "sortCode": "04-00-04",
+      "accountNumber": "78234510",
+      "balance": 1850
+    },
+    "councilTaxBand": "D",
+    "councilTaxAnnual": 0
+  },
+  "benefits": {
+    "currentlyReceiving": [],
+    "previousClaims": [],
+    "potentiallyEligibleFor": []
+  },
+  "healthInfo": {
+    "gpSurgery": "Okafor family GP — not separately recorded",
+    "nhsNumber": "485 621 3907",
+    "conditions": [],
+    "medications": []
+  },
+  "family": {
+    "children": [],
+    "notes": "Adult son of Sarah Okafor (born 1967-09-14). Older sister Adaeze Okafor (born 1997-06-22). Lives in the family home — a three-bedroom semi-detached property owned outright by Sarah Okafor.",
+    "supportNetwork": [
+      "Sarah Okafor (mother)",
+      "Adaeze Okafor (older sister)"
+    ]
+  },
+  "housing": {
+    "type": "Owner occupier",
+    "monthlyRent": 0,
+    "housingBenefitEligible": false
+  },
+  "communicationStyle": {
+    "tone": "Relaxed and direct; confident in everyday conversation but can be guarded when dealing with officialdom or anything that feels bureaucratic",
+    "techSavvy": "High — comfortable with apps, online accounts and digital forms; prefers to do everything on his phone rather than on paper or by phone call",
+    "primaryConcerns": [
+      "Not having a formally recorded address complicating official processes",
+      "Whether living rent-free at his mum's affects any entitlements",
+      "Wanting to be financially independent and move out eventually",
+      "Making sure any government record of him is accurate and up to date"
+    ],
+    "typicalPhrases": [
+      "I basically live at my mum's but nothing's official on paper",
+      "Can I just do this on my phone? I don't really do letters",
+      "I'm not sure what I'm supposed to put for my address",
+      "I've been there since I was born so I don't see why it's complicated",
+      "Just tell me what you need and I'll sort it"
+    ]
+  }
 }

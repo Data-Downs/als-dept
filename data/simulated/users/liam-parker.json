@@ -6,7 +6,31 @@
   "age": 30,
   "national_insurance_number": "CD789012E",
   "jurisdiction": "England",
-  "credentials": [],
+  "credentials": [
+    {
+      "type": "national-insurance",
+      "issuer": "HMRC",
+      "number": "CD789012E",
+      "issued": "2012-08-22",
+      "status": "valid"
+    },
+    {
+      "type": "driving-licence",
+      "issuer": "DVLA",
+      "number": "PARKE960822LJ9MN",
+      "issued": "2016-05-14",
+      "expires": "2046-05-14",
+      "status": "valid"
+    },
+    {
+      "type": "passport",
+      "issuer": "HM Passport Office",
+      "number": "534821907",
+      "issued": "2022-03-10",
+      "expires": "2032-03-10",
+      "status": "valid"
+    }
+  ],
   "primaryContact": {
     "firstName": "Liam",
     "middleName": "James",
@@ -43,6 +67,104 @@
       "sortCode": "30-94-55",
       "accountNumber": "87654321",
       "balance": 2300
+    },
+    "householdIncome": 25500,
+    "combinedAnnualIncome": 58000,
+    "monthlyMortgage": 1450,
+    "councilTaxBand": "C",
+    "councilTaxAnnual": 1872,
+    "currentAccount": {
+      "bank": "Lloyds Bank",
+      "sortCode": "30-94-55",
+      "accountNumber": "55443322",
+      "balance": 2800
+    },
+    "savingsAccount": {
+      "bank": "Lloyds Bank",
+      "sortCode": "30-94-55",
+      "accountNumber": "66778899",
+      "balance": 6000
     }
+  },
+  "employment": {
+    "liam": {
+      "status": "Employed",
+      "employer": "Southwark Primary School",
+      "jobTitle": "Primary School Teacher - Year 3",
+      "startDate": "2020-09-01",
+      "annualIncome": 25500,
+      "taxCode": "1257L",
+      "payrollNumber": "EDU9876543"
+    },
+    "status": "Employed",
+    "employer": "Southwark Primary School",
+    "jobTitle": "Primary School Teacher - Year 3",
+    "startDate": "2020-09-01",
+    "annualIncome": 25500,
+    "taxCode": "1257L",
+    "payrollNumber": "EDU9876543"
+  },
+  "employment_status": "employed",
+  "income": 25500,
+  "employer": "Southwark Primary School",
+  "savings": 6000,
+  "bank_account": true,
+  "benefits": {
+    "currentlyReceiving": [],
+    "previousClaims": [],
+    "potentiallyEligibleFor": []
+  },
+  "healthInfo": {
+    "gpSurgery": "Southwark Medical Centre",
+    "nhsNumber": "485 621 3074",
+    "conditions": [],
+    "medications": [],
+    "hospitalAppointments": []
+  },
+  "family": {
+    "children": [],
+    "notes": "Lives with partner Emma Parker in SE1. Parents based in Manchester. One older brother in Leeds.",
+    "supportNetwork": [
+      "Partner Emma Parker",
+      "Parents in Manchester",
+      "Older brother in Leeds",
+      "Colleagues at Southwark Primary School"
+    ]
+  },
+  "housing": {
+    "type": "Owner occupier",
+    "monthlyMortgage": 1450
+  },
+  "vehicles": [
+    {
+      "make": "Ford",
+      "model": "Fiesta",
+      "year": 2019,
+      "color": "Blue",
+      "registrationNumber": "BG19 XYZ",
+      "owner": "Joint with Emma Parker",
+      "motExpiry": "2027-04-15",
+      "taxExpiry": "2027-03-31",
+      "insuranceExpiry": "2027-02-28",
+      "annualMileage": 6500,
+      "notes": "Primarily used for weekend trips and errands; Liam cycles to school most days"
+    }
+  ],
+  "communicationStyle": {
+    "tone": "Calm, methodical, and patient — in keeping with his teaching background. Politely persistent when he feels something is unclear, and tends to want to fully understand a process before acting.",
+    "techSavvy": "Reasonably comfortable online — uses school admin systems daily and manages finances through a banking app, but finds dense government portals frustrating and reads instructions carefully before proceeding",
+    "primaryConcerns": [
+      "Making sure he and Emma have the right financial arrangements in place",
+      "Not missing any entitlements or deadlines due to paperwork errors",
+      "Keeping household finances stable on a teacher's salary in London",
+      "Understanding what government services expect of him clearly and simply"
+    ],
+    "typicalPhrases": [
+      "Can you just walk me through that step by step?",
+      "I want to make sure I've filled this in correctly before I submit it",
+      "Is this something we do jointly or do I need to do it separately?",
+      "I don't want to end up paying a penalty because I misunderstood something",
+      "Right — so just to confirm, what exactly do I need to have ready before I start?"
+    ]
   }
 }

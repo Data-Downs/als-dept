@@ -4,14 +4,41 @@
   "personaName": "Charlotte Summers",
   "date_of_birth": "1997-08-22",
   "age": 29,
-  "national_insurance_number": null,
+  "national_insurance_number": "CD678912E",
   "jurisdiction": "England",
-  "credentials": [],
+  "credentials": [
+    {
+      "type": "national-insurance",
+      "issuer": "HMRC",
+      "number": "CD678912E",
+      "issued": "2015-08-22",
+      "status": "valid"
+    },
+    {
+      "type": "passport",
+      "issuer": "HM Passport Office",
+      "number": "534821697",
+      "issued": "2021-03-10",
+      "expires": "2031-03-10",
+      "status": "valid"
+    },
+    {
+      "type": "driving-licence",
+      "issuer": "DVLA",
+      "number": "SUMME970822CR9AB",
+      "issued": "2018-09-04",
+      "expires": "2028-08-22",
+      "status": "valid"
+    }
+  ],
   "primaryContact": {
     "firstName": "Charlotte",
     "middleName": "Rose",
     "lastName": "Summers",
-    "dateOfBirth": "1997-08-22"
+    "dateOfBirth": "1997-08-22",
+    "nationalInsuranceNumber": "CD678912E",
+    "email": "charlotte.summers97@gmail.com",
+    "phone": "07823456781"
   },
   "familyId": "summers-family",
   "splitFrom": "mary-summers",
@@ -36,5 +63,81 @@
   "occupation": "Marketing Manager",
   "location": "Brighton",
   "pregnant": true,
-  "dueDate": "2026-07-15"
+  "dueDate": "2026-07-15",
+  "employment_status": "employed",
+  "employer": "Latitude Creative Agency",
+  "income": 29500,
+  "savings": 4200,
+  "bank_account": true,
+  "employment": {
+    "status": "Employed",
+    "employer": "Latitude Creative Agency",
+    "jobTitle": "Marketing Executive",
+    "startDate": "2022-03-07",
+    "annualIncome": 29500,
+    "taxCode": "1257L",
+    "payrollNumber": "LAT-00342"
+  },
+  "financials": {
+    "householdIncome": 29500,
+    "monthlyRent": 975,
+    "councilTaxBand": "B",
+    "councilTaxAnnual": 1724,
+    "currentAccount": {
+      "bank": "Monzo",
+      "sortCode": "04-00-04",
+      "accountNumber": "78234561",
+      "balance": 1340
+    },
+    "savingsAccount": {
+      "bank": "Marcus by Goldman Sachs",
+      "sortCode": "60-00-01",
+      "accountNumber": "45612378",
+      "balance": 4200
+    }
+  },
+  "benefits": {
+    "currentlyReceiving": [],
+    "previousClaims": [],
+    "potentiallyEligibleFor": []
+  },
+  "healthInfo": {
+    "gpSurgery": "Brighton Station Health Centre",
+    "nhsNumber": "485 621 3907",
+    "conditions": [],
+    "medications": []
+  },
+  "family": {
+    "children": [],
+    "notes": "Daughter of Mary Summers (born 1961-06-15) and Hugo Summers (born 1959-11-03). Older sister Sophie Summers (born 1995-03-14). Younger brother Thomas Summers (born 1999-11-30). The Summers family primary residence is 12 Barnsbury Square, Islington; the family also holds a second home at Pen-y-Bryn, Brecon, Wales. Mary's mother lives with the household full-time. Charlotte lives independently in Brighton and is not registered at the Islington address.",
+    "supportNetwork": [
+      "Mary Summers (mother, Islington)",
+      "Hugo Summers (father, Islington)",
+      "Sophie Summers (sister)",
+      "Thomas Summers (brother)"
+    ]
+  },
+  "housing": {
+    "type": "Private rental",
+    "monthlyRent": 975,
+    "depositPaid": 975,
+    "housingBenefitEligible": false
+  },
+  "communicationStyle": {
+    "tone": "Relaxed, direct and self-sufficient; independent-minded and mildly impatient with bureaucracy; not especially sentimental about family admin",
+    "techSavvy": "High — uses digital banking, government apps and online forms confidently; prefers to resolve things herself rather than ask family for help",
+    "primaryConcerns": [
+      "Her address not being properly recorded may cause problems with HMRC, the DVLA or NHS registration",
+      "Ensuring her personal records are fully separate from the family household in Islington",
+      "Managing Brighton rent on a mid-range marketing salary",
+      "Not being inadvertently linked to her parents' council tax or benefits picture"
+    ],
+    "typicalPhrases": [
+      "My address isn't on the system — I need to get that sorted before it causes a problem",
+      "I haven't been registered at my parents' place for years, so please don't use that",
+      "Can I just update everything online or do I have to come in?",
+      "I'm not sure what's still registered under my mum's address and what isn't",
+      "I'd rather sort this out myself — I don't want to drag my parents into it"
+    ]
+  }
 }

@@ -4,13 +4,40 @@
   "personaName": "Adaeze Okafor",
   "date_of_birth": "1997-06-22",
   "age": 29,
-  "national_insurance_number": null,
+  "national_insurance_number": "NJ234567D",
   "jurisdiction": "England",
-  "credentials": [],
+  "credentials": [
+    {
+      "type": "national-insurance",
+      "issuer": "HMRC",
+      "number": "NJ234567D",
+      "issued": "2015-06-22",
+      "status": "valid"
+    },
+    {
+      "type": "passport",
+      "issuer": "HMPO",
+      "number": "534821067",
+      "issued": "2020-03-05",
+      "expires": "2030-03-05",
+      "status": "valid"
+    },
+    {
+      "type": "driving-licence",
+      "issuer": "DVLA",
+      "number": "OKAFOA975622NJ9AB",
+      "issued": "2018-09-14",
+      "expires": "2028-06-22",
+      "status": "valid"
+    }
+  ],
   "primaryContact": {
     "firstName": "Adaeze",
     "lastName": "Okafor",
-    "dateOfBirth": "1997-06-22"
+    "dateOfBirth": "1997-06-22",
+    "nationalInsuranceNumber": "NJ234567D",
+    "email": "adaeze.okafor97@gmail.com",
+    "phone": "07841563290"
   },
   "familyId": "okafor-family",
   "splitFrom": "sarah-okafor",
@@ -32,5 +59,68 @@
     "city": "Not recorded",
     "postcode": "Not recorded"
   },
-  "notes": "Age 28, lives in London, works in marketing"
+  "notes": "Age 28, lives in London, works in marketing",
+  "employment_status": "employed",
+  "employer": "Bright Horizons Care Group",
+  "income": 23800,
+  "savings": 2750,
+  "bank_account": true,
+  "employment": {
+    "status": "Employed",
+    "employer": "Bright Horizons Care Group",
+    "jobTitle": "Senior Care Assistant",
+    "startDate": "2021-04-19",
+    "annualIncome": 23800,
+    "taxCode": "1257L"
+  },
+  "financials": {
+    "householdIncome": 23800,
+    "currentAccount": {
+      "bank": "Monzo",
+      "sortCode": "04-00-04",
+      "accountNumber": "17263548",
+      "balance": 940
+    },
+    "savingsAccount": {
+      "bank": "Monzo",
+      "sortCode": "04-00-04",
+      "accountNumber": "28374619",
+      "balance": 2750
+    }
+  },
+  "benefits": {
+    "currentlyReceiving": [],
+    "previousClaims": [],
+    "potentiallyEligibleFor": []
+  },
+  "healthInfo": {
+    "gpSurgery": "Not recorded",
+    "conditions": [],
+    "medications": []
+  },
+  "family": {
+    "children": [],
+    "notes": "Adult child of Sarah Okafor (born 1967-09-14). Sibling: Emeka Okafor (born 2000-11-15). Adaeze has moved out and lives independently; her current address is not recorded in the family file. Her mother owns a mortgage-free three-bedroom semi-detached property (purchased 2002, estimated value £420,000).",
+    "supportNetwork": [
+      "Sarah Okafor (mother)",
+      "Emeka Okafor (sibling)"
+    ]
+  },
+  "communicationStyle": {
+    "tone": "Direct and self-possessed; quietly confident but guarded when she feels bureaucracy isn't distinguishing her clearly from other family members",
+    "techSavvy": "Comfortable with smartphones and digital banking apps; uses online services routinely but can find multi-step government portals frustrating if they assume she still lives at her mother's address",
+    "primaryConcerns": [
+      "Being incorrectly linked to her mother's property or finances in official records",
+      "Understanding exactly what information the system holds about her",
+      "Ensuring her unrecorded address does not block access to services she is entitled to",
+      "Not being conflated with her younger sibling Emeka in shared family records"
+    ],
+    "typicalPhrases": [
+      "I moved out years ago — I don't understand why my address still isn't on file",
+      "Can you tell me exactly what you have recorded for me, not for my mum?",
+      "I work full time and I'm not claiming anything, I just need this sorted",
+      "My mum's house has nothing to do with my situation",
+      "Is there a way to update just my details without changing hers?"
+    ]
+  }
 }

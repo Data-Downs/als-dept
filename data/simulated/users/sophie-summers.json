@@ -4,14 +4,41 @@
   "personaName": "Sophie Summers",
   "date_of_birth": "1995-03-14",
   "age": 31,
-  "national_insurance_number": null,
+  "national_insurance_number": "JK456789L",
   "jurisdiction": "England",
-  "credentials": [],
+  "credentials": [
+    {
+      "type": "national-insurance",
+      "issuer": "HMRC",
+      "number": "JK456789L",
+      "issued": "2013-03-14",
+      "status": "valid"
+    },
+    {
+      "type": "passport",
+      "issuer": "HM Passport Office",
+      "number": "534821907",
+      "issued": "2021-07-10",
+      "expires": "2031-07-09",
+      "status": "valid"
+    },
+    {
+      "type": "driving-licence",
+      "issuer": "DVLA",
+      "number": "SUMME953314SJ9AJ",
+      "issued": "2016-04-02",
+      "expires": "2026-03-14",
+      "status": "expired"
+    }
+  ],
   "primaryContact": {
     "firstName": "Sophie",
     "middleName": "Grace",
     "lastName": "Summers",
-    "dateOfBirth": "1995-03-14"
+    "dateOfBirth": "1995-03-14",
+    "nationalInsuranceNumber": "JK456789L",
+    "email": "sophie.summers95@gmail.com",
+    "phone": "07841203456"
   },
   "familyId": "summers-family",
   "splitFrom": "mary-summers",
@@ -31,8 +58,85 @@
   "address": {
     "line_1": "Not recorded",
     "city": "Cambridge",
-    "postcode": "Not recorded"
+    "postcode": "Not recorded",
+    "country": "England"
   },
   "occupation": "Solicitor",
-  "location": "Cambridge"
+  "location": "Cambridge",
+  "no_fixed_address": false,
+  "employment_status": "employed",
+  "employer": "University of Cambridge",
+  "income": 31500,
+  "savings": 4200,
+  "bank_account": true,
+  "employment": {
+    "status": "Employed",
+    "employer": "University of Cambridge",
+    "jobTitle": "Research Administrator",
+    "startDate": "2022-09-01",
+    "annualIncome": 31500,
+    "taxCode": "1257L"
+  },
+  "financials": {
+    "householdIncome": 31500,
+    "monthlyRent": 1050,
+    "councilTaxBand": "B",
+    "councilTaxAnnual": 1680,
+    "currentAccount": {
+      "bank": "Monzo",
+      "sortCode": "04-00-04",
+      "accountNumber": "55432198",
+      "balance": 1340
+    },
+    "savingsAccount": {
+      "bank": "Marcus by Goldman Sachs",
+      "sortCode": "60-83-71",
+      "accountNumber": "98123450",
+      "balance": 4200
+    }
+  },
+  "housing": {
+    "type": "Private rental",
+    "monthlyRent": 1050,
+    "depositPaid": 1050,
+    "housingBenefitEligible": false,
+    "notes": "Sophie is known to be living in private rented accommodation in Cambridge. Her specific address and postcode have not been formally recorded in the family record. No tenancy agreement details are on file."
+  },
+  "benefits": {
+    "currentlyReceiving": [],
+    "previousClaims": [],
+    "potentiallyEligibleFor": []
+  },
+  "healthInfo": {
+    "gpSurgery": "Chesterton Medical Centre, Cambridge",
+    "nhsNumber": "485 621 3074",
+    "conditions": [],
+    "medications": [],
+    "notes": "No significant medical conditions recorded. GP registration in Cambridge suggests she has been living there for some time."
+  },
+  "family": {
+    "children": [],
+    "notes": "Sophie is the eldest child of Mary Summers (born 1961-06-15) and Hugo Summers (born 1959-11-03), who live at 12 Barnsbury Square, Islington, London, N1 1JL. Her younger siblings are Charlotte Summers (born 1997-08-22) and Thomas Summers (born 1999-11-30). Mary's mother (Sophie's maternal grandmother) resides full-time at the Islington address. The family also owns a second property in Wales, Pen-y-Bryn, Brecon.",
+    "supportNetwork": [
+      "Parents at 12 Barnsbury Square, Islington",
+      "Sister Charlotte Summers (born 1997-08-22)",
+      "Brother Thomas Summers (born 1999-11-30)"
+    ]
+  },
+  "communicationStyle": {
+    "tone": "Calm, articulate and self-sufficient; slightly private about personal details, particularly around finances given wealthy family background she is independent from",
+    "techSavvy": "Confident digital user — manages most tasks online, comfortable with forms and portals, uses banking apps and government services without difficulty",
+    "primaryConcerns": [
+      "Her driving licence has expired and she has not yet renewed it",
+      "Her address is not formally registered anywhere, which could cause problems with official correspondence",
+      "She is managing Cambridge living costs on a modest salary relative to local rents"
+    ],
+    "typicalPhrases": [
+      "I know my address isn't on file — it's just been one of those things I haven't got around to sorting",
+      "I'd rather sort this myself than ask my parents",
+      "Can I use a bank statement as proof of address if I don't have a tenancy agreement handy?",
+      "I work at the university so I'm used to filling in forms, just tell me what you need",
+      "My licence actually expired back in March — I haven't needed to drive much in Cambridge"
+    ]
+  }
 }

@@ -12,7 +12,7 @@ export async function GET(
     const submittedStore = await getSubmittedStore();
 
     // Seed from bundled data on first access
-    const bundled = getPersonaData(id);
+    const bundled = await getPersonaData(id);
     if (bundled) {
       await submittedStore.seedFromPersona(id, bundled);
     }

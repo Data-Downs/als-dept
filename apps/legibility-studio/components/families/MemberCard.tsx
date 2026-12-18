@@ -29,6 +29,7 @@ interface Props {
   onParentLinks: (links: ParentLink[]) => void;
   onLivesAtHome: (livesAtHome: boolean) => void;
   onRemove: () => void;
+  note?: string;
 }
 
 export default function MemberCard({
@@ -40,6 +41,7 @@ export default function MemberCard({
   onParentLinks,
   onLivesAtHome,
   onRemove,
+  note,
 }: Props) {
   const [editing, setEditing] = useState<string | null>(null);
   const name = person?.name ?? member.personId;
@@ -81,6 +83,8 @@ export default function MemberCard({
           <X size={14} strokeWidth={1} />
         </button>
       </div>
+
+      {note && <p className="mt-2 text-xs leading-[18px] text-blue-800">{note}</p>}
 
       {(parentLinks.length > 0 || unlinked.length > 0) && (
         <div className="flex flex-wrap gap-1.5 mt-2">

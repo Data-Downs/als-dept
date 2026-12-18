@@ -6,7 +6,31 @@
   "age": 42,
   "national_insurance_number": "JK901234L",
   "jurisdiction": "England",
-  "credentials": [],
+  "credentials": [
+    {
+      "type": "national-insurance",
+      "issuer": "HMRC",
+      "number": "JK901234L",
+      "issued": "2002-05-16",
+      "status": "valid"
+    },
+    {
+      "type": "passport",
+      "issuer": "HM Passport Office",
+      "number": "534817029",
+      "issued": "2021-08-03",
+      "expires": "2031-08-03",
+      "status": "valid"
+    },
+    {
+      "type": "driving-licence",
+      "issuer": "DVLA",
+      "number": "PATEL845516PP9AB",
+      "issued": "2004-07-15",
+      "expires": "2034-05-16",
+      "status": "valid"
+    }
+  ],
   "primaryContact": {
     "firstName": "Priya",
     "lastName": "Patel",
@@ -14,7 +38,8 @@
     "nationalInsuranceNumber": "JK901234L",
     "email": "priya.patel@school.edu",
     "phone": "07823987654",
-    "occupation": "Secondary School Teacher"
+    "occupation": "Secondary School Teacher",
+    "middleName": "Anjali"
   },
   "familyId": "patel-family",
   "splitFrom": "rajesh-patel",
@@ -35,14 +60,117 @@
     "line_1": "The Old Rectory",
     "line_2": "15 Church Lane",
     "city": "Cambridge",
-    "postcode": "CB4 9LZ"
+    "postcode": "CB4 9LZ",
+    "country": "England"
   },
   "employment": {
     "status": "Employed",
     "employer": "Cambridgeshire Secondary School",
     "jobTitle": "Head of Mathematics",
     "annualIncome": 47500,
-    "taxCode": "1257L"
+    "taxCode": "1257L",
+    "priya": {
+      "status": "Employed",
+      "employer": "Cambridgeshire Secondary School",
+      "jobTitle": "Head of Mathematics",
+      "annualIncome": 47500,
+      "taxCode": "1257L"
+    },
+    "startDate": "2015-09-01",
+    "payrollNumber": "CSE-PP-0471"
   },
-  "employment_status": "employed"
+  "employment_status": "employed",
+  "income": 47500,
+  "employer": "Cambridgeshire Secondary School",
+  "savings": 36000,
+  "bank_account": true,
+  "financials": {
+    "householdIncome": 132500,
+    "monthlyMortgage": 2180,
+    "councilTaxBand": "F",
+    "councilTaxAnnual": 3312,
+    "currentAccount": {
+      "bank": "NatWest",
+      "sortCode": "60-15-23",
+      "accountNumber": "47821093",
+      "balance": 3850
+    },
+    "savingsAccount": {
+      "bank": "NatWest",
+      "sortCode": "60-15-23",
+      "accountNumber": "47821107",
+      "balance": 36000
+    }
+  },
+  "benefits": {
+    "currentlyReceiving": [],
+    "previousClaims": [],
+    "potentiallyEligibleFor": [],
+    "notes": "Child Benefit for Anya Patel and Dev Patel is claimed by spouse Rajesh Patel — do not duplicate this claim. At Rajesh's income of £85,000, the full Child Benefit amount is recouped via the High Income Child Benefit Charge on his self-assessment return. Priya's income of £47,500 falls below the charge threshold and does not trigger a liability on her side."
+  },
+  "healthInfo": {
+    "gpSurgery": "Chesterton Medical Centre, Union Lane, Cambridge",
+    "nhsNumber": "485 621 3047",
+    "conditions": [],
+    "medications": []
+  },
+  "family": {
+    "children": [
+      {
+        "firstName": "Anya",
+        "lastName": "Patel",
+        "dateOfBirth": "2017-09-12"
+      },
+      {
+        "firstName": "Dev",
+        "lastName": "Patel",
+        "dateOfBirth": "2020-03-28"
+      }
+    ],
+    "notes": "Married to Rajesh Patel (DOB 1982-11-04), who is self-employed. Two children: Anya (age 9, in Year 5) and Dev (age 6, in Year 2). Both children attend local Cambridge primary school. Extended family includes Priya's parents in Coventry and Rajesh's parents in Leicester.",
+    "supportNetwork": [
+      "Rajesh Patel (spouse)",
+      "Priya's parents in Coventry",
+      "Rajesh's parents in Leicester (occasional childcare)",
+      "School-gate friendship network at children's primary school",
+      "Colleagues at Cambridgeshire Secondary School"
+    ]
+  },
+  "housing": {
+    "type": "Owner occupier",
+    "monthlyMortgage": 2180
+  },
+  "vehicles": [
+    {
+      "make": "Volkswagen",
+      "model": "Tiguan",
+      "year": 2022,
+      "color": "Silver",
+      "registrationNumber": "PL22 KFT",
+      "owner": "Priya Patel",
+      "motExpiry": "2027-04-10",
+      "taxExpiry": "2027-03-31",
+      "insuranceExpiry": "2027-02-14",
+      "annualMileage": 8500,
+      "notes": "Used for school run and commuting to Cambridgeshire Secondary School"
+    }
+  ],
+  "communicationStyle": {
+    "tone": "Calm, methodical and professionally confident — articulate and precise, comfortable with complexity, expects structured and logical explanations rather than vague reassurances; politely assertive when pushed for time",
+    "techSavvy": "High — uses GOV.UK digital services, online banking and workplace portals daily; comfortable completing online forms and uploading documents; prefers digital over phone or paper",
+    "primaryConcerns": [
+      "Ensuring the household tax and benefit position is correctly optimised across two incomes",
+      "Understanding whether the High Income Child Benefit Charge makes it worth Rajesh continuing to claim, and what her own role is in that",
+      "Managing household finances around the variability of Rajesh's self-employed income",
+      "Keeping on top of personal admin — mortgages, pensions, insurance — alongside a demanding full-time senior role"
+    ],
+    "typicalPhrases": [
+      "I just want to make sure we haven't missed anything we're legitimately entitled to",
+      "Can you walk me through the logic? I like to understand why, not just what",
+      "Rajesh deals with his self-employment separately — I'm only asking about my own position here",
+      "I'm comfortable with numbers, so please don't oversimplify — just tell me the figures",
+      "I haven't got long, so if we can focus on what actually applies to me that would be really helpful",
+      "Is that confirmed policy or is that guidance that could change?"
+    ]
+  }
 }

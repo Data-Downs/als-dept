@@ -120,7 +120,7 @@ describe("GET /api/life-events", () => {
   });
 
   it("filters ineligible services when persona is provided", async () => {
-    mockedGetPersonaData.mockReturnValue({ id: "mary-summers" });
+    mockedGetPersonaData.mockResolvedValue({ id: "mary-summers" });
     mockedCheckEligibility.mockImplementation((eligibility) => {
       const e = eligibility as { summary: string };
       if (e.summary === "first-time buyers only")
@@ -193,7 +193,7 @@ describe("GET /api/life-events", () => {
   });
 
   it("returns unfiltered results when no persona param", async () => {
-    mockedGetPersonaData.mockReturnValue(null);
+    mockedGetPersonaData.mockResolvedValue(null);
 
     const mockEngine = {
       getLifeEventServices: vi.fn().mockReturnValue([

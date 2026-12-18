@@ -22,7 +22,7 @@ export async function GET(
     ]);
 
     // Unified user data — contains both persona fields and credentials
-    const personaData = getPersonaData(personaId);
+    const personaData = await getPersonaData(personaId);
 
     // Seed Tier 2 from persona data on first access
     if (personaData) {
