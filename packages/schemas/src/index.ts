@@ -686,9 +686,21 @@ export {
   calculateBenefitAmount,
   statePensionAgeDate,
   withCurrentEntitlements,
+  localCostsOf,
+  checkLocalCosts,
 } from "./persona-entitlements";
 
 export { checkBenefitRules, checkHouseholdBenefitRules } from "./benefit-rules";
+
+export {
+  LOCAL_AREAS,
+  councilTaxAnnual,
+  localAreaOf,
+  localCostTablesFor,
+  localRent,
+} from "./local-costs";
+export type { LocalArea, LocalRent, HomeSize } from "./local-costs";
+export { LOCAL_COST_TABLES } from "./local-cost-tables";
 
 export {
   checkFamilyRules,

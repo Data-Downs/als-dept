@@ -1,4 +1,12 @@
 import { ageOn, benefitRatesFor, type BenefitRates } from "./benefit-rates";
+import {
+  HOME_SIZES,
+  councilTaxAnnual,
+  localAreaOf,
+  localCostTablesFor,
+  localRent,
+  type HomeSize,
+} from "./local-costs";
 
 type Json = Record<string, unknown>;
 
@@ -56,6 +64,100 @@ export function partnerOf(persona: Json): Json | undefined {
 export function dateOfBirthOf(persona: Json): string | undefined {
   const contact = persona.primaryContact as Json | undefined;
   return (persona.date_of_birth ?? contact?.dateOfBirth) as string | undefined;
+}
+
+function monthlyRentOf(persona: Json): number {
+  const housing = persona.housing as Json | undefined;
+  return Number(housing?.monthlyRent ?? housing?.monthlyPayment ?? 0);
+}
+
+const rentsPrivately = (persona: Json) =>
+  /private/i.test(String((persona.housing as Json | undefined)?.type ?? ""));
+
+const WORDS = ["", "one", "two", "three", "four"];
+
+// The size recorded for the home where there is one; otherwise the size
+// housing support would allow this household.
+function homeSizeOf(persona: Json, today: Date): HomeSize {
+  const housing = persona.housing as Json | undefined;
+  const described = String(housing?.propertyType ?? "");
+  if (/shared|single room|room in/i.test(described)) return "shared room";
+  const counted =
+    Number(housing?.numberOfBedrooms) ||
+    WORDS.findIndex(
+      (word, count) =>
+        count > 0 && new RegExp(`\\b(${word}|${count})[- ]bed`, "i").test(described),
+    );
+  if (counted > 0) return HOME_SIZES[Math.min(counted, 4)];
+
+  const children = dependentChildren(persona, today).length;
+  if (children > 0) return HOME_SIZES[Math.min(1 + Math.ceil(children / 2), 4)];
+  const dateOfBirth = dateOfBirthOf(persona);
+  const under35 = dateOfBirth !== undefined && ageOn(dateOfBirth, today) < 35;
+  return under35 && !partnerOf(persona) ? "shared room" : "one-bedroom";
+}
+
+/**
+ * What it costs to live where this person lives. Null when the postcode is
+ * outside the areas held.
+ */
+export function localCostsOf(persona: Json, today: Date = new Date()) {
+  const area = localAreaOf((persona.address as Json | undefined)?.postcode);
+  if (!area) return null;
+  const tables = localCostTablesFor(today);
+  const place = {
+    council: tables.councils[area.council]?.name,
+    councilTaxBandD: tables.councils[area.council]?.bandD,
+    rentalArea: area.rentalArea,
+  };
+  const dateOfBirth = dateOfBirthOf(persona);
+  // A child does not rent a home of their own.
+  if (dateOfBirth && ageOn(dateOfBirth, today) < 18) return place;
+  const homeSize = homeSizeOf(persona, today);
+  return { ...place, homeSize, ...localRent(area, homeSize, today) };
+}
+
+function allowanceFor(persona: Json, today: Date): number | undefined {
+  const local = localCostsOf(persona, today);
+  return local && "allowanceMonthly" in local ? local.allowanceMonthly : undefined;
+}
+
+/** Plain-English reasons this person's housing costs do not fit the area. */
+export function checkLocalCosts(persona: Json, today: Date = new Date()): string[] {
+  const local = localCostsOf(persona, today);
+  const rent = monthlyRentOf(persona);
+  if (!local || !("lowerMarketRentMonthly" in local)) return [];
+  const typical = local.lowerMarketRentMonthly;
+  if (!typical || !rentsPrivately(persona) || rent <= 0) return [];
+  // Three in ten local lettings cost less than the lower market rent, so a
+  // real rent can sit a little under it; far under, or several times over,
+  // is not a rent found in that area.
+  const where = `a ${local.homeSize} home around ${local.rentalArea}`;
+  if (rent < typical * 0.7) {
+    return [`Rent of £${rent} a month is too low for ${where}, where the lower end of the market is about £${Math.round(typical)}.`];
+  }
+  if (rent > typical * 2.5) {
+    return [`Rent of £${rent} a month is too high for ${where}, where the lower end of the market is about £${Math.round(typical)}.`];
+  }
+  return [];
+}
+
+function withCouncilTax(financials: Json, persona: Json, today: Date): Json {
+  const area = localAreaOf((persona.address as Json | undefined)?.postcode);
+  if (!area) return financials;
+  const result = { ...financials };
+  const flat = councilTaxAnnual(area, financials.councilTaxBand, today);
+  if (flat !== undefined) result.councilTaxAnnual = flat;
+  const nested = financials.councilTax as Json | undefined;
+  const annual = councilTaxAnnual(area, nested?.band, today);
+  if (nested && annual !== undefined) {
+    result.councilTax = {
+      ...nested,
+      annualAmount: annual,
+      monthlyPayment: pounds(annual / 12),
+    };
+  }
+  return result;
 }
 
 function childBenefit(persona: Json, rates: BenefitRates, today: Date) {
@@ -135,9 +237,15 @@ function universalCredit(persona: Json, rates: BenefitRates, today: Date) {
     (hasChildBornBeforeApril2017 ? uc.firstChildBornBeforeApril2017Extra : 0);
 
   const housing = persona.housing as Json | undefined;
-  const rent = /rent/i.test(String(housing?.type ?? ""))
-    ? Number(housing?.monthlyRent ?? 0)
+  const paid = /rent/i.test(String(housing?.type ?? ""))
+    ? monthlyRentOf(persona)
     : 0;
+  // Help with a private rent stops at the local allowance for the home size
+  // the household is allowed.
+  const allowance = rentsPrivately(persona)
+    ? allowanceFor({ ...persona, housing: undefined }, today)
+    : undefined;
+  const rent = allowance === undefined ? paid : Math.min(paid, allowance);
 
   return {
     amount: pounds(standardAllowance + childAmount + rent),
@@ -255,6 +363,11 @@ export function withCurrentEntitlements<T extends object>(
   if (dateOfBirth && "age" in source)
     result.age = ageOn(dateOfBirth, died ? new Date(died) : today);
 
+  if ("address" in source) result.localCosts = localCostsOf(source, today);
+  if (source.financials) {
+    result.financials = withCouncilTax(source.financials as Json, source, today);
+  }
+
   const benefits = source.benefits as Json | undefined;
   const claims = benefits?.currentlyReceiving;
   if (!Array.isArray(claims)) return result as T;
@@ -285,7 +398,7 @@ export function withCurrentEntitlements<T extends object>(
     previousClaims: [...previousClaims, ...ended],
   };
 
-  const financials = source.financials as Json | undefined;
+  const financials = result.financials as Json | undefined;
   if (statePensionWeekly !== undefined && financials?.statePension) {
     result.financials = {
       ...financials,

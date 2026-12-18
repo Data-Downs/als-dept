@@ -1,5 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { checkBenefitRules, withCurrentEntitlements } from "@als/schemas";
+import {
+  checkBenefitRules,
+  checkLocalCosts,
+  withCurrentEntitlements,
+} from "@als/schemas";
 import {
   getUser,
   updateUser,
@@ -66,8 +70,12 @@ export async function PUT(
     }
 
     if (userUpdates) {
-      const alreadyThere = checkBenefitRules(existing);
-      const introduced = checkBenefitRules({
+      const problemsWith = (person: Record<string, unknown>) => [
+        ...checkBenefitRules(person),
+        ...checkLocalCosts(person),
+      ];
+      const alreadyThere = problemsWith(existing);
+      const introduced = problemsWith({
         ...existing,
         ...userUpdates,
       }).filter((problem) => !alreadyThere.includes(problem));
