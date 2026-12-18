@@ -1,0 +1,196 @@
+{
+  "id": "rachel-pemberton",
+  "name": "Rachel Pemberton",
+  "personaName": "Rachel Pemberton",
+  "description": "A 29-year-old single mother currently on maternity leave from her job as a dental receptionist.",
+  "date_of_birth": "1997-06-23",
+  "age": 29,
+  "national_insurance_number": "JR456789D",
+  "address": {
+    "line_1": "14 Alston Road",
+    "city": "Coventry",
+    "postcode": "CV2 4JT"
+  },
+  "jurisdiction": "England",
+  "credentials": [
+    {
+      "type": "national-insurance",
+      "issuer": "HMRC",
+      "number": "JR456789D",
+      "issued": "2015-06-23",
+      "status": "valid"
+    },
+    {
+      "type": "passport",
+      "issuer": "HM Passport Office",
+      "number": "534821976",
+      "issued": "2019-03-11",
+      "expires": "2029-03-11",
+      "status": "valid"
+    },
+    {
+      "type": "proof-of-address",
+      "issuer": "Coventry City Council",
+      "number": "COV-RP-CV24JT-2026",
+      "issued": "2026-01-15",
+      "expires": "2027-01-15",
+      "status": "valid"
+    }
+  ],
+  "primaryContact": {
+    "firstName": "Rachel",
+    "lastName": "Pemberton",
+    "dateOfBirth": "1997-06-23",
+    "middleName": "Louise",
+    "nationalInsuranceNumber": "JR456789D",
+    "email": "rachel.pemberton97@gmail.com",
+    "phone": "07823541096"
+  },
+  "familyId": "pemberton-family",
+  "employment_status": "employed",
+  "employer": "Stoke Dental Practice",
+  "income": 23200,
+  "savings": 1850,
+  "bank_account": true,
+  "employment": {
+    "status": "Employed",
+    "employer": "Stoke Dental Practice",
+    "jobTitle": "Dental Receptionist",
+    "startDate": "2022-09-05",
+    "annualIncome": 23200,
+    "taxCode": "1257L",
+    "maternityLeaveStart": "2026-04-07",
+    "expectedReturnToWork": "2027-04-07",
+    "maternityLeaveType": "Statutory Maternity Leave (52 weeks)",
+    "smpPeriodEnd": "2027-01-04",
+    "notes": "SMP runs for 39 weeks from 2026-04-07: first 6 weeks at 90% of average weekly earnings (approx £400.20/week), remaining 33 weeks at statutory SMP rate (£187.18/week). Unpaid leave from 2027-01-05 to 2027-04-07."
+  },
+  "financials": {
+    "householdIncome": 23200,
+    "monthlyRent": 775,
+    "councilTaxBand": "B",
+    "councilTaxAnnual": 1680,
+    "currentAccount": {
+      "bank": "Lloyds Bank",
+      "sortCode": "30-98-16",
+      "accountNumber": "54762381",
+      "balance": 1850
+    }
+  },
+  "benefits": {
+    "currentlyReceiving": [
+      {
+        "type": "Statutory Maternity Pay",
+        "amount": 187.18,
+        "frequency": "weekly",
+        "startDate": "2026-04-07",
+        "reason": "Maternity leave following birth of Isla Pemberton on 2026-04-09"
+      },
+      {
+        "type": "Child Benefit",
+        "amount": 27.05,
+        "frequency": "weekly",
+        "startDate": "2026-04-16",
+        "reason": "Eldest (and only) child — Isla Pemberton, born 2026-04-09"
+      },
+      {
+        "type": "Universal Credit",
+        "amount": 728.84,
+        "frequency": "monthly",
+        "startDate": "2026-05-01",
+        "reason": "Single parent on low income during maternity leave. Includes standard allowance (single 25+): £424.90/month and child element: £303.94/month. SMP deducted as earned income in monthly assessment."
+      },
+      {
+        "type": "Council Tax Reduction",
+        "amount": 112,
+        "frequency": "monthly",
+        "startDate": "2026-05-01",
+        "reason": "Low income single parent; partial reduction applied by Coventry City Council"
+      }
+    ],
+    "previousClaims": [],
+    "potentiallyEligibleFor": [
+      "Free NHS dental treatment (entitled as new mother within 12 months of birth)",
+      "Free prescriptions (entitled as new mother within 12 months of birth)",
+      "Healthy Start vouchers (if income threshold met)",
+      "Sure Start Maternity Grant (if no other children — already applicable for Isla)"
+    ]
+  },
+  "healthInfo": {
+    "gpSurgery": "Stoke Heath Medical Centre, Coventry",
+    "nhsNumber": "456 789 0231",
+    "conditions": [
+      {
+        "name": "Post-natal fatigue",
+        "diagnosed": "2026-04-09",
+        "severity": "mild",
+        "management": "GP monitoring at six-week post-natal check; self-management with rest"
+      }
+    ],
+    "medications": [],
+    "hospitalAppointments": [
+      {
+        "type": "Post-natal follow-up (GP)",
+        "frequency": "as needed",
+        "lastAppointment": "2026-05-21"
+      },
+      {
+        "type": "Health Visitor home visits for Isla",
+        "frequency": "periodic",
+        "lastAppointment": "2026-10-14"
+      }
+    ]
+  },
+  "family": {
+    "children": [
+      {
+        "firstName": "Isla",
+        "lastName": "Pemberton",
+        "dateOfBirth": "2026-04-09",
+        "childBenefitNumber": "CHB/74391052/01"
+      }
+    ],
+    "notes": "Single mother. Isla is Rachel's first and only child, born 2026-04-09, aged 8 months. Rachel is unmarried and raises Isla alone.",
+    "supportNetwork": [
+      "Parents (location: Coventry area)",
+      "Local Sure Start Children's Centre"
+    ]
+  },
+  "housing": {
+    "type": "Private rental",
+    "landlord": "Midlands Residential Lettings Ltd",
+    "leaseEnd": "2027-03-31",
+    "monthlyRent": 775,
+    "depositPaid": 775,
+    "housingBenefitEligible": true
+  },
+  "communicationStyle": {
+    "tone": "Warm, practical, quietly stressed; prioritises her daughter's wellbeing above everything; not confrontational but persistent when she needs answers",
+    "techSavvy": "Moderate — uses smartphone apps daily (banking, NHS app, social media), comfortable filling in online forms but frustrated by jargon or long processes when she has a baby to look after",
+    "primaryConcerns": [
+      "Making rent and bills stretch until SMP ends in January 2027",
+      "Understanding exactly what she is entitled to claim as a new single parent",
+      "Childcare costs when she returns to work in April 2027",
+      "Whether returning to work part-time would affect her Universal Credit"
+    ],
+    "typicalPhrases": [
+      "I just need to know what I'm actually entitled to — I don't want to miss anything",
+      "I'm on my own with Isla so every penny counts right now",
+      "Can I do this on my phone? I can't always get to a computer",
+      "I go back to work in April so I need to sort childcare before then",
+      "I didn't realise I could claim that — nobody told me"
+    ]
+  },
+  "_fieldSources": {
+    "primaryContact.firstName": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    },
+    "primaryContact.dateOfBirth": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    }
+  }
+}

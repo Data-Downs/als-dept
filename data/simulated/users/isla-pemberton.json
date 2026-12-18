@@ -1,0 +1,34 @@
+{
+  "id": "isla-pemberton",
+  "name": "Isla Pemberton",
+  "personaName": "Isla Pemberton",
+  "description": "Rachel's eight-month-old daughter, born in spring 2026.",
+  "date_of_birth": "2026-04-09",
+  "age": 0,
+  "national_insurance_number": null,
+  "address": {
+    "line_1": "14 Alston Road",
+    "city": "Coventry",
+    "postcode": "CV2 4JT"
+  },
+  "jurisdiction": "England",
+  "credentials": [],
+  "primaryContact": {
+    "firstName": "Isla",
+    "lastName": "Pemberton",
+    "dateOfBirth": "2026-04-09"
+  },
+  "familyId": "pemberton-family",
+  "_fieldSources": {
+    "primaryContact.firstName": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    },
+    "primaryContact.dateOfBirth": {
+      "source": "User",
+      "tier": "submitted",
+      "topic": "identity"
+    }
+  }
+}

@@ -116,6 +116,10 @@ export function buildFamily(reply: Json, taken: Set<string>, today: Date): Gener
       credentials: [],
       primaryContact: { firstName, lastName: rest.join(" "), dateOfBirth },
       familyId,
+      _fieldSources: {
+        "primaryContact.firstName": { source: "User", tier: "submitted", topic: "identity" },
+        "primaryContact.dateOfBirth": { source: "User", tier: "submitted", topic: "identity" },
+      },
       ...(draft.employmentStatus ? { employment_status: String(draft.employmentStatus) } : {}),
       ...(draft.pregnancyDueDate ? { pregnancy: { dueDate: String(draft.pregnancyDueDate) } } : {}),
       ...(draft.specialNeeds ? { specialNeeds: { condition: String(draft.specialNeeds) } } : {}),

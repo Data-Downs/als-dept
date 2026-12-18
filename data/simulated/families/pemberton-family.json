@@ -1,0 +1,30 @@
+{
+  "id": "pemberton-family",
+  "name": "Pemberton family",
+  "address": {
+    "line_1": "14 Alston Road",
+    "city": "Coventry",
+    "postcode": "CV2 4JT"
+  },
+  "members": [
+    {
+      "personId": "rachel-pemberton",
+      "generation": 0,
+      "livesAtFamilyAddress": true
+    },
+    {
+      "personId": "isla-pemberton",
+      "generation": 1,
+      "livesAtFamilyAddress": true
+    }
+  ],
+  "partnerships": [],
+  "parentLinks": [
+    {
+      "child": "isla-pemberton",
+      "parent": "rachel-pemberton",
+      "role": "mother",
+      "type": "birth"
+    }
+  ]
+}
