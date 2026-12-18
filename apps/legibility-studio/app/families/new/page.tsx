@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import PageHeader from "@/components/ui/PageHeader";
+import { briefFor, findCohort } from "@/lib/cohort-store";
 
 export default function NewFamilyPage() {
   const router = useRouter();
@@ -12,6 +13,16 @@ export default function NewFamilyPage() {
   const [saving, setSaving] = useState(false);
   const [description, setDescription] = useState("");
   const [generating, setGenerating] = useState(false);
+  const [cohort, setCohort] = useState<ReturnType<typeof findCohort>>();
+
+  useEffect(() => {
+    const asked = new URLSearchParams(window.location.search).get("cohort");
+    const found = asked ? findCohort(asked) : undefined;
+    if (found) {
+      setCohort(found);
+      setDescription(briefFor(found));
+    }
+  }, []);
 
   async function generate() {
     setGenerating(true);
@@ -19,7 +30,7 @@ export default function NewFamilyPage() {
     const res = await fetch("/api/families/generate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ description }),
+      body: JSON.stringify({ description, cohortId: cohort?.id }),
     });
     const data = await res.json();
     if (!res.ok) {
@@ -88,6 +99,12 @@ export default function NewFamilyPage() {
         <p className="text-xs text-gray-500 mb-2">
           Creates each person and their relationships. It can take a minute.
         </p>
+        {cohort && (
+          <p className="mb-2 px-2.5 py-1.5 rounded-lg bg-indigo-50 text-xs leading-[18px] text-indigo-800">
+            Written from the cohort <strong>{cohort.name}</strong>. You can change
+            it before generating.
+          </p>
+        )}
         <textarea
           id="family-description"
           rows={4}

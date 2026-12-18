@@ -51,3 +51,15 @@ export function ruleInWords(rule: CohortRule): string[] {
   if (rule.partnerWorking) words.push("has a partner who is working");
   return words;
 }
+
+export const findCohort = (cohortId: string) =>
+  COHORT_GROUPS.flatMap((group) => group.cohorts).find((cohort) => cohort.id === cohortId);
+
+/** The description handed to the family generator to fill an empty cohort. */
+export function briefFor(cohort: { definition: string; rule: CohortRule }): string {
+  const role = cohort.rule.parentRole;
+  return (
+    `A family with one adult who ${ruleInWords(cohort.rule).join(", and ")}.` +
+    (role && role !== "parent" ? ` Record them as ${role} on the parent link.` : "")
+  );
+}

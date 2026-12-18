@@ -1,23 +1,33 @@
 import { NextRequest, NextResponse } from "next/server";
+import { findCohort } from "@/lib/cohort-store";
 import { generateFamily } from "@/lib/family-generator";
 import { getAllFamilies, saveFamily } from "@/lib/family-store";
 import { createUser, getAllUsers } from "@/lib/persona-store";
 
 export async function POST(req: NextRequest) {
   try {
-    const { description } = await req.json();
+    const { description, cohortId } = await req.json();
     if (typeof description !== "string" || description.trim().length < 10) {
       return NextResponse.json(
         { error: "Please describe the family in at least 10 characters" },
         { status: 400 },
       );
     }
+    const cohort = typeof cohortId === "string" ? findCohort(cohortId) : undefined;
+    if (cohortId && !cohort) {
+      return NextResponse.json({ error: "No cohort with that id" }, { status: 400 });
+    }
     const [users, families] = await Promise.all([getAllUsers(), getAllFamilies()]);
     const taken = new Set([
       ...users.map((user) => user.id as string),
       ...families.map((family) => family.id),
     ]);
-    const { family, people } = await generateFamily(description.trim(), taken);
+    const { family, people } = await generateFamily(
+      description.trim(),
+      taken,
+      new Date(),
+      cohort,
+    );
     for (const person of people) await createUser(person.id as string, person);
     await saveFamily(family);
     return NextResponse.json({ success: true, id: family.id }, { status: 201 });

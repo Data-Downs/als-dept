@@ -3,9 +3,16 @@
  * and parent links) from a plain-English description, and only accepts one
  * that passes the family rules.
  */
-import { ageOn, checkFamilyRules, type Family } from "@als/schemas";
+import {
+  ageOn,
+  checkFamilyRules,
+  matchesCohortRule,
+  type Cohort,
+  type Family,
+} from "@als/schemas";
 import type { AnthropicChatOutput } from "@als/adapters";
 import { getAnthropicAdapter } from "./adapter-init";
+import { ruleInWords } from "./cohort-store";
 import { nameToId, parsePersonaJson } from "./persona-generator";
 
 type Json = Record<string, unknown>;
@@ -22,7 +29,7 @@ Shape:
   "name": "Surname family",
   "address": { "line_1": "...", "city": "...", "postcode": "..." },
   "people": [
-    { "key": "p1", "name": "First Last", "dateOfBirth": "YYYY-MM-DD", "generation": 0, "livesAtFamilyAddress": true, "description": "One sentence about this person" }
+    { "key": "p1", "name": "First Last", "dateOfBirth": "YYYY-MM-DD", "generation": 0, "livesAtFamilyAddress": true, "description": "One sentence about this person", "employmentStatus": "employed", "pregnancyDueDate": null, "specialNeeds": null }
   ],
   "partnerships": [ { "between": ["p1", "p2"], "type": "married" } ],
   "parentLinks": [ { "child": "p3", "parent": "p1", "role": "mother", "type": "birth" } ]
@@ -35,6 +42,9 @@ Rules:
 - Give every child a link to each of their parents, so that grandparents are linked to the parent who is their child.
 - A birth parent was aged 14 to 60 when the child was born. No one has more than two birth parents.
 - A child under 16 lives with at least one adult. Use a real UK town and a plausible postcode for it.
+- employmentStatus is one of: employed, part-time employed, self-employed, unemployed, retired, or null for a child.
+- pregnancyDueDate is a YYYY-MM-DD date after today for someone who is pregnant, otherwise null.
+- specialNeeds is a short name of a special educational need or disability for a child who has one, otherwise null.
 - Everyone is fictional. Do not use the names of real, well-known people.`;
 
 async function generateOnce(
@@ -106,6 +116,9 @@ export function buildFamily(reply: Json, taken: Set<string>, today: Date): Gener
       credentials: [],
       primaryContact: { firstName, lastName: rest.join(" "), dateOfBirth },
       familyId,
+      ...(draft.employmentStatus ? { employment_status: String(draft.employmentStatus) } : {}),
+      ...(draft.pregnancyDueDate ? { pregnancy: { dueDate: String(draft.pregnancyDueDate) } } : {}),
+      ...(draft.specialNeeds ? { specialNeeds: { condition: String(draft.specialNeeds) } } : {}),
     };
   });
 
@@ -132,19 +145,46 @@ export function buildFamily(reply: Json, taken: Set<string>, today: Date): Gener
   return { family, people };
 }
 
+/** Why a family asked for to fill a cohort does not fill it, or null when it does. */
+export function cohortProblem(
+  built: GeneratedFamily,
+  cohort: Cohort,
+  today: Date,
+): string | null {
+  const byId = Object.fromEntries(built.people.map((person) => [person.id as string, person]));
+  const someoneIsIn = built.people.some((person) =>
+    matchesCohortRule(cohort.rule, person.id as string, built.family, byId, today),
+  );
+  return someoneIsIn
+    ? null
+    : `Nobody in the family is in the cohort "${cohort.name}". One person must meet every one of these: ${ruleInWords(cohort.rule).join("; ")}.`;
+}
+
 export async function generateFamily(
   description: string,
   taken: Set<string>,
   today: Date = new Date(),
+  cohort?: Cohort,
 ): Promise<GeneratedFamily> {
   let problems: string[] = [];
+  let missedCohort = false;
   for (let attempt = 0; attempt < 2; attempt++) {
     const built = buildFamily(await generateOnce(description, today, problems), taken, today);
     const byId = Object.fromEntries(built.people.map((person) => [person.id as string, person]));
     problems = checkFamilyRules(built.family, byId, today);
+    missedCohort = false;
+    if (problems.length === 0 && cohort) {
+      const problem = cohortProblem(built, cohort, today);
+      if (problem) {
+        problems = [problem];
+        missedCohort = true;
+      }
+    }
     if (problems.length === 0) return built;
   }
   throw new Error(
-    `The generated family could not really exist: ${problems.join(" ")} Please try again.`,
+    missedCohort
+      ? `The generated family did not put anyone in ${cohort!.name}. ${problems.join(" ")} Nothing was saved. Please try again.`
+      : `The generated family could not really exist: ${problems.join(" ")} Please try again.`,
   );
 }
