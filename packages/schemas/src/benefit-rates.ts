@@ -1,3 +1,5 @@
+import { BENEFIT_RATES } from "./benefit-rate-tables";
+
 export function ageOn(dateOfBirth: string, today: Date = new Date()): number {
   const born = new Date(dateOfBirth);
   const hadBirthdayThisYear =
@@ -37,30 +39,7 @@ export interface BenefitRates {
   asylumSupportWeekly: { selfCatered: number; catered: number };
 }
 
-export const BENEFIT_RATES: Record<string, BenefitRates> = {
-  "2026-27": {
-    source: "https://www.gov.uk (benefit guide pages)",
-    readOn: "2026-12-17",
-    childBenefitWeekly: { eldest: 27.05, additional: 17.9 },
-    universalCreditMonthly: {
-      singleUnder25: 338.58,
-      single25OrOver: 424.9,
-      coupleBothUnder25: 528.34,
-      coupleEither25OrOver: 666.97,
-      perChild: 303.94,
-      firstChildBornBeforeApril2017Extra: 47.94,
-    },
-    statePensionWeekly: { newFull: 241.3, basicFull: 184.9 },
-    pensionCreditWeeklyGuarantee: { single: 238, couple: 363.25 },
-    pipWeekly: {
-      dailyLiving: { standard: 76.7, enhanced: 114.6 },
-      mobility: { standard: 30.3, enhanced: 80 },
-    },
-    attendanceAllowanceWeekly: { lower: 76.7, higher: 114.6 },
-    esaWeekly: { under25: 75.65, aged25OrOver: 95.55, supportGroup: 145.9 },
-    asylumSupportWeekly: { selfCatered: 49.18, catered: 9.95 },
-  },
-};
+export { BENEFIT_RATES };
 
 // Falls back to the latest year held so that a late refresh serves last
 // year's amounts instead of failing; the test suite is what flags the lag.

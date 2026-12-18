@@ -22,6 +22,8 @@
   },
   "devDependencies": {
     "@vitest/coverage-v8": "^4.0.18",
+    "fast-xml-parser": "^5.12.1",
+    "fflate": "^0.8.4",
     "turbo": "^2.3.0",
     "typescript": "^5.7.0",
     "vitest": "^4.0.18"
